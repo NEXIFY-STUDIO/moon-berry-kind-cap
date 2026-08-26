@@ -1,0 +1,14 @@
+# Generated / build output
+node_modules/
+dist/
+.output/
+.vercel/
+.nitro/
+.tanstack/
+.wrangler/
+src/routeTree.gen.ts
+package-lock.json
+
+# Test fixtures & golden snapshots — byte-sensitive (doctype casing, exact JSON
+# serialization). Reformatting them breaks tests that read them as raw text.
+tests/fixtures/

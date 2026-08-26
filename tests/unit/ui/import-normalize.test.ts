@@ -55,9 +55,9 @@ describe("import-normalize · vault / Import JSON", () => {
 
   it("defaults wordpress and elementorTemplate to null", () => {
     const raw = makeMinimalBlueprint();
-    // @ts-expect-error
+    // @ts-expect-error deleting a required field to test normalization defaults
     delete raw.wordpress;
-    // @ts-expect-error
+    // @ts-expect-error deleting a required field to test normalization defaults
     delete raw.elementorTemplate;
     const bp = normalizeImportedBlueprint(raw);
     expect(bp.wordpress).toBeNull();
@@ -72,7 +72,7 @@ describe("import-normalize · vault / Import JSON", () => {
       ],
       stats: {
         ...makeMinimalBlueprint().stats,
-        // @ts-expect-error
+        // @ts-expect-error null overrides the numeric type to test recomputation
         capturedAssetCount: null,
       },
     });
@@ -89,9 +89,9 @@ describe("import-normalize · vault / Import JSON", () => {
 
   it("defaults rendered and waybackUrl", () => {
     const raw = makeMinimalBlueprint();
-    // @ts-expect-error
+    // @ts-expect-error deleting a required field to test normalization defaults
     delete raw.rendered;
-    // @ts-expect-error
+    // @ts-expect-error deleting a required field to test normalization defaults
     delete raw.waybackUrl;
     const bp = normalizeImportedBlueprint(raw);
     expect(bp.rendered).toBe(false);
@@ -154,16 +154,12 @@ describe("import-normalize · production index.html asset guard", () => {
   });
 
   it("flags suspicious relative script without assets", () => {
-    const r = assertIndexHtmlAssetPaths(
-      `<script type="module" src="chunk.js"></script>`,
-    );
+    const r = assertIndexHtmlAssetPaths(`<script type="module" src="chunk.js"></script>`);
     expect(r.ok).toBe(false);
   });
 
   it("allows absolute https CDN scripts", () => {
-    const r = assertIndexHtmlAssetPaths(
-      `<script src="https://cdn.example/app.js"></script>`,
-    );
+    const r = assertIndexHtmlAssetPaths(`<script src="https://cdn.example/app.js"></script>`);
     expect(r.ok).toBe(true);
   });
 });

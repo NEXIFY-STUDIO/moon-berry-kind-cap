@@ -12,7 +12,11 @@ describe("scanToBlueprint · live URL", () => {
       bp = await scanToBlueprint({ url: "https://example.com" });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      if (/fetch|abort|ENOTFOUND|network|ECONN|timed/i.test(msg)) {
+      if (
+        /fetch|abort|ENOTFOUND|network|ECONN|timed|unavailable|wayback|no snapshot|EAI_AGAIN|getaddrinfo|dns/i.test(
+          msg,
+        )
+      ) {
         console.warn("Skipping live URL test — network unavailable:", msg);
         return;
       }

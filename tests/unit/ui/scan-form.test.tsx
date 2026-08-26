@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
-import { click, flush, render, typeInput } from "../../helpers/render";
+import { click, flush, flushTimers, render, typeInput } from "../../helpers/render";
 import { makeMinimalBlueprint } from "../../fixtures/minimal-blueprint";
 
 const scanBlueprint = vi.fn();
@@ -107,9 +107,7 @@ describe("UI · ScanForm", () => {
   });
 
   it("renders title and description", () => {
-    const { container, unmount } = render(
-      <ScanForm onScanned={() => {}} />,
-    );
+    const { container, unmount } = render(<ScanForm onScanned={() => {}} />);
     expect(container.textContent).toMatch(/Scan project|Skenovať projekt/);
     expect(container.textContent).toMatch(/WordPress\/JetEngine|frontend snapshot|start here/i);
     unmount();
@@ -182,7 +180,9 @@ describe("UI · ScanForm", () => {
     const btn = getToggle(container, "opt-assets");
     shortPress(btn);
     expect(btn.getAttribute("aria-checked")).toBe("true");
-    expect(container.textContent).toMatch(/ZIP export|Download assets|ZIP exportu|Stiahnuť assety/i);
+    expect(container.textContent).toMatch(
+      /ZIP export|Download assets|ZIP exportu|Stiahnuť assety/i,
+    );
     unmount();
   });
 
@@ -213,9 +213,7 @@ describe("UI · ScanForm", () => {
     scanBlueprint.mockResolvedValue({ ok: false, error: "SSRF blocked" });
     const { container, unmount } = render(<ScanForm onScanned={() => {}} />);
     typeInput(
-      container.querySelector(
-        'input[placeholder="https://my-app.com"]',
-      ) as HTMLInputElement,
+      container.querySelector('input[placeholder="https://my-app.com"]') as HTMLInputElement,
       "https://example.com",
     );
     const btn = [...container.querySelectorAll("button")].find((b) =>
@@ -234,9 +232,7 @@ describe("UI · ScanForm", () => {
     const onScanned = vi.fn();
     const { container, unmount } = render(<ScanForm onScanned={onScanned} />);
     typeInput(
-      container.querySelector(
-        'input[placeholder="https://my-app.com"]',
-      ) as HTMLInputElement,
+      container.querySelector('input[placeholder="https://my-app.com"]') as HTMLInputElement,
       "https://example.com",
     );
     click(
@@ -244,8 +240,10 @@ describe("UI · ScanForm", () => {
         /Create blueprint|Vytvoriť blueprint/.test(b.textContent || ""),
       )!,
     );
-    await flush();
-    await flush();
+    // Success path gates onScanned/historySave behind the min-progress +
+    // finish-hold setTimeout chain (~1320ms), so a microtask flush asserts
+    // too early — wait for the real timers to elapse.
+    await flushTimers(1500);
     expect(onScanned).toHaveBeenCalledWith(bp);
     expect(historySave).toHaveBeenCalledWith(bp);
     unmount();
@@ -258,9 +256,7 @@ describe("UI · ScanForm", () => {
     });
     const { container, unmount } = render(<ScanForm onScanned={() => {}} />);
     typeInput(
-      container.querySelector(
-        'input[placeholder="https://my-app.com"]',
-      ) as HTMLInputElement,
+      container.querySelector('input[placeholder="https://my-app.com"]') as HTMLInputElement,
       "https://x.test",
     );
     toggleViaKey(getToggle(container, "opt-wp"));
@@ -290,12 +286,10 @@ describe("UI · ScanForm", () => {
     );
     click(htmlTab!);
     await flush();
-    let textarea = container.querySelector("textarea");
+    const textarea = container.querySelector("textarea");
     if (!textarea) {
       typeInput(
-        container.querySelector(
-          'input[placeholder="https://my-app.com"]',
-        ) as HTMLInputElement,
+        container.querySelector('input[placeholder="https://my-app.com"]') as HTMLInputElement,
         "https://fallback.test",
       );
       click(
@@ -340,35 +334,39 @@ describe("UI · ScanForm", () => {
   });
 
   it("cancel aborts in-flight scan", async () => {
-    let resolveScan: (v: unknown) => void = () => {};
+    // Realistic in-flight scan: stays pending until its AbortSignal fires, then
+    // rejects like the real server fn. A never-resolving mock would keep the
+    // rAF progress loop spinning under act() forever and hang the test; here
+    // cancelling both stops the loop and settles the promise.
     scanBlueprint.mockImplementation(
-      () =>
-        new Promise((resolve) => {
-          resolveScan = resolve;
+      ({ signal }: { signal?: AbortSignal }) =>
+        new Promise((_resolve, reject) => {
+          signal?.addEventListener("abort", () =>
+            reject(new DOMException("Aborted", "AbortError")),
+          );
         }),
     );
     const { container, unmount } = render(<ScanForm onScanned={() => {}} />);
     typeInput(
-      container.querySelector(
-        'input[placeholder="https://my-app.com"]',
-      ) as HTMLInputElement,
+      container.querySelector('input[placeholder="https://my-app.com"]') as HTMLInputElement,
       "https://slow.test",
     );
+    // markBusy() + startProgressLoop() run synchronously before the first
+    // await, so the Cancel button renders without an intervening flush.
     click(
       [...container.querySelectorAll("button")].find((b) =>
         /Create blueprint|Vytvoriť blueprint/.test(b.textContent || ""),
       )!,
     );
-    await flush();
     const cancel = [...container.querySelectorAll("button")].find((b) =>
       /Cancel|Zrušiť/.test(b.textContent || ""),
     );
     expect(cancel).toBeTruthy();
+    // cancelScan() stops the progress loop synchronously, so this flush drains
+    // (it no longer spins) and lets the abort-driven rejection settle.
     click(cancel!);
     await flush();
     expect(container.textContent).toMatch(/cancel|zrušen/i);
-    resolveScan({ ok: true, blueprint: makeMinimalBlueprint() });
-    await flush();
     unmount();
   });
 
@@ -384,30 +382,20 @@ describe("UI · ScanForm", () => {
 
   it("deepLink crawl=false turns crawl switch off", async () => {
     const { container, unmount } = render(
-      <ScanForm
-        onScanned={() => {}}
-        deepLink={{ tool: "url-scan", crawl: false }}
-      />,
+      <ScanForm onScanned={() => {}} deepLink={{ tool: "url-scan", crawl: false }} />,
     );
     await flush();
-    const crawl = container.querySelector(
-      '[data-testid="opt-crawl"]',
-    ) as HTMLButtonElement;
+    const crawl = container.querySelector('[data-testid="opt-crawl"]') as HTMLButtonElement;
     expect(crawl.getAttribute("aria-checked")).toBe("false");
     unmount();
   });
 
   it("deepLink wp=true emphasizes WP toggle", async () => {
     const { container, unmount } = render(
-      <ScanForm
-        onScanned={() => {}}
-        deepLink={{ tool: "url-scan", wp: true }}
-      />,
+      <ScanForm onScanned={() => {}} deepLink={{ tool: "url-scan", wp: true }} />,
     );
     await flush();
-    const wp = container.querySelector(
-      '[data-testid="opt-wp"]',
-    ) as HTMLButtonElement;
+    const wp = container.querySelector('[data-testid="opt-wp"]') as HTMLButtonElement;
     expect(wp.getAttribute("aria-checked")).toBe("true");
     expect(container.textContent).toMatch(/WP|JetEngine/i);
     unmount();

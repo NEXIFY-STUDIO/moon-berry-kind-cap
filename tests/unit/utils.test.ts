@@ -12,7 +12,8 @@ describe("utils · cn", () => {
   });
 
   it("ignores falsy values", () => {
-    expect(cn("a", false && "b", null, undefined, "c")).toBe("a c");
+    const off: boolean = false;
+    expect(cn("a", off && "b", null, undefined, "c")).toBe("a c");
   });
 });
 
@@ -33,9 +34,7 @@ describe("utils · formatBytes", () => {
 
 describe("utils · shortId", () => {
   it("strips BLUEPRINT_ prefix and truncates", () => {
-    expect(shortId("BLUEPRINT_sample_example_20260730_ABCD")).toBe(
-      "sample_example_202",
-    );
+    expect(shortId("BLUEPRINT_sample_example_20260730_ABCD")).toBe("sample_example_202");
   });
 
   it("works without prefix", () => {

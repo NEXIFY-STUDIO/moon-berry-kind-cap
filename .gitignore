@@ -13,5 +13,6 @@ dist/
 .node_modules.lock
 .project_id
 attachments/
+artifacts/
 screenshots/*.png
 !screenshots/.gitkeep
