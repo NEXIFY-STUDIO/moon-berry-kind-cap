@@ -20,9 +20,7 @@ describe("JetEngine dynamic field catalog + architecture", () => {
     expect(catalog.length).toBeGreaterThan(0);
     expect(catalog.every((c) => c.occurrences >= 1)).toBe(true);
     // title appears on multiple listing items → occurrences > 1 likely
-    const title = catalog.find(
-      (c) => c.source === "post_title" || c.key === "post_title",
-    );
+    const title = catalog.find((c) => c.source === "post_title" || c.key === "post_title");
     expect(title || catalog[0]).toBeTruthy();
     if (title) {
       expect(title.sampleValues.length).toBeGreaterThan(0);

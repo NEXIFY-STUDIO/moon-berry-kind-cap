@@ -12,12 +12,7 @@ type Props = {
 const R = 54;
 const C = 2 * Math.PI * R;
 
-export function ScanProgressOverlay({
-  active,
-  percent,
-  finishing = false,
-  className,
-}: Props) {
+export function ScanProgressOverlay({ active, percent, finishing = false, className }: Props) {
   const { t } = useI18n();
   const p = clampPercent(percent);
   const offset = C * (1 - p / 100);

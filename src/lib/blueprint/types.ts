@@ -106,7 +106,6 @@ export interface BlueprintForm {
   evidence?: string;
 }
 
-
 export interface BlueprintPage {
   url: string;
   title: string;
@@ -244,7 +243,6 @@ export interface ScanRequest {
   /** Cancel multi-page crawl mid-way → partial blueprint with harvested pages */
   signal?: AbortSignal;
 }
-
 
 export interface CompareChange {
   path: string;

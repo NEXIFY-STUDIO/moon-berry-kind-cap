@@ -50,7 +50,8 @@
   --radius-xl: 20px;
   --radius: 12px;
 
-  --shadow-soft: 0 1px 0 color-mix(in oklab, white 4%, transparent),
+  --shadow-soft:
+    0 1px 0 color-mix(in oklab, white 4%, transparent),
     0 16px 48px color-mix(in oklab, black 50%, transparent);
 }
 
@@ -365,7 +366,9 @@
   .export-ritual-node {
     fill: color-mix(in oklab, var(--color-fg) 25%, transparent);
     opacity: 0;
-    transition: opacity 0.2s ease, r 0.25s ease;
+    transition:
+      opacity 0.2s ease,
+      r 0.25s ease;
   }
   .export-ritual-node-on {
     opacity: 1;
@@ -444,7 +447,6 @@
     }
   }
 
-
   /* ── Scan hero background (video-inspired) ── */
   .scan-hero-bg {
     pointer-events: none;
@@ -459,7 +461,11 @@
     inset: 0;
     background:
       radial-gradient(ellipse 70% 55% at 50% 42%, transparent 0%, var(--color-bg) 78%),
-      radial-gradient(ellipse 50% 40% at 50% 35%, color-mix(in oklab, var(--color-accent) 14%, transparent), transparent 70%);
+      radial-gradient(
+        ellipse 50% 40% at 50% 35%,
+        color-mix(in oklab, var(--color-accent) 14%, transparent),
+        transparent 70%
+      );
   }
 
   .scan-hero-bg__hex {
@@ -467,8 +473,15 @@
     inset: -10%;
     opacity: 0.7;
     background-image:
-      linear-gradient(color-mix(in oklab, var(--color-accent) 18%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--color-accent) 14%, transparent) 1px, transparent 1px);
+      linear-gradient(
+        color-mix(in oklab, var(--color-accent) 18%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--color-accent) 14%, transparent) 1px,
+        transparent 1px
+      );
     background-size: 42px 42px;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, #000 15%, transparent 78%);
     animation: scan-hex-drift 28s linear infinite;
@@ -477,15 +490,16 @@
   .scan-hero-bg__beams {
     position: absolute;
     inset: 0;
-    background:
-      conic-gradient(from 210deg at 50% 38%,
-        transparent 0deg,
-        color-mix(in oklab, #7dd3fc 32%, transparent) 40deg,
-        transparent 70deg,
-        color-mix(in oklab, #f87171 26%, transparent) 140deg,
-        transparent 180deg,
-        color-mix(in oklab, var(--color-accent) 38%, transparent) 250deg,
-        transparent 300deg);
+    background: conic-gradient(
+      from 210deg at 50% 38%,
+      transparent 0deg,
+      color-mix(in oklab, #7dd3fc 32%, transparent) 40deg,
+      transparent 70deg,
+      color-mix(in oklab, #f87171 26%, transparent) 140deg,
+      transparent 180deg,
+      color-mix(in oklab, var(--color-accent) 38%, transparent) 250deg,
+      transparent 300deg
+    );
     opacity: 0.55;
     filter: blur(28px);
     animation: scan-beams-spin 18s linear infinite;
@@ -554,33 +568,64 @@
   }
 
   @keyframes scan-hex-drift {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-48px, -24px, 0); }
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-48px, -24px, 0);
+    }
   }
 
   @keyframes scan-beams-spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   @keyframes scan-glow-breathe {
-    0%, 100% { opacity: 0.55; transform: translate(-50%, -40%) scale(1); }
-    50% { opacity: 0.9; transform: translate(-50%, -40%) scale(1.08); }
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: translate(-50%, -40%) scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: translate(-50%, -40%) scale(1.08);
+    }
   }
 
   @keyframes scan-globe-spin {
-    0% { transform: translate(-50%, -58%) rotate(0deg); }
-    100% { transform: translate(-50%, -58%) rotate(360deg); }
+    0% {
+      transform: translate(-50%, -58%) rotate(0deg);
+    }
+    100% {
+      transform: translate(-50%, -58%) rotate(360deg);
+    }
   }
 
   @keyframes scan-globe-pulse {
-    0%, 100% { opacity: 0.2; }
-    50% { opacity: 0.55; }
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.55;
+    }
   }
 
   @keyframes scan-node-twinkle {
-    0%, 100% { opacity: 0.2; transform: scale(0.85); }
-    50% { opacity: 0.75; transform: scale(1.15); }
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 0.75;
+      transform: scale(1.15);
+    }
   }
 
   /* ── Scan progress overlay (circular %) ── */
@@ -674,16 +719,28 @@
   }
 
   @keyframes scan-progress-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes scan-progress-spark {
-    0% { opacity: 0; transform: scale(0.6); }
-    40% { opacity: 1; transform: scale(1.05); }
-    100% { opacity: 0; transform: scale(1.25); }
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.25);
+    }
   }
-
 
   @media (prefers-reduced-motion: reduce) {
     .scan-hero-bg__hex,

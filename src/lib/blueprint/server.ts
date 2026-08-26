@@ -10,19 +10,14 @@ import {
 } from "./db-store";
 import { scanToBlueprint } from "./scan";
 import type { Blueprint } from "./types";
-import {
-  installProcessErrorGuards,
-  withApiGuard,
-  toApiError,
-} from "@/lib/scanner/errors";
+import { installProcessErrorGuards, withApiGuard, toApiError } from "@/lib/scanner/errors";
 
 installProcessErrorGuards();
 
 const memory = new Map<string, Blueprint>();
 
 function isRemoteDb(): boolean {
-  const url =
-    typeof process !== "undefined" ? process.env.DATABASE_URL?.trim() : "";
+  const url = typeof process !== "undefined" ? process.env.DATABASE_URL?.trim() : "";
   return Boolean(url);
 }
 
@@ -45,10 +40,7 @@ export const scanBlueprint = createServerFn({ method: "POST" })
   .validator((data: unknown) => scanSchema.parse(data))
   .handler(async (ctx) => {
     const data = ctx.data;
-    const signal =
-      "signal" in ctx && ctx.signal instanceof AbortSignal
-        ? ctx.signal
-        : undefined;
+    const signal = "signal" in ctx && ctx.signal instanceof AbortSignal ? ctx.signal : undefined;
     return withApiGuard(async () => {
       try {
         const blueprint = await scanToBlueprint({
@@ -83,8 +75,7 @@ export const scanBlueprint = createServerFn({ method: "POST" })
       } catch (err) {
         if (
           signal?.aborted ||
-          (err instanceof Error &&
-            (err.name === "AbortError" || /abort/i.test(err.message)))
+          (err instanceof Error && (err.name === "AbortError" || /abort/i.test(err.message)))
         ) {
           return { ok: false as const, error: "Scan cancelled.", code: "ABORTED" };
         }
@@ -94,15 +85,13 @@ export const scanBlueprint = createServerFn({ method: "POST" })
   });
 
 /** Runtime history backend — remote only when DATABASE_URL is set */
-export const getHistoryBackend = createServerFn({ method: "GET" }).handler(
-  async () => {
-    const remote = isRemoteDb();
-    return {
-      remote,
-      source: remote ? ("neon" as const) : ("local" as const),
-    };
-  },
-);
+export const getHistoryBackend = createServerFn({ method: "GET" }).handler(async () => {
+  const remote = isRemoteDb();
+  return {
+    remote,
+    source: remote ? ("neon" as const) : ("local" as const),
+  };
+});
 
 export const getBlueprint = createServerFn({ method: "GET" })
   .validator((data: unknown) => z.object({ id: z.string().min(1) }).parse(data))
@@ -123,43 +112,39 @@ export const getBlueprint = createServerFn({ method: "GET" })
     }
   });
 
-export const listBlueprints = createServerFn({ method: "GET" }).handler(
-  async () => {
-    try {
-      const items = await listBlueprintsDb(40);
-      return {
-        remote: isRemoteDb(),
-        items: items.map((b) => ({
-          id: b.id,
-          title: b.title,
-          sourceUrl: b.sourceUrl,
-          createdAt: b.createdAt,
-          updatedAt: b.updatedAt,
-          tech: b.tech,
-          contentHash: b.contentHash,
-        })),
-      };
-    } catch {
-      const items = [...memory.values()]
-        .map((b) => ({
-          id: b.id,
-          title: b.meta.title || b.sourceUrl || "Untitled",
-          sourceUrl: b.sourceUrl,
-          createdAt: b.createdAt,
-          updatedAt: b.updatedAt || b.createdAt,
-          tech: b.tech.map((t) => t.name),
-          contentHash: b.contentHash,
-        }))
-        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-      return { remote: isRemoteDb(), items };
-    }
-  },
-);
+export const listBlueprints = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const items = await listBlueprintsDb(40);
+    return {
+      remote: isRemoteDb(),
+      items: items.map((b) => ({
+        id: b.id,
+        title: b.title,
+        sourceUrl: b.sourceUrl,
+        createdAt: b.createdAt,
+        updatedAt: b.updatedAt,
+        tech: b.tech,
+        contentHash: b.contentHash,
+      })),
+    };
+  } catch {
+    const items = [...memory.values()]
+      .map((b) => ({
+        id: b.id,
+        title: b.meta.title || b.sourceUrl || "Untitled",
+        sourceUrl: b.sourceUrl,
+        createdAt: b.createdAt,
+        updatedAt: b.updatedAt || b.createdAt,
+        tech: b.tech.map((t) => t.name),
+        contentHash: b.contentHash,
+      }))
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    return { remote: isRemoteDb(), items };
+  }
+});
 
 export const upsertBlueprint = createServerFn({ method: "POST" })
-  .validator((data: unknown) =>
-    z.object({ blueprint: z.any() }).parse(data),
-  )
+  .validator((data: unknown) => z.object({ blueprint: z.any() }).parse(data))
   .handler(async ({ data }) => {
     const bp = data.blueprint as Blueprint;
     if (!bp?.id) return { ok: false as const, error: "Invalid blueprint" };
@@ -195,17 +180,15 @@ export const deleteBlueprint = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
-export const clearBlueprints = createServerFn({ method: "POST" }).handler(
-  async () => {
-    memory.clear();
-    try {
-      await clearBlueprintsDb();
-    } catch {
-      /* ignore */
-    }
-    return { ok: true as const };
-  },
-);
+export const clearBlueprints = createServerFn({ method: "POST" }).handler(async () => {
+  memory.clear();
+  try {
+    await clearBlueprintsDb();
+  } catch {
+    /* ignore */
+  }
+  return { ok: true as const };
+});
 
 export const compareBlueprintPair = createServerFn({ method: "POST" })
   .validator((data: unknown) =>
@@ -219,11 +202,11 @@ export const compareBlueprintPair = createServerFn({ method: "POST" })
       .parse(data),
   )
   .handler(async ({ data }) => {
-    let left =
+    const left =
       (data.left as Blueprint | undefined) ||
       memory.get(data.leftId) ||
       (await loadBlueprintDb(data.leftId).catch(() => null));
-    let right =
+    const right =
       (data.right as Blueprint | undefined) ||
       memory.get(data.rightId) ||
       (await loadBlueprintDb(data.rightId).catch(() => null));

@@ -42,9 +42,7 @@ function abortError(message = "Browser render aborted"): Error {
   return e;
 }
 
-async function forceCloseBrowser(
-  browser: BrowserLike | null | undefined,
-): Promise<void> {
+async function forceCloseBrowser(browser: BrowserLike | null | undefined): Promise<void> {
   if (!browser) return;
   try {
     await Promise.race([
@@ -80,9 +78,7 @@ export async function withHardTimeout<T>(
       if (settled) return;
       settled = true;
       cleanup();
-      const err = new Error(
-        `${label} timed out after ${timeoutMs}ms (hard limit)`,
-      );
+      const err = new Error(`${label} timed out after ${timeoutMs}ms (hard limit)`);
       err.name = "TimeoutError";
       reject(err);
     }, timeoutMs);

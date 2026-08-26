@@ -129,13 +129,10 @@ function assignColorRoles(
 
   const out: RebuildSpec["designTokens"]["colors"] = [];
   const accent =
-    pick(
-      "accent",
-      [
-        ...scored.filter((s) => s.isTheme),
-        ...byChroma.filter((s) => s.chroma > 0.12),
-      ],
-    ) || pick("accent", byChroma);
+    pick("accent", [
+      ...scored.filter((s) => s.isTheme),
+      ...byChroma.filter((s) => s.chroma > 0.12),
+    ]) || pick("accent", byChroma);
 
   const bg = pick("bg", byLuma);
   const text = pick("text", [...byLuma].reverse());
@@ -148,17 +145,13 @@ function assignColorRoles(
     pick(
       "muted",
       [...scored].sort(
-        (a, b) =>
-          Math.abs(a.luma - 0.45) - Math.abs(b.luma - 0.45) ||
-          a.chroma - b.chroma,
+        (a, b) => Math.abs(a.luma - 0.45) - Math.abs(b.luma - 0.45) || a.chroma - b.chroma,
       ),
     ) || null;
   const border =
     pick(
       "border",
-      [...scored].sort(
-        (a, b) => Math.abs(a.luma - 0.35) - Math.abs(b.luma - 0.35),
-      ),
+      [...scored].sort((a, b) => Math.abs(a.luma - 0.35) - Math.abs(b.luma - 0.35)),
     ) || null;
 
   for (const item of [bg, surface, text, muted, accent, border]) {
@@ -166,14 +159,7 @@ function assignColorRoles(
   }
 
   // stable role order
-  const order: ColorRole[] = [
-    "bg",
-    "surface",
-    "text",
-    "muted",
-    "accent",
-    "border",
-  ];
+  const order: ColorRole[] = ["bg", "surface", "text", "muted", "accent", "border"];
   out.sort((a, b) => order.indexOf(a.role) - order.indexOf(b.role));
   return out;
 }
@@ -190,9 +176,7 @@ function collectColors(bp: Blueprint): Array<{ value: string; source: string }> 
       out.push({ value: v.trim(), source: `css:${k}` });
     }
   }
-  for (const [k, v] of Object.entries(
-    bp.design?.elementorGlobals?.colors || {},
-  )) {
+  for (const [k, v] of Object.entries(bp.design?.elementorGlobals?.colors || {})) {
     if (typeof v === "string" && v.trim()) {
       out.push({ value: v.trim(), source: `elementor:${k}` });
     }
@@ -201,18 +185,11 @@ function collectColors(bp: Blueprint): Array<{ value: string; source: string }> 
     out.push({ value: bp.meta.themeColor, source: "meta.themeColor" });
   }
   // deterministic order
-  out.sort(
-    (a, b) =>
-      a.value.localeCompare(b.value) || a.source.localeCompare(b.source),
-  );
+  out.sort((a, b) => a.value.localeCompare(b.value) || a.source.localeCompare(b.source));
   return out;
 }
 
-function inferSectionRole(
-  label: string,
-  index: number,
-  total: number,
-): LayoutRole {
+function inferSectionRole(label: string, index: number, total: number): LayoutRole {
   const s = label.toLowerCase();
   if (/nav|menu|header|logo/.test(s)) return "nav";
   if (/hero|banner|jumbo|splash|intro/.test(s)) return "hero";
@@ -237,9 +214,7 @@ function walkOutline(
     const text = (n.text || "").trim();
     const classes = (n.classes || []).join(" ");
     if (
-      ["header", "nav", "main", "section", "footer", "aside", "form"].includes(
-        n.tag,
-      ) ||
+      ["header", "nav", "main", "section", "footer", "aside", "form"].includes(n.tag) ||
       n.role ||
       /hero|nav|footer|cta|grid|card/i.test(classes)
     ) {
@@ -267,11 +242,7 @@ function buildLayout(bp: Blueprint): RebuildSpec["layout"] {
 
   if (outlineHits.length) {
     outlineHits.slice(0, 16).forEach((hit, i, arr) => {
-      const label =
-        hit.text ||
-        hit.role ||
-        hit.classes.split(/\s+/).find(Boolean) ||
-        hit.tag;
+      const label = hit.text || hit.role || hit.classes.split(/\s+/).find(Boolean) || hit.tag;
       const role = inferSectionRole(
         `${hit.tag} ${hit.role || ""} ${hit.classes} ${hit.text}`,
         i,
@@ -448,20 +419,18 @@ function buildContent(bp: Blueprint): RebuildSpec["content"] {
   return { texts, images };
 }
 
-function buildGaps(bp: Blueprint, partial: {
-  hasColors: boolean;
-  hasFonts: boolean;
-  hasSections: boolean;
-  hasImages: boolean;
-  hasTypography: boolean;
-}): RebuildSpec["gaps"] {
+function buildGaps(
+  bp: Blueprint,
+  partial: {
+    hasColors: boolean;
+    hasFonts: boolean;
+    hasSections: boolean;
+    hasImages: boolean;
+    hasTypography: boolean;
+  },
+): RebuildSpec["gaps"] {
   const gaps: RebuildSpec["gaps"] = [];
-  const add = (
-    id: string,
-    category: GapCategory,
-    code: string,
-    message: string,
-  ) => {
+  const add = (id: string, category: GapCategory, code: string, message: string) => {
     gaps.push({ id, category, code, message });
   };
 
@@ -530,49 +499,25 @@ function buildGaps(bp: Blueprint, partial: {
     );
   }
   if (!partial.hasSections) {
-    add(
-      "gap-layout",
-      "layout",
-      "NO_SECTIONS",
-      "No clear page sections from outline/headings.",
-    );
+    add("gap-layout", "layout", "NO_SECTIONS", "No clear page sections from outline/headings.");
   }
   if (!partial.hasImages) {
-    add(
-      "gap-media",
-      "media",
-      "NO_IMAGES",
-      "No image assets captured — media slots empty.",
-    );
+    add("gap-media", "media", "NO_IMAGES", "No image assets captured — media slots empty.");
   }
   if (!(bp.forms || []).length) {
-    add(
-      "gap-forms",
-      "data",
-      "NO_FORMS",
-      "No forms detected — interactive form fields unknown.",
-    );
+    add("gap-forms", "data", "NO_FORMS", "No forms detected — interactive form fields unknown.");
   }
   if (!(bp.cssBundles || []).length && !(bp.stylesheets || []).length) {
-    add(
-      "gap-css",
-      "other",
-      "NO_CSS",
-      "No CSS bundles captured — visual fidelity will be low.",
-    );
+    add("gap-css", "other", "NO_CSS", "No CSS bundles captured — visual fidelity will be low.");
   }
 
   return gaps.sort((a, b) => a.id.localeCompare(b.id));
 }
 
 function buildTypography(bp: Blueprint): RebuildSpec["designTokens"]["typography"] {
-  const fonts = [
-    ...new Set(
-      (bp.design?.fonts || [])
-        .map((f) => f.trim())
-        .filter(Boolean),
-    ),
-  ].sort((a, b) => a.localeCompare(b));
+  const fonts = [...new Set((bp.design?.fonts || []).map((f) => f.trim()).filter(Boolean))].sort(
+    (a, b) => a.localeCompare(b),
+  );
 
   const rows = [...(bp.design?.typography || [])].sort((a, b) =>
     a.selector.localeCompare(b.selector),
@@ -636,28 +581,16 @@ export function blueprintToRebuildSpec(bp: Blueprint): RebuildSpec {
   const content = buildContent(safe);
 
   const spacing = [
-    ...new Set(
-      (safe.design.spacingHints || [])
-        .map((s) => s.trim())
-        .filter(Boolean),
-    ),
+    ...new Set((safe.design.spacingHints || []).map((s) => s.trim()).filter(Boolean)),
   ]
     .sort((a, b) => a.localeCompare(b))
     .slice(0, 16);
 
-  const radii = [
-    ...new Set(
-      (safe.design.borderRadii || []).map((r) => r.trim()).filter(Boolean),
-    ),
-  ]
+  const radii = [...new Set((safe.design.borderRadii || []).map((r) => r.trim()).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b))
     .slice(0, 12);
 
-  const shadows = [
-    ...new Set(
-      (safe.design.shadows || []).map((s) => s.trim()).filter(Boolean),
-    ),
-  ]
+  const shadows = [...new Set((safe.design.shadows || []).map((s) => s.trim()).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b))
     .slice(0, 8);
 

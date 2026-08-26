@@ -94,13 +94,21 @@ async function main() {
       const t = Date.now();
       await page.goto(BASE, { waitUntil: "networkidle", timeout: TIMEOUT });
       const title = await page.title();
-      const hasHero = await page.getByRole("heading", { name: /Frontend blueprint|Zadaj URL/i }).count();
-      const hasScan = await page.getByRole("button", { name: /Create blueprint|Vytvoriť blueprint/i }).count();
+      const hasHero = await page
+        .getByRole("heading", { name: /Frontend blueprint|Zadaj URL/i })
+        .count();
+      const hasScan = await page
+        .getByRole("button", { name: /Create blueprint|Vytvoriť blueprint/i })
+        .count();
       const hasCompare = await page.getByText(/Compare Blueprints|Porovnať blueprinty/i).count();
       await page.screenshot({ path: `${OUT_DIR}/01-home.png`, fullPage: true });
       record(
         "smoke.home",
-        /Blueprint/i.test(title) && hasHero > 0 && hasScan > 0 && hasCompare > 0 && errs.pageErrors.length === 0,
+        /Blueprint/i.test(title) &&
+          hasHero > 0 &&
+          hasScan > 0 &&
+          hasCompare > 0 &&
+          errs.pageErrors.length === 0,
         `hero=${hasHero} compare=${hasCompare}`,
         t,
       );
@@ -162,7 +170,10 @@ async function main() {
         { name: /Structure|Štruktúra/i, expect: /DOM outline|Headings|Links|Nadpisy|Odkazy/i },
         { name: /Pages|Stránky/i, expect: /Crawl map|Crawl mapa|Primary/i },
         { name: /Assets|Assety/i, expect: /Assets|Assety|captured/i },
-        { name: /1:1 Preview|Náhľad 1:1/i, expect: /Captured frontend|Náhľad zachyteného|preview/i },
+        {
+          name: /1:1 Preview|Náhľad 1:1/i,
+          expect: /Captured frontend|Náhľad zachyteného|preview/i,
+        },
         { name: /^JSON$/i, expect: /Blueprint JSON|version/i },
       ];
       let pass = 0;
@@ -173,7 +184,12 @@ async function main() {
         if (tab.expect.test(text)) pass += 1;
       }
       await page.screenshot({ path: `${OUT_DIR}/04-tabs.png`, fullPage: true });
-      record("smoke.tabs", pass === tabs.length && errs.pageErrors.length === 0, `${pass}/${tabs.length}`, t);
+      record(
+        "smoke.tabs",
+        pass === tabs.length && errs.pageErrors.length === 0,
+        `${pass}/${tabs.length}`,
+        t,
+      );
     });
 
     await withPage(browser, async (page, errs) => {
@@ -226,7 +242,9 @@ async function main() {
         clientWidth: document.documentElement.clientWidth,
       }));
       const noHOverflow = overflow.scrollWidth <= overflow.clientWidth + 2;
-      const scanVisible = await page.getByRole("button", { name: /Create blueprint|Vytvoriť blueprint/i }).isVisible();
+      const scanVisible = await page
+        .getByRole("button", { name: /Create blueprint|Vytvoriť blueprint/i })
+        .isVisible();
       await page.screenshot({ path: `${OUT_DIR}/07-mobile.png`, fullPage: true });
       record(
         "smoke.mobile",

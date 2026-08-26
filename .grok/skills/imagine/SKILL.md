@@ -29,7 +29,7 @@ Apply this whenever you're considering or about to call either tool.
 
 When the output must get specific text, numbers, data, or structure right, don't trust the first result - verify it in a loop:
 
-1. Produce the result (generate, or per *Build accurate visuals with code*, construct it in code).
+1. Produce the result (generate, or per _Build accurate visuals with code_, construct it in code).
 2. Inspect the actual output - use image understanding to read a generated image back (or check the rendered code) - and confirm every word, number, label, and structural detail matches the requirement, and that nothing overlaps, clips, or runs off-canvas.
 3. If anything is wrong, fix and re-verify:
    - Garbled text, invented numbers, or broken layout from an image model? Don't just re-prompt - it will likely garble it again. Rebuild it with code.
@@ -76,13 +76,13 @@ wire in an image you haven't looked at.
 
 ## Choosing the Tool
 
-| Situation | Tool |
-|-----------|------|
-| New image, no source image | `image_gen` |
-| Edit, restyle, recolor, add, remove, or extend an existing image | `image_edit` |
-| Iterate on a previous result while keeping composition | `image_edit` |
-| Named real person or group | `image_edit` with a real reference after a web search |
-| Generic, invented, or non-factual subject from scratch | `image_gen` |
+| Situation                                                        | Tool                                                  |
+| ---------------------------------------------------------------- | ----------------------------------------------------- |
+| New image, no source image                                       | `image_gen`                                           |
+| Edit, restyle, recolor, add, remove, or extend an existing image | `image_edit`                                          |
+| Iterate on a previous result while keeping composition           | `image_edit`                                          |
+| Named real person or group                                       | `image_edit` with a real reference after a web search |
+| Generic, invented, or non-factual subject from scratch           | `image_gen`                                           |
 
 Rule of thumb: **no source image -> `image_gen`; source image -> `image_edit`.**
 

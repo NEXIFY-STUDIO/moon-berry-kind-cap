@@ -55,15 +55,11 @@ button, .elementor-button { font-size: 14px; font-weight: 600; letter-spacing: 0
 
 describe("design-system extract", () => {
   it("strips WP thumbnail suffixes", () => {
+    expect(toFullWpUploadUrl("https://x.com/wp-content/uploads/2024/05/hero-1024x768.jpg")).toBe(
+      "https://x.com/wp-content/uploads/2024/05/hero.jpg",
+    );
     expect(
-      toFullWpUploadUrl(
-        "https://x.com/wp-content/uploads/2024/05/hero-1024x768.jpg",
-      ),
-    ).toBe("https://x.com/wp-content/uploads/2024/05/hero.jpg");
-    expect(
-      toFullWpUploadUrl(
-        "https://x.com/wp-content/uploads/2024/05/card-300x200.png?ver=1",
-      ),
+      toFullWpUploadUrl("https://x.com/wp-content/uploads/2024/05/card-300x200.png?ver=1"),
     ).toBe("https://x.com/wp-content/uploads/2024/05/card.png?ver=1");
   });
 
@@ -117,12 +113,8 @@ describe("design-system extract", () => {
       maxPages: 1,
       wpJetEngine: false,
     });
-    expect(bp.design.elementorGlobals?.colors["--e-global-color-primary"]).toBe(
-      "#1A1814",
-    );
-    expect(bp.design.typography?.some((t) => t.selector === "h1" && t.fontSize)).toBe(
-      true,
-    );
+    expect(bp.design.elementorGlobals?.colors["--e-global-color-primary"]).toBe("#1A1814");
+    expect(bp.design.typography?.some((t) => t.selector === "h1" && t.fontSize)).toBe(true);
     expect(bp.design.fullImageUrls?.some((u) => u.includes("hero.jpg"))).toBe(true);
     expect(bp.forms.some((f) => f.category === "login")).toBe(true);
     expect(bp.assets.some((a) => a.url.includes("hero.jpg") && !a.url.includes("1024x768"))).toBe(

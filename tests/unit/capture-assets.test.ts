@@ -24,16 +24,15 @@ describe("captureAssets", () => {
     const bytes = new Uint8Array([137, 80, 78, 71, 0, 1, 2, 3]); // fake png header-ish
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(bytes, {
-          status: 200,
-          headers: { "content-type": "image/png" },
-        }),
+      vi.fn(
+        async () =>
+          new Response(bytes, {
+            status: 200,
+            headers: { "content-type": "image/png" },
+          }),
       ),
     );
-    const assets: BlueprintAsset[] = [
-      { url: "https://cdn.example/img/hero.png", type: "image" },
-    ];
+    const assets: BlueprintAsset[] = [{ url: "https://cdn.example/img/hero.png", type: "image" }];
     const out = await captureAssets(assets);
     const cap = out.find((a) => a.captured);
     expect(cap).toBeTruthy();
@@ -47,9 +46,7 @@ describe("captureAssets", () => {
       "fetch",
       vi.fn(async () => new Response("nope", { status: 404 })),
     );
-    const assets: BlueprintAsset[] = [
-      { url: "https://cdn.example/missing.png", type: "image" },
-    ];
+    const assets: BlueprintAsset[] = [{ url: "https://cdn.example/missing.png", type: "image" }];
     const out = await captureAssets(assets);
     expect(out[0].captured).toBeFalsy();
     expect(out[0].url).toContain("missing.png");
@@ -64,9 +61,7 @@ describe("captureAssets", () => {
         return new Response("body{}", {
           status: 200,
           headers: {
-            "content-type": String(url).endsWith(".css")
-              ? "text/css"
-              : "image/png",
+            "content-type": String(url).endsWith(".css") ? "text/css" : "image/png",
           },
         });
       }),

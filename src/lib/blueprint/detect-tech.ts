@@ -51,7 +51,8 @@ const SIGNALS: Array<{
     confidence: "high",
     test: ({ html, headers }) => {
       if (/__NEXT_DATA__|_next\/static/i.test(html)) return "__NEXT_DATA__ / _next";
-      if (headers["x-powered-by"]?.toLowerCase().includes("next.js")) return "X-Powered-By: Next.js";
+      if (headers["x-powered-by"]?.toLowerCase().includes("next.js"))
+        return "X-Powered-By: Next.js";
       return null;
     },
   },
@@ -59,27 +60,22 @@ const SIGNALS: Array<{
     name: "Vue.js",
     confidence: "high",
     test: ({ html }) =>
-      /data-v-[a-f0-9]|__VUE__|vue(\.runtime)?(\.min)?\.js/i.test(html)
-        ? "Vue markers"
-        : null,
+      /data-v-[a-f0-9]|__VUE__|vue(\.runtime)?(\.min)?\.js/i.test(html) ? "Vue markers" : null,
   },
   {
     name: "Nuxt",
     confidence: "high",
-    test: ({ html }) =>
-      /__NUXT__|_nuxt\//i.test(html) ? "Nuxt markers" : null,
+    test: ({ html }) => (/__NUXT__|_nuxt\//i.test(html) ? "Nuxt markers" : null),
   },
   {
     name: "Angular",
     confidence: "high",
-    test: ({ html }) =>
-      /ng-version=|ng-app|_ngcontent/i.test(html) ? "Angular markers" : null,
+    test: ({ html }) => (/ng-version=|ng-app|_ngcontent/i.test(html) ? "Angular markers" : null),
   },
   {
     name: "Svelte",
     confidence: "medium",
-    test: ({ html }) =>
-      /svelte-|__svelte/i.test(html) ? "Svelte markers" : null,
+    test: ({ html }) => (/svelte-|__svelte/i.test(html) ? "Svelte markers" : null),
   },
   {
     name: "Vite",
@@ -91,8 +87,10 @@ const SIGNALS: Array<{
     name: "Tailwind CSS",
     confidence: "medium",
     test: ({ html, css }) => {
-      if (/\b(flex|grid|text-\w+|bg-\w+|md:|sm:|lg:|xl:|2xl:)\b/.test(html) &&
-          /class=["'][^"']{40,}/.test(html))
+      if (
+        /\b(flex|grid|text-\w+|bg-\w+|md:|sm:|lg:|xl:|2xl:)\b/.test(html) &&
+        /class=["'][^"']{40,}/.test(html)
+      )
         return "utility-class pattern";
       if (/--tw-|@tailwind|tailwindcss/i.test(css)) return "Tailwind CSS vars";
       return null;
@@ -110,8 +108,7 @@ const SIGNALS: Array<{
   {
     name: "jQuery",
     confidence: "high",
-    test: ({ html }) =>
-      /jquery(-|\.)?(min\.)?js|jQuery/i.test(html) ? "jQuery script" : null,
+    test: ({ html }) => (/jquery(-|\.)?(min\.)?js|jQuery/i.test(html) ? "jQuery script" : null),
   },
   {
     name: "Shopify",
@@ -125,43 +122,35 @@ const SIGNALS: Array<{
   {
     name: "Webflow",
     confidence: "high",
-    test: ({ html }) =>
-      /w-webflow|webflow\.js|data-wf-/i.test(html) ? "Webflow markers" : null,
+    test: ({ html }) => (/w-webflow|webflow\.js|data-wf-/i.test(html) ? "Webflow markers" : null),
   },
   {
     name: "Framer",
     confidence: "high",
-    test: ({ html }) =>
-      /framer\.com|data-framer/i.test(html) ? "Framer markers" : null,
+    test: ({ html }) => (/framer\.com|data-framer/i.test(html) ? "Framer markers" : null),
   },
   {
     name: "PWA",
     confidence: "high",
     test: ({ html }) =>
-      /rel=["']manifest["']|serviceWorker|workbox/i.test(html)
-        ? "manifest / service worker"
-        : null,
+      /rel=["']manifest["']|serviceWorker|workbox/i.test(html) ? "manifest / service worker" : null,
   },
   {
     name: "Google Analytics",
     confidence: "high",
     test: ({ html }) =>
-      /gtag\/js|google-analytics\.com|G-[A-Z0-9]+|UA-\d+/i.test(html)
-        ? "GA scripts"
-        : null,
+      /gtag\/js|google-analytics\.com|G-[A-Z0-9]+|UA-\d+/i.test(html) ? "GA scripts" : null,
   },
   {
     name: "Google Tag Manager",
     confidence: "high",
-    test: ({ html }) =>
-      /googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]+/i.test(html) ? "GTM" : null,
+    test: ({ html }) => (/googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]+/i.test(html) ? "GTM" : null),
   },
   {
     name: "Laravel",
     confidence: "medium",
     test: ({ html, headers }) => {
-      if (/laravel_session|XSRF-TOKEN/i.test(headers["set-cookie"] ?? ""))
-        return "Laravel cookies";
+      if (/laravel_session|XSRF-TOKEN/i.test(headers["set-cookie"] ?? "")) return "Laravel cookies";
       if (/csrf-token|laravel/i.test(html)) return "Laravel CSRF / markers";
       return null;
     },

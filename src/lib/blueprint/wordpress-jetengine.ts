@@ -7,11 +7,7 @@ const MAX_CCT_ITEMS = 50;
 const USER_AGENT =
   "BlueprintScanner/1.2 WP+JetEngine (+https://local; public architecture extract)";
 
-const BLOCKED_HOSTS = new Set([
-  "localhost",
-  "metadata.google.internal",
-  "metadata.google",
-]);
+const BLOCKED_HOSTS = new Set(["localhost", "metadata.google.internal", "metadata.google"]);
 
 function isPrivateIp(hostname: string): boolean {
   if (hostname === "0.0.0.0" || hostname === "::" || hostname === "[::]") return true;
@@ -72,14 +68,7 @@ export interface JetListingGrid {
 
 /** JetEngine dynamic field / link / image / terms / meta / repeater */
 export type JetDynamicFieldKind =
-  | "field"
-  | "link"
-  | "image"
-  | "terms"
-  | "meta"
-  | "repeater"
-  | "relation"
-  | "unknown";
+  "field" | "link" | "image" | "terms" | "meta" | "repeater" | "relation" | "unknown";
 
 export type JetDynamicFieldSource =
   | "post_title"
@@ -136,12 +125,7 @@ export interface ElementorSection {
 }
 
 export type JsonValue =
-  | string
-  | number
-  | boolean
-  | null
-  | JsonValue[]
-  | { [key: string]: JsonValue };
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 export interface WpRestEndpointResult {
   path: string;
@@ -200,8 +184,7 @@ export interface WordPressArchitecture {
 function absUrl(base: string, href: string | null | undefined): string | null {
   if (!href) return null;
   const h = href.trim();
-  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#"))
-    return null;
+  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#")) return null;
   try {
     return new URL(h, base).toString();
   } catch {
@@ -259,9 +242,7 @@ function tryParseSettingsObject(text: string): Record<string, unknown> | null {
 }
 
 /** Parse Elementor/Jet data-settings (handles HTML entity encoding, double-encoding, escapes). */
-export function parseDataSettings(
-  raw: string | null | undefined,
-): Record<string, unknown> | null {
+export function parseDataSettings(raw: string | null | undefined): Record<string, unknown> | null {
   if (raw == null) return null;
   const trimmed = String(raw).trim();
   if (!trimmed) return null;
@@ -301,8 +282,7 @@ export function parseDataSettings(
 
 function strSetting(v: unknown): string | null {
   if (v == null) return null;
-  if (typeof v === "string" || typeof v === "number" || typeof v === "boolean")
-    return String(v);
+  if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return String(v);
   return null;
 }
 
@@ -311,8 +291,7 @@ function kindFromClasses(classes: string[], widgetHint: string | null): JetDynam
   if (/dynamic-link|dynamic_link|jet-listing-dynamic-link/.test(blob)) return "link";
   if (/dynamic-image|dynamic_image|jet-listing-dynamic-image|featured-image/.test(blob))
     return "image";
-  if (/dynamic-terms|dynamic_terms|jet-listing-dynamic-terms|taxonomy/.test(blob))
-    return "terms";
+  if (/dynamic-terms|dynamic_terms|jet-listing-dynamic-terms|taxonomy/.test(blob)) return "terms";
   if (/dynamic-meta|dynamic_meta|jet-listing-dynamic-meta/.test(blob)) return "meta";
   if (/dynamic-repeater|dynamic_repeater|jet-listing-dynamic-repeater/.test(blob))
     return "repeater";
@@ -365,8 +344,7 @@ function sourceFromSettings(
         "cct_field",
       ),
     ) || null;
-  const taxonomy =
-    strSetting(get("dynamic_terms_taxonomy", "taxonomy", "tax")) || null;
+  const taxonomy = strSetting(get("dynamic_terms_taxonomy", "taxonomy", "tax")) || null;
 
   for (const k of [
     "filter_callback",
@@ -590,10 +568,7 @@ function extractOneDynamicField(
   }
 
   const widgetClass = widgetEl.getAttribute("class") || "";
-  const kind = kindFromClasses(
-    [...classes, ...widgetClass.split(/\s+/)],
-    widgetClass,
-  );
+  const kind = kindFromClasses([...classes, ...widgetClass.split(/\s+/)], widgetClass);
   // skip pure grid containers mistaken as dynamic
   if (
     kind === "unknown" &&
@@ -626,13 +601,7 @@ function extractOneDynamicField(
   if (sampleValue === "") sampleValue = null;
 
   const finalKind = kind === "unknown" ? "field" : kind;
-  const key = inferKeyFromDom(
-    el,
-    finalKind,
-    resolved.metaKey,
-    resolved.source,
-    sampleValue,
-  );
+  const key = inferKeyFromDom(el, finalKind, resolved.metaKey, resolved.source, sampleValue);
 
   const settingsOut: Record<string, string> = {};
   if (settings) {
@@ -709,15 +678,15 @@ export function extractJetDynamicFields(
     }
     const inListing = Boolean(
       (node as HTMLElement).closest?.(".jet-listing-grid__item") ||
-        (function walkUp(el: HTMLElement | null): boolean {
-          let cur = el;
-          for (let i = 0; i < 12 && cur; i++) {
-            const c = cur.getAttribute?.("class") || "";
-            if (/jet-listing-grid__item|jet-listing-dynamic-post/.test(c)) return true;
-            cur = cur.parentNode as HTMLElement | null;
-          }
-          return false;
-        })(node as HTMLElement),
+      (function walkUp(el: HTMLElement | null): boolean {
+        let cur = el;
+        for (let i = 0; i < 12 && cur; i++) {
+          const c = cur.getAttribute?.("class") || "";
+          if (/jet-listing-grid__item|jet-listing-dynamic-post/.test(c)) return true;
+          cur = cur.parentNode as HTMLElement | null;
+        }
+        return false;
+      })(node as HTMLElement),
     );
     const field = extractOneDynamicField(
       node as HTMLElement,
@@ -737,10 +706,7 @@ export function extractJetDynamicFields(
 export function buildDynamicFieldCatalog(
   fields: JetDynamicField[],
 ): WordPressArchitecture["dynamicFieldCatalog"] {
-  const map = new Map<
-    string,
-    WordPressArchitecture["dynamicFieldCatalog"][number]
-  >();
+  const map = new Map<string, WordPressArchitecture["dynamicFieldCatalog"][number]>();
   for (const f of fields) {
     const k = `${f.kind}:${f.key}`;
     const prev = map.get(k);
@@ -755,7 +721,11 @@ export function buildDynamicFieldCatalog(
       });
     } else {
       prev.occurrences += 1;
-      if (f.sampleValue && prev.sampleValues.length < 5 && !prev.sampleValues.includes(f.sampleValue)) {
+      if (
+        f.sampleValue &&
+        prev.sampleValues.length < 5 &&
+        !prev.sampleValues.includes(f.sampleValue)
+      ) {
         prev.sampleValues.push(f.sampleValue);
       }
       if (prev.source === "unknown" && f.source !== "unknown") prev.source = f.source;
@@ -827,8 +797,7 @@ function endpointResult(
   summary: string,
 ): WpRestEndpointResult {
   const ok = status != null && status >= 200 && status < 400 && json != null;
-  const preview =
-    text.length > 4000 ? `${text.slice(0, 4000)}…[truncated]` : text;
+  const preview = text.length > 4000 ? `${text.slice(0, 4000)}…[truncated]` : text;
   return {
     path,
     url,
@@ -881,7 +850,6 @@ function truncateDeep(value: unknown, depth: number, maxKeys: number): JsonValue
   return value === undefined ? null : String(value);
 }
 
-
 function summarizeRoot(json: unknown): { summary: string; namespaces: string[] } {
   if (!json || typeof json !== "object") {
     return { summary: "invalid JSON root", namespaces: [] };
@@ -901,10 +869,7 @@ function summarizeRoot(json: unknown): { summary: string; namespaces: string[] }
 function extractFieldsFromItem(item: unknown): JetCctType["fields"] {
   if (!item || typeof item !== "object") return [];
   const o = item as Record<string, unknown>;
-  const meta =
-    o.meta && typeof o.meta === "object"
-      ? (o.meta as Record<string, unknown>)
-      : o;
+  const meta = o.meta && typeof o.meta === "object" ? (o.meta as Record<string, unknown>) : o;
   const skip = new Set([
     "id",
     "_ID",
@@ -1048,9 +1013,7 @@ export function extractJetListingGrids(html: string, base: string): JetListingGr
       itemCount: items.length,
       itemTemplate,
       settingsHints,
-      dynamicFields: itemDynamicFields.length
-        ? itemDynamicFields
-        : gridFields.slice(0, 40),
+      dynamicFields: itemDynamicFields.length ? itemDynamicFields : gridFields.slice(0, 40),
     });
     if (grids.length >= 30) break;
   }
@@ -1071,15 +1034,11 @@ export function extractElementorSections(html: string): ElementorSection[] {
   for (const node of nodes) {
     const dataId = node.getAttribute("data-id") || null;
     const elementorType =
-      node.getAttribute("data-elementor-type") ||
-      node.getAttribute("data-element_type") ||
-      null;
+      node.getAttribute("data-elementor-type") || node.getAttribute("data-element_type") || null;
     const classes = (node.getAttribute("class") || "").split(/\s+/).filter(Boolean);
     if (
       !elementorType &&
-      !classes.some((c) =>
-        /elementor-section|elementor-top-section|e-con-full|e-parent/.test(c),
-      )
+      !classes.some((c) => /elementor-section|elementor-top-section|e-con-full|e-parent/.test(c))
     ) {
       continue;
     }
@@ -1116,7 +1075,10 @@ export function extractElementorSections(html: string): ElementorSection[] {
   return sections;
 }
 
-export function extractNavFooterLinks(html: string, base: string): {
+export function extractNavFooterLinks(
+  html: string,
+  base: string,
+): {
   navLinks: string[];
   footerLinks: string[];
 } {
@@ -1143,10 +1105,7 @@ export function extractNavFooterLinks(html: string, base: string): {
       "header, nav, .site-header, .elementor-location-header, #site-navigation, .main-navigation",
       80,
     ),
-    footerLinks: collect(
-      "footer, .site-footer, .elementor-location-footer, #colophon",
-      80,
-    ),
+    footerLinks: collect("footer, .site-footer, .elementor-location-footer, #colophon", 80),
   };
 }
 
@@ -1199,7 +1158,10 @@ export async function fetchSitemapUrls(origin: string): Promise<string[]> {
   return urls;
 }
 
-function detectWpFromHtml(html: string, headers: Record<string, string>): {
+function detectWpFromHtml(
+  html: string,
+  headers: Record<string, string>,
+): {
   isWordPress: boolean;
   isJetEngine: boolean;
   isElementor: boolean;
@@ -1208,10 +1170,8 @@ function detectWpFromHtml(html: string, headers: Record<string, string>): {
     /wp-content|wp-includes|wp-json|wordpress/i.test(html) ||
     /wordpress/i.test(headers["x-powered-by"] || "") ||
     Boolean(headers["link"]?.includes("wp-json"));
-  const isJetEngine =
-    /jet-engine|jet-listing|jet-cct|jet-smart-filters|JetEngine/i.test(html);
-  const isElementor =
-    /elementor|data-elementor-type|elementor-widget/i.test(html);
+  const isJetEngine = /jet-engine|jet-listing|jet-cct|jet-smart-filters|JetEngine/i.test(html);
+  const isElementor = /elementor|data-elementor-type|elementor-widget/i.test(html);
   return { isWordPress, isJetEngine, isElementor };
 }
 
@@ -1273,154 +1233,142 @@ export async function extractWordPressArchitecture(opts: {
   const liveRest = opts.liveRest !== false;
 
   if (liveRest) {
-  try {
-    const rootUrl = `${origin}/wp-json/`;
-    const rootRes = await fetchJson(rootUrl);
-    const { summary, namespaces } = summarizeRoot(rootRes.json);
-    rest.root = endpointResult(
-      "/wp-json/",
-      rootUrl,
-      rootRes.status,
-      rootRes.json,
-      rootRes.text,
-      summary,
-    );
-    rest.namespaces = namespaces;
-    if (rest.root.ok) {
-      notes.push(`WP REST root OK (${namespaces.length} namespaces).`);
-      flags.isWordPress = true;
-    }
-  } catch (e) {
-    notes.push(
-      `WP REST root unavailable: ${e instanceof Error ? e.message : "error"}`,
-    );
-  }
-
-  for (const path of [
-    "/wp-json/wp/v2/pages?per_page=20",
-    "/wp-json/wp/v2/posts?per_page=10",
-  ] as const) {
     try {
-      const url = `${origin}${path}`;
-      const res = await fetchJson(url);
-      const count = Array.isArray(res.json) ? res.json.length : 0;
-      const result = endpointResult(
-        path.split("?")[0],
-        url,
-        res.status,
-        res.json,
-        res.text,
-        Array.isArray(res.json)
-          ? `${count} records`
-          : res.json
-            ? "JSON objekt"
-            : "bez JSON",
+      const rootUrl = `${origin}/wp-json/`;
+      const rootRes = await fetchJson(rootUrl);
+      const { summary, namespaces } = summarizeRoot(rootRes.json);
+      rest.root = endpointResult(
+        "/wp-json/",
+        rootUrl,
+        rootRes.status,
+        rootRes.json,
+        rootRes.text,
+        summary,
       );
-      if (path.includes("/pages")) rest.pages = result;
-      else rest.posts = result;
-      if (result.ok) flags.isWordPress = true;
-    } catch {
-      /* skip */
+      rest.namespaces = namespaces;
+      if (rest.root.ok) {
+        notes.push(`WP REST root OK (${namespaces.length} namespaces).`);
+        flags.isWordPress = true;
+      }
+    } catch (e) {
+      notes.push(`WP REST root unavailable: ${e instanceof Error ? e.message : "error"}`);
     }
-  }
 
-  const jetPaths = [
-    "/wp-json/jet-cct/",
-    "/wp-json/jet-engine/v2/",
-    "/wp-json/jet-engine/",
-  ];
-  for (const path of jetPaths) {
-    try {
-      const url = `${origin}${path}`;
-      const res = await fetchJson(url);
-      const result = endpointResult(
-        path,
-        url,
-        res.status,
-        res.json,
-        res.text,
-        res.json ? "Jet endpoint response" : "no JSON",
-      );
-      if (path === "/wp-json/jet-cct/") {
-        rest.jetCctIndex = result;
-        if (result.ok) {
-          flags.isJetEngine = true;
-          notes.push("JetEngine CCT index found.");
-          const routes =
-            res.json &&
-            typeof res.json === "object" &&
-            (res.json as { routes?: Record<string, unknown> }).routes
-              ? Object.keys((res.json as { routes: Record<string, unknown> }).routes)
-              : [];
-          const cctSlugs = new Set<string>();
-          for (const r of routes) {
-            const m = r.match(/\/jet-cct\/([a-zA-Z0-9_-]+)/);
-            if (m) cctSlugs.add(m[1]);
-          }
-          for (const ns of rest.namespaces) {
-            const m = ns.match(/^jet-cct\/([a-zA-Z0-9_-]+)/);
-            if (m) cctSlugs.add(m[1]);
-          }
-          if (cctSlugs.size === 0) {
-            const htmlCct = opts.html.matchAll(/jet-cct[_/]([a-zA-Z0-9_-]+)/gi);
-            for (const m of htmlCct) cctSlugs.add(m[1]);
-          }
+    for (const path of [
+      "/wp-json/wp/v2/pages?per_page=20",
+      "/wp-json/wp/v2/posts?per_page=10",
+    ] as const) {
+      try {
+        const url = `${origin}${path}`;
+        const res = await fetchJson(url);
+        const count = Array.isArray(res.json) ? res.json.length : 0;
+        const result = endpointResult(
+          path.split("?")[0],
+          url,
+          res.status,
+          res.json,
+          res.text,
+          Array.isArray(res.json) ? `${count} records` : res.json ? "JSON objekt" : "bez JSON",
+        );
+        if (path.includes("/pages")) rest.pages = result;
+        else rest.posts = result;
+        if (result.ok) flags.isWordPress = true;
+      } catch {
+        /* skip */
+      }
+    }
 
-          let i = 0;
-          for (const slug of cctSlugs) {
-            if (i++ >= MAX_CCT_TYPES) break;
-            if (slug === "jet-cct" || slug === "v1" || slug === "v2") continue;
-            try {
-              const cctUrl = `${origin}/wp-json/jet-cct/${slug}?per_page=${MAX_CCT_ITEMS}`;
-              const cctRes = await fetchJson(cctUrl);
-              if (cctRes.status >= 200 && cctRes.status < 400 && Array.isArray(cctRes.json)) {
-                const items = cctRes.json as unknown[];
-                const fields = items[0] ? extractFieldsFromItem(items[0]) : [];
-                cctTypes.push({
-                  slug,
-                  endpoint: `/wp-json/jet-cct/${slug}`,
-                  itemCount: items.length,
-                  fields,
-                  sampleItems: items
-                    .slice(0, 3)
-                    .map((it) => truncateDeep(it, 2, 30)),
-                  schemaHints: {
-                    source: "inferred-from-public-items",
-                    fieldCount: fields.length,
-                  },
-                });
-              } else if (
-                cctRes.status >= 200 &&
-                cctRes.status < 400 &&
-                cctRes.json &&
-                typeof cctRes.json === "object"
-              ) {
-                cctTypes.push({
-                  slug,
-                  endpoint: `/wp-json/jet-cct/${slug}`,
-                  itemCount: null,
-                  fields: extractFieldsFromItem(cctRes.json),
-                  sampleItems: [truncateDeep(cctRes.json, 2, 30)],
-                  schemaHints: { source: "object-response" },
-                });
+    const jetPaths = ["/wp-json/jet-cct/", "/wp-json/jet-engine/v2/", "/wp-json/jet-engine/"];
+    for (const path of jetPaths) {
+      try {
+        const url = `${origin}${path}`;
+        const res = await fetchJson(url);
+        const result = endpointResult(
+          path,
+          url,
+          res.status,
+          res.json,
+          res.text,
+          res.json ? "Jet endpoint response" : "no JSON",
+        );
+        if (path === "/wp-json/jet-cct/") {
+          rest.jetCctIndex = result;
+          if (result.ok) {
+            flags.isJetEngine = true;
+            notes.push("JetEngine CCT index found.");
+            const routes =
+              res.json &&
+              typeof res.json === "object" &&
+              (res.json as { routes?: Record<string, unknown> }).routes
+                ? Object.keys((res.json as { routes: Record<string, unknown> }).routes)
+                : [];
+            const cctSlugs = new Set<string>();
+            for (const r of routes) {
+              const m = r.match(/\/jet-cct\/([a-zA-Z0-9_-]+)/);
+              if (m) cctSlugs.add(m[1]);
+            }
+            for (const ns of rest.namespaces) {
+              const m = ns.match(/^jet-cct\/([a-zA-Z0-9_-]+)/);
+              if (m) cctSlugs.add(m[1]);
+            }
+            if (cctSlugs.size === 0) {
+              const htmlCct = opts.html.matchAll(/jet-cct[_/]([a-zA-Z0-9_-]+)/gi);
+              for (const m of htmlCct) cctSlugs.add(m[1]);
+            }
+
+            let i = 0;
+            for (const slug of cctSlugs) {
+              if (i++ >= MAX_CCT_TYPES) break;
+              if (slug === "jet-cct" || slug === "v1" || slug === "v2") continue;
+              try {
+                const cctUrl = `${origin}/wp-json/jet-cct/${slug}?per_page=${MAX_CCT_ITEMS}`;
+                const cctRes = await fetchJson(cctUrl);
+                if (cctRes.status >= 200 && cctRes.status < 400 && Array.isArray(cctRes.json)) {
+                  const items = cctRes.json as unknown[];
+                  const fields = items[0] ? extractFieldsFromItem(items[0]) : [];
+                  cctTypes.push({
+                    slug,
+                    endpoint: `/wp-json/jet-cct/${slug}`,
+                    itemCount: items.length,
+                    fields,
+                    sampleItems: items.slice(0, 3).map((it) => truncateDeep(it, 2, 30)),
+                    schemaHints: {
+                      source: "inferred-from-public-items",
+                      fieldCount: fields.length,
+                    },
+                  });
+                } else if (
+                  cctRes.status >= 200 &&
+                  cctRes.status < 400 &&
+                  cctRes.json &&
+                  typeof cctRes.json === "object"
+                ) {
+                  cctTypes.push({
+                    slug,
+                    endpoint: `/wp-json/jet-cct/${slug}`,
+                    itemCount: null,
+                    fields: extractFieldsFromItem(cctRes.json),
+                    sampleItems: [truncateDeep(cctRes.json, 2, 30)],
+                    schemaHints: { source: "object-response" },
+                  });
+                }
+              } catch {
+                /* skip type */
               }
-            } catch {
-              /* skip type */
             }
           }
+        } else if (result.ok) {
+          rest.otherEndpoints.push(result);
+          flags.isJetEngine = true;
         }
-      } else if (result.ok) {
-        rest.otherEndpoints.push(result);
-        flags.isJetEngine = true;
+      } catch {
+        /* skip */
       }
-    } catch {
-      /* skip */
     }
-  }
 
-  if (cctTypes.length === 0 && rest.namespaces.some((n) => n.startsWith("jet-cct"))) {
-    flags.isJetEngine = true;
-  }
+    if (cctTypes.length === 0 && rest.namespaces.some((n) => n.startsWith("jet-cct"))) {
+      flags.isJetEngine = true;
+    }
   } else {
     notes.push("Live REST disabled — DOM extract only (listings, Elementor, nav/footer).");
   }

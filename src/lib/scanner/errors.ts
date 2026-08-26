@@ -7,7 +7,6 @@ export type ApiErrorBody = {
   error: string;
   code?: string;
   details?: string | number | boolean | null | Record<string, string | number | boolean | null>;
-
 };
 
 export type ApiSuccess<T> = { ok: true } & T;

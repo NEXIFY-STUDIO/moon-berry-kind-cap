@@ -9,10 +9,7 @@ import {
   ScanLine,
   X,
 } from "lucide-react";
-import {
-  ScanForm,
-  type ScanFormDeepLink,
-} from "@/components/blueprint/scan-form";
+import { ScanForm, type ScanFormDeepLink } from "@/components/blueprint/scan-form";
 import { ScanHeroBg } from "@/components/blueprint/scan-hero-bg";
 import { BlueprintView } from "@/components/blueprint/blueprint-view";
 import { HistoryList } from "@/components/blueprint/history-list";
@@ -316,8 +313,10 @@ function HomePage() {
                     pages: blueprint.stats?.pageCount ?? 1,
                     assets: blueprint.stats?.capturedAssetCount ?? 0,
                     tech:
-                      blueprint.tech?.slice(0, 3).map((x) => x.name).join(" · ") ||
-                      "—",
+                      blueprint.tech
+                        ?.slice(0, 3)
+                        .map((x) => x.name)
+                        .join(" · ") || "—",
                   })}
                 </div>
               </div>
@@ -359,11 +358,7 @@ function HomePage() {
 
       {overlay === "history" && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-bg/70 backdrop-blur-sm">
-          <div
-            className="absolute inset-0"
-            onClick={() => setOverlay("none")}
-            aria-hidden
-          />
+          <div className="absolute inset-0" onClick={() => setOverlay("none")} aria-hidden />
           <div className="relative z-10 w-full sm:max-w-md max-h-[85dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-border bg-bg-elevated shadow-soft">
             <div className="sticky top-0 flex items-center justify-between px-4 py-3 border-b border-border bg-bg-elevated">
               <h3 className="text-sm font-semibold">{t("action.historyTitle")}</h3>
@@ -395,11 +390,7 @@ function HomePage() {
 
       {overlay === "compare" && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-bg/70 backdrop-blur-sm">
-          <div
-            className="absolute inset-0"
-            onClick={() => setOverlay("none")}
-            aria-hidden
-          />
+          <div className="absolute inset-0" onClick={() => setOverlay("none")} aria-hidden />
           <div className="relative z-10 w-full sm:max-w-md max-h-[85dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-border bg-bg-elevated shadow-soft">
             <div className="sticky top-0 flex items-center justify-between px-4 py-3 border-b border-border bg-bg-elevated">
               <h3 className="text-sm font-semibold">{t("action.compare")}</h3>

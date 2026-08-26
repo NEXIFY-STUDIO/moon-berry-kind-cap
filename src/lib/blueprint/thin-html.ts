@@ -32,9 +32,7 @@ export function hasSpaShellMarkers(html: string): boolean {
   const h = html.toLowerCase();
   return (
     /id=["'](__next|root|app|__nuxt|__svelte|sapper)["']/.test(h) ||
-    /data-reactroot|data-reactid|_next\/static|__next_f|ng-version|ng-app/.test(
-      h,
-    ) ||
+    /data-reactroot|data-reactid|_next\/static|__next_f|ng-version|ng-app/.test(h) ||
     /window\.__NEXT_DATA__|__NUXT__|vite\/client|@vite\/client/.test(html) ||
     /type=["']module["'][^>]+src=["'][^"']*\/(assets|static|_next)\//.test(h)
   );
@@ -59,8 +57,7 @@ export function detectThinHtml(opts: {
   const reasons: string[] = [];
 
   const looksLikeSpa = spaTech || spaMarkers;
-  const thinContent =
-    textLen < threshold || (fewHeadings && textLen < threshold * 2);
+  const thinContent = textLen < threshold || (fewHeadings && textLen < threshold * 2);
 
   if (!looksLikeSpa && !thinContent) {
     return { isThinHtml: false, reasons: [] };
@@ -76,9 +73,7 @@ export function detectThinHtml(opts: {
   }
 
   if (spaTech) {
-    const names = opts.tech
-      .filter((t) => SPA_TECH.has(t.name))
-      .map((t) => t.name);
+    const names = opts.tech.filter((t) => SPA_TECH.has(t.name)).map((t) => t.name);
     reasons.push(`Detected SPA stack: ${[...new Set(names)].join(", ")}.`);
   } else if (spaMarkers) {
     reasons.push("SPA shell markers found (#root / #__next / __NEXT_DATA__).");
@@ -91,13 +86,10 @@ export function detectThinHtml(opts: {
     reasons.push("Minimal number of links in initial HTML.");
   }
   if (opts.rendered === false && looksLikeSpa && thinContent) {
-    reasons.push(
-      "Headless render was not used or failed — try enabling “Headless render”.",
-    );
+    reasons.push("Headless render was not used or failed — try enabling “Headless render”.");
   }
 
-  const isThinHtml =
-    (looksLikeSpa && thinContent) || textLen < 40 || reasons.length >= 2;
+  const isThinHtml = (looksLikeSpa && thinContent) || textLen < 40 || reasons.length >= 2;
 
   return { isThinHtml, reasons: isThinHtml ? reasons : [] };
 }

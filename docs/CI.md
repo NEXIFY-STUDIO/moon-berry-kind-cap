@@ -2,12 +2,12 @@
 
 ## Source of truth
 
-| Gate | Command | Status |
-|------|---------|--------|
-| Typecheck | `npm run typecheck` | required |
-| Unit + integration | `npm run test:unit` | required (271 tests) |
-| Production build | `npm run build` | required |
-| One-shot | `npm run ci:verify` | runs all three + posts GitHub status |
+| Gate               | Command             | Status                               |
+| ------------------ | ------------------- | ------------------------------------ |
+| Typecheck          | `npm run typecheck` | required                             |
+| Unit + integration | `npm run test:unit` | required (271 tests)                 |
+| Production build   | `npm run build`     | required                             |
+| One-shot           | `npm run ci:verify` | runs all three + posts GitHub status |
 
 ## GitHub Actions
 

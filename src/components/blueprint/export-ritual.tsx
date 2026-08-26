@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Download,
   FileArchive,
@@ -189,10 +182,7 @@ function NeonNetwork({
   percent: number;
 }) {
   const mobile = isMobileViewport();
-  const { nodes, edges } = useMemo(
-    () => buildNetwork(seed, mobile),
-    [seed, mobile],
-  );
+  const { nodes, edges } = useMemo(() => buildNetwork(seed, mobile), [seed, mobile]);
 
   const nodeReveal = Math.min(1, Math.max(0, (percent - 10) / 55));
   const edgeReveal = Math.min(1, Math.max(0, (percent - 20) / 50));
@@ -200,11 +190,7 @@ function NeonNetwork({
   const core = nodes.find((n) => n.core) || nodes[0];
 
   return (
-    <svg
-      viewBox="0 0 100 100"
-      className="export-ritual-net w-full h-full"
-      aria-hidden
-    >
+    <svg viewBox="0 0 100 100" className="export-ritual-net w-full h-full" aria-hidden>
       {edges.map((e, i) => {
         const a = nodes[e.a];
         const b = nodes[e.b];
@@ -274,8 +260,7 @@ export function ExportRitualOverlay({
   const Icon = kindIcon(state.kind);
   const showDialog = state.phase === "ready" && prepared;
   const showError = state.phase === "error";
-  const showWeave =
-    state.busy || state.phase === "release" || state.phase === "ready";
+  const showWeave = state.busy || state.phase === "release" || state.phase === "ready";
 
   return (
     <div
@@ -301,10 +286,7 @@ export function ExportRitualOverlay({
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
           <div className="flex items-center gap-2 min-w-0">
             <Icon className="size-4 text-accent shrink-0" />
-            <h3
-              id="export-ritual-title"
-              className="text-sm font-semibold truncate"
-            >
+            <h3 id="export-ritual-title" className="text-sm font-semibold truncate">
               {t(phaseLabelKey(state.phase) as "export.ritual.preparing")}
             </h3>
           </div>
@@ -322,14 +304,8 @@ export function ExportRitualOverlay({
         <div className="p-4 space-y-4">
           {showWeave && !showError && (
             <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-[var(--radius-md)] border border-border bg-bg overflow-hidden export-ritual-stage">
-              <NeonNetwork
-                seed={seed}
-                phase={state.phase}
-                percent={state.percent}
-              />
-              {(state.phase === "lock" ||
-                state.phase === "release" ||
-                state.phase === "ready") && (
+              <NeonNetwork seed={seed} phase={state.phase} percent={state.percent} />
+              {(state.phase === "lock" || state.phase === "release" || state.phase === "ready") && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div
                     className={cn(
@@ -345,10 +321,7 @@ export function ExportRitualOverlay({
           )}
 
           {state.busy && (
-            <div
-              className="flex items-center justify-between gap-3"
-              aria-live="polite"
-            >
+            <div className="flex items-center justify-between gap-3" aria-live="polite">
               <div className="flex items-center gap-2 text-sm text-fg-muted">
                 <Loader2 className="size-4 animate-spin text-accent" />
                 <span>{t(phaseLabelKey(state.phase) as "export.ritual.preparing")}</span>
@@ -514,7 +487,7 @@ export function ExportRitualBar({
         </Button>
       </div>
 
-      {(ritual.state.phase !== "idle") && (
+      {ritual.state.phase !== "idle" && (
         <ExportRitualOverlay
           state={ritual.state}
           prepared={ritual.prepared}

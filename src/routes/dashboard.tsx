@@ -3,14 +3,7 @@
  * When approved, this becomes the production dashboard route.
  */
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  GitCompareArrows,
-  History,
-  Home,
-  Import,
-  LayoutDashboard,
-  ScanLine,
-} from "lucide-react";
+import { GitCompareArrows, History, Home, Import, LayoutDashboard, ScanLine } from "lucide-react";
 import { ToolCard } from "@/components/dashboard/tool-card";
 import {
   TOOL_CARDS,
@@ -108,11 +101,7 @@ function DashboardPage() {
         <div className="p-3 border-t border-border text-[11px] text-fg-subtle space-y-1">
           <p className="font-medium text-warning/90">TEST ROUTE</p>
           <p className="mono">/dashboard</p>
-          <p>
-            {sk
-              ? "Po schválení sa stane ostrou verziou"
-              : "Promote when UI is approved"}
-          </p>
+          <p>{sk ? "Po schválení sa stane ostrou verziou" : "Promote when UI is approved"}</p>
         </div>
       </aside>
 
@@ -138,14 +127,10 @@ function DashboardPage() {
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-subtle px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-fg-muted">
                 <span className="size-1.5 rounded-full bg-accent" />
                 {sk ? "Nástroje" : "Tools"}
-                <span className="text-warning font-mono normal-case tracking-normal">
-                  · test
-                </span>
+                <span className="text-warning font-mono normal-case tracking-normal">· test</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-balance">
-                {sk
-                  ? "Katalóg Blueprint nástrojov."
-                  : "Blueprint tools catalog."}
+                {sk ? "Katalóg Blueprint nástrojov." : "Blueprint tools catalog."}
               </h1>
               <p className="text-sm text-fg-muted max-w-2xl text-balance">
                 {sk
@@ -153,8 +138,8 @@ function DashboardPage() {
                   : "Each tool launches an existing app feature — scan, analysis, WordPress extract, export, or AI rebuild."}
               </p>
               <p className="text-xs text-fg-subtle">
-                {TOOL_CARDS.length} {sk ? "nástrojov" : "tools"} ·{" "}
-                {TOOL_CATEGORIES.length} {sk ? "kategórií" : "categories"}
+                {TOOL_CARDS.length} {sk ? "nástrojov" : "tools"} · {TOOL_CATEGORIES.length}{" "}
+                {sk ? "kategórií" : "categories"}
               </p>
             </div>
 
@@ -174,17 +159,11 @@ function DashboardPage() {
                         </p>
                       )}
                     </div>
-                    <span className="text-[11px] mono text-fg-subtle shrink-0">
-                      {cards.length}
-                    </span>
+                    <span className="text-[11px] mono text-fg-subtle shrink-0">{cards.length}</span>
                   </div>
                   <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {cards.map((card) => (
-                      <ToolCard
-                        key={card.id}
-                        card={card}
-                        onActivate={handleActivate}
-                      />
+                      <ToolCard key={card.id} card={card} onActivate={handleActivate} />
                     ))}
                   </div>
                 </section>

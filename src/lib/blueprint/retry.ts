@@ -9,9 +9,7 @@ export const TRANSIENT_HTTP_STATUSES = new Set([
   504, // Gateway Timeout
 ]);
 
-export function isTransientHttpStatus(
-  status: number | null | undefined,
-): boolean {
+export function isTransientHttpStatus(status: number | null | undefined): boolean {
   return status != null && TRANSIENT_HTTP_STATUSES.has(status);
 }
 
@@ -24,10 +22,8 @@ export function isTransientError(err: unknown): boolean {
       return /timeout|timed out|aborted due to timeout/i.test(err.message);
     }
     const msg = `${err.name} ${err.message}`.toLowerCase();
-    return (
-      /timeout|timed out|etimedout|econnreset|econnrefused|econnaborted|epipe|enetunreach|ehostunreach|eai_again|enotfound|socket|network|fetch failed|failed to fetch|load failed|429|502|503|504|temporarily unavailable|try again/i.test(
-        msg,
-      )
+    return /timeout|timed out|etimedout|econnreset|econnrefused|econnaborted|epipe|enetunreach|ehostunreach|eai_again|enotfound|socket|network|fetch failed|failed to fetch|load failed|429|502|503|504|temporarily unavailable|try again/i.test(
+      msg,
     );
   }
   if (typeof err === "string") {
@@ -110,10 +106,7 @@ export async function withRetry<T>(
       return await fn(attempt);
     } catch (err) {
       lastError = err;
-      const canRetry =
-        attempt < maxAttempts &&
-        !opts.signal?.aborted &&
-        shouldRetry(err, attempt);
+      const canRetry = attempt < maxAttempts && !opts.signal?.aborted && shouldRetry(err, attempt);
       if (!canRetry) throw err;
       const delayMs = computeBackoffMs(attempt, baseDelayMs, maxDelayMs);
       opts.onRetry?.({
@@ -125,9 +118,7 @@ export async function withRetry<T>(
       await sleep(delayMs, opts.signal);
     }
   }
-  throw lastError instanceof Error
-    ? lastError
-    : new Error(String(lastError ?? "Retry failed"));
+  throw lastError instanceof Error ? lastError : new Error(String(lastError ?? "Retry failed"));
 }
 
 /**

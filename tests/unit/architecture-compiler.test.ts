@@ -88,18 +88,14 @@ describe("SPA-Aware UI Architecture Compiler", () => {
   });
 
   it("aggressive thinHtmlMode note when isThinHtml", () => {
-    const out = generateArchitectureCompilerPrompt(
-      makeMinimalBlueprint({ isThinHtml: true }),
-    );
+    const out = generateArchitectureCompilerPrompt(makeMinimalBlueprint({ isThinHtml: true }));
     expect(out.userPrompt).toMatch(/isThinHtml=true|thinHtmlMode: aggressive/i);
     expect(out.meta.thinHtml).toBe(true);
   });
 
   it("does not embed full HTML from blueprint", () => {
     const huge = "<html>" + "x".repeat(5000) + "</html>";
-    const out = generateArchitectureCompilerPrompt(
-      makeMinimalBlueprint({ html: huge }),
-    );
+    const out = generateArchitectureCompilerPrompt(makeMinimalBlueprint({ html: huge }));
     expect(out.fullPrompt.includes(huge)).toBe(false);
     expect(out.fullPrompt.length).toBeLessThan(80_000);
   });

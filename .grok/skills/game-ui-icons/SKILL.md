@@ -15,7 +15,6 @@ UI is a SYSTEM: the set matters more than any piece.
 Users state WHAT they need, not how — apply everything here even when
 the request never mentions it.
 
-
 ## 1. Interaction states (normal/hover/pressed)
 
 - Generate NORMAL first; hover and pressed are `image_edit`s of it with an

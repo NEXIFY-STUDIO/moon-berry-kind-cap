@@ -132,14 +132,10 @@ async function syncFromRemote(): Promise<void> {
     const localTs = loc.updatedAt;
     if (loc.blueprint.contentHash !== item.contentHash) {
       if (localTs > remoteTs) {
-        console.warn(
-          `[history] conflict ${item.id}: local newer (hash differ) — pushing local`,
-        );
+        console.warn(`[history] conflict ${item.id}: local newer (hash differ) — pushing local`);
         await pushLocal(loc.blueprint);
       } else if (remoteTs > localTs) {
-        console.warn(
-          `[history] conflict ${item.id}: remote newer (hash differ) — pulling remote`,
-        );
+        console.warn(`[history] conflict ${item.id}: remote newer (hash differ) — pulling remote`);
         await pullRemoteFull(item.id, remoteTs);
       } else {
         console.warn(
@@ -194,9 +190,7 @@ export async function list(): Promise<HistorySummary[]> {
     try {
       const remote = await listBlueprints();
       // Prefer remote order; enrich with local remoteOnly flags / tech
-      const localMap = new Map(
-        listLocalBlueprints().map((s) => [s.id, s] as const),
-      );
+      const localMap = new Map(listLocalBlueprints().map((s) => [s.id, s] as const));
       const items: HistorySummary[] = remote.items.map((r) => {
         const loc = localMap.get(r.id);
         return {
@@ -275,9 +269,7 @@ export async function save(blueprint: Blueprint): Promise<void> {
 
   if (localResult.remoteOnly && mode === "remote") {
     // full body on DB only — local is marker
-    console.info(
-      `[history] ${stamped.id} stored remotely (local cache slimmed)`,
-    );
+    console.info(`[history] ${stamped.id} stored remotely (local cache slimmed)`);
   }
 }
 

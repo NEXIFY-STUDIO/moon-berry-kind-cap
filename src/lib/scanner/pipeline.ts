@@ -30,8 +30,7 @@ export type PipelineFetchResult = {
 };
 
 const MAX_HTML_BYTES = 2_500_000;
-const USER_AGENT =
-  "BlueprintScanner/1.2 (+public frontend reconstruction; pipeline)";
+const USER_AGENT = "BlueprintScanner/1.2 (+public frontend reconstruction; pipeline)";
 
 function pe(
   stage: PartialError["stage"],
@@ -75,8 +74,7 @@ async function httpFetch(
       headers[k.toLowerCase()] = v;
     });
     const buf = new Uint8Array(await res.arrayBuffer());
-    const sliced =
-      buf.byteLength > MAX_HTML_BYTES ? buf.slice(0, MAX_HTML_BYTES) : buf;
+    const sliced = buf.byteLength > MAX_HTML_BYTES ? buf.slice(0, MAX_HTML_BYTES) : buf;
     const text = new TextDecoder("utf-8", { fatal: false }).decode(sliced);
     return {
       text,
@@ -142,12 +140,7 @@ export async function fetchPageWithFallback(opts: {
       );
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") throw err;
-      partialErrors.push(
-        pe(
-          "headless",
-          err instanceof Error ? err.message : String(err),
-        ),
-      );
+      partialErrors.push(pe("headless", err instanceof Error ? err.message : String(err)));
     }
   }
 
@@ -159,9 +152,7 @@ export async function fetchPageWithFallback(opts: {
   try {
     const page = await httpFn(url, opts.signal);
     if (page.status >= 400) {
-      partialErrors.push(
-        pe("http", `HTTP ${page.status}`, page.status),
-      );
+      partialErrors.push(pe("http", `HTTP ${page.status}`, page.status));
       // 403/429/5xx → try wayback if allowed
       if (!opts.wantWayback) {
         // still return body if any (graceful) for soft 404s with content
@@ -197,9 +188,7 @@ export async function fetchPageWithFallback(opts: {
     }
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") throw err;
-    partialErrors.push(
-      pe("http", err instanceof Error ? err.message : String(err)),
-    );
+    partialErrors.push(pe("http", err instanceof Error ? err.message : String(err)));
     if (!opts.wantWayback) {
       throw err instanceof Error ? err : new Error("HTTP fetch failed");
     }
@@ -221,9 +210,7 @@ export async function fetchPageWithFallback(opts: {
       }
       const page = await httpFn(snap.url, opts.signal);
       if (page.status >= 400) {
-        partialErrors.push(
-          pe("wayback", `Wayback HTTP ${page.status}`, page.status),
-        );
+        partialErrors.push(pe("wayback", `Wayback HTTP ${page.status}`, page.status));
         throw new Error(`Wayback snapshot returned HTTP ${page.status}.`);
       }
       return {
@@ -240,16 +227,12 @@ export async function fetchPageWithFallback(opts: {
       };
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") throw err;
-      partialErrors.push(
-        pe("wayback", err instanceof Error ? err.message : String(err)),
-      );
+      partialErrors.push(pe("wayback", err instanceof Error ? err.message : String(err)));
       throw err instanceof Error ? err : new Error("Wayback fallback failed");
     }
   }
 
-  throw new Error(
-    partialErrors.map((e) => e.message).join(" | ") || "All fetch stages failed",
-  );
+  throw new Error(partialErrors.map((e) => e.message).join(" | ") || "All fetch stages failed");
 }
 
 /** Record non-fatal stage errors without throwing */

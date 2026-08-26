@@ -9,17 +9,17 @@ Core engine: `src/lib/blueprint/scan.ts` → `scanToBlueprint`
 
 Zod-validated input (`scanSchema`):
 
-| Field | Type | Default / range | Description |
-|-------|------|-----------------|-------------|
-| `url` | string? | — | Public page URL |
-| `html` | string? | — | Raw HTML paste (requires one of url/html) |
-| `baseUrl` | string? | — | Origin for relative URLs in HTML mode |
-| `maxPages` | int | 1–20 | Same-origin crawl size |
-| `render` | boolean | typically true (URL) | Headless DOM |
-| `wayback` | boolean | typically true (URL) | archive.org fallback |
-| `captureAssets` | boolean | typically true | Download binaries into blueprint |
-| `wpJetEngine` | boolean | typically true | WP/Jet/Elementor extract |
-| `signal` | AbortSignal? | — | Cancel (passed from client when supported) |
+| Field           | Type         | Default / range      | Description                                |
+| --------------- | ------------ | -------------------- | ------------------------------------------ |
+| `url`           | string?      | —                    | Public page URL                            |
+| `html`          | string?      | —                    | Raw HTML paste (requires one of url/html)  |
+| `baseUrl`       | string?      | —                    | Origin for relative URLs in HTML mode      |
+| `maxPages`      | int          | 1–20                 | Same-origin crawl size                     |
+| `render`        | boolean      | typically true (URL) | Headless DOM                               |
+| `wayback`       | boolean      | typically true (URL) | archive.org fallback                       |
+| `captureAssets` | boolean      | typically true       | Download binaries into blueprint           |
+| `wpJetEngine`   | boolean      | typically true       | WP/Jet/Elementor extract                   |
+| `signal`        | AbortSignal? | —                    | Cancel (passed from client when supported) |
 
 HTML mode in UI forces `maxPages: 1`, `render: false`, `wayback: false`.
 
@@ -42,42 +42,42 @@ Side effects: in-memory map (≤40), best-effort `saveBlueprintDb`.
 ## `scanToBlueprint` (library)
 
 ```ts
-async function scanToBlueprint(req: ScanRequest): Promise<Blueprint>
+async function scanToBlueprint(req: ScanRequest): Promise<Blueprint>;
 ```
 
 `ScanRequest` mirrors the table above (`types.ts`). Throws on hard validation errors (invalid URL); pipeline prefers partial results for soft failures.
 
 ## Other server functions
 
-| Function | Method | Purpose |
-|----------|--------|---------|
-| `getBlueprint` | GET | `{ id }` → memory then DB |
-| `listBlueprints` | GET | Recent DB/memory summaries |
-| (compare helpers) | — | See `compareBlueprints` in `compare.ts` |
+| Function          | Method | Purpose                                 |
+| ----------------- | ------ | --------------------------------------- |
+| `getBlueprint`    | GET    | `{ id }` → memory then DB               |
+| `listBlueprints`  | GET    | Recent DB/memory summaries              |
+| (compare helpers) | —      | See `compareBlueprints` in `compare.ts` |
 
 Exact exports beyond scan may grow; check `server.ts`.
 
 ## Client storage (`storage.ts`)
 
-| Function | Description |
-|----------|-------------|
-| `saveBlueprintLocal(bp)` | Upsert into `localStorage` key `blueprint.vault.v1` (max 15) |
-| `listLocalBlueprints()` | Summaries for history UI |
-| `loadLocalBlueprint(id)` | Full blueprint or null |
-| `deleteLocalBlueprint(id)` | Remove one |
-| `exportBlueprintJson(bp)` | Safe pretty JSON string |
-| `downloadText(name, content, mime)` | Browser download helper |
-| `downloadElementorTemplate(bp)` | Writes `elementor-template-import.json` |
-| `exportBlueprintZip(bp)` | Async ZIP with assets + JSON |
+| Function                            | Description                                                  |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `saveBlueprintLocal(bp)`            | Upsert into `localStorage` key `blueprint.vault.v1` (max 15) |
+| `listLocalBlueprints()`             | Summaries for history UI                                     |
+| `loadLocalBlueprint(id)`            | Full blueprint or null                                       |
+| `deleteLocalBlueprint(id)`          | Remove one                                                   |
+| `exportBlueprintJson(bp)`           | Safe pretty JSON string                                      |
+| `downloadText(name, content, mime)` | Browser download helper                                      |
+| `downloadElementorTemplate(bp)`     | Writes `elementor-template-import.json`                      |
+| `exportBlueprintZip(bp)`            | Async ZIP with assets + JSON                                 |
 
 ## Export formats
 
-| Format | Content |
-|--------|---------|
-| JSON | Full Blueprint (base64 assets may be large; safe stringify) |
-| ZIP | JSON + captured files under `assets/…` |
-| Elementor | Schema `version: "0.4"`, `type: "page"`, containers/widgets |
-| AI Rebuild | `{ systemPrompt, userPrompt, fullPrompt, tailwindConfigJs, meta }` from `generateAiRebuildPrompt` |
+| Format       | Content                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| JSON         | Full Blueprint (base64 assets may be large; safe stringify)                                          |
+| ZIP          | JSON + captured files under `assets/…`                                                               |
+| Elementor    | Schema `version: "0.4"`, `type: "page"`, containers/widgets                                          |
+| AI Rebuild   | `{ systemPrompt, userPrompt, fullPrompt, tailwindConfigJs, meta }` from `generateAiRebuildPrompt`    |
 | Architecture | `{ systemPrompt, userPrompt, fullPrompt, evidence, meta }` from `generateArchitectureCompilerPrompt` |
 
 ## Compare

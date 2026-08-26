@@ -33,13 +33,7 @@ describe("design-system · forms + helpers", () => {
     const forms = extractDesignForms(html, "https://shop.test/");
     const cats = forms.map((f) => f.category);
     expect(cats).toEqual(
-      expect.arrayContaining([
-        "register",
-        "booking",
-        "newsletter",
-        "search",
-        "checkout",
-      ]),
+      expect.arrayContaining(["register", "booking", "newsletter", "search", "checkout"]),
     );
   });
 
@@ -53,8 +47,7 @@ describe("design-system · forms + helpers", () => {
   });
 
   it("toFullWpUploadUrl optionally strips -scaled", () => {
-    const u =
-      "https://cdn.test/wp-content/uploads/2024/01/photo-scaled.jpg";
+    const u = "https://cdn.test/wp-content/uploads/2024/01/photo-scaled.jpg";
     expect(toFullWpUploadUrl(u, false)).toContain("photo-scaled.jpg");
     expect(toFullWpUploadUrl(u, true)).toBe(
       "https://cdn.test/wp-content/uploads/2024/01/photo.jpg",

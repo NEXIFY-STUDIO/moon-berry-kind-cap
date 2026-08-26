@@ -247,7 +247,7 @@ describe("UI · BlueprintView", () => {
     downloadElementorTemplate.mockClear();
     exportBlueprintZip.mockClear();
     downloadText.mockClear();
-    
+
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: { writeText: vi.fn(async () => {}) },
@@ -266,39 +266,34 @@ describe("UI · BlueprintView", () => {
   });
 
   it("shows headless and wayback badges when set", () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     expect(container.textContent).toMatch(/headless|Wayback|wayback/i);
     unmount();
   });
 
   it("shows WP badge when wordpress.detected", () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     expect(container.textContent).toMatch(/WP|JetEngine|WordPress/i);
     unmount();
   });
 
   it("has Design tab with Elementor global colors", () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     const designTab = [...container.querySelectorAll("button, [role='tab']")].find(
-      (el) => /^Design$|^Dizajn$|Design|Dizajn/.test((el.textContent || "").trim()) ||
+      (el) =>
+        /^Design$|^Dizajn$|Design|Dizajn/.test((el.textContent || "").trim()) ||
         /Design|Dizajn/.test(el.textContent || ""),
     );
     expect(designTab).toBeTruthy();
     click(designTab!);
-    expect(container.textContent).toMatch(/Elementor|Colors|Farby|Typography|Typografia|primary|#111/i);
+    expect(container.textContent).toMatch(
+      /Elementor|Colors|Farby|Typography|Typografia|primary|#111/i,
+    );
     unmount();
   });
 
   it("WP tab shows dynamic fields catalog empty-safe", () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     const tab = [...container.querySelectorAll("button, [role='tab']")].find((el) =>
       /WP\s*\/\s*JetEngine|JetEngine/.test(el.textContent || ""),
     );
@@ -308,9 +303,7 @@ describe("UI · BlueprintView", () => {
   });
 
   it("Elementor tab shows compiler stats", () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     const tab = [...container.querySelectorAll("button, [role='tab']")].find((el) =>
       /Elementor JSON/.test(el.textContent || ""),
     );
@@ -343,9 +336,7 @@ describe("UI · BlueprintView", () => {
   });
 
   it("Structure tab lists forms with category", () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     const tab = [...container.querySelectorAll("button, [role='tab']")].find((el) =>
       /Štruktúra|Structure|Links|Odkazy|Form/.test(el.textContent || ""),
     );
@@ -357,9 +348,7 @@ describe("UI · BlueprintView", () => {
 
   it("download Elementor button starts export ritual", async () => {
     vi.useFakeTimers();
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     const btn = container.querySelector(
       '[data-testid="export-btn-elementor"]',
     ) as HTMLButtonElement;
@@ -377,12 +366,8 @@ describe("UI · BlueprintView", () => {
 
   it("download JSON button starts export ritual", async () => {
     vi.useFakeTimers();
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
-    const btn = container.querySelector(
-      '[data-testid="export-btn-json"]',
-    ) as HTMLButtonElement;
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
+    const btn = container.querySelector('[data-testid="export-btn-json"]') as HTMLButtonElement;
     click(btn);
     await flush();
     expect(container.querySelector('[data-testid="export-ritual-overlay"]')).toBeTruthy();
@@ -396,12 +381,8 @@ describe("UI · BlueprintView", () => {
 
   it("ZIP export starts ritual and prepares zip", async () => {
     vi.useFakeTimers();
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
-    const btn = container.querySelector(
-      '[data-testid="export-btn-zip"]',
-    ) as HTMLButtonElement;
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
+    const btn = container.querySelector('[data-testid="export-btn-zip"]') as HTMLButtonElement;
     click(btn);
     await flush();
     expect(container.querySelector('[data-testid="export-ritual-overlay"]')).toBeTruthy();
@@ -414,13 +395,11 @@ describe("UI · BlueprintView", () => {
   });
 
   it("copy JSON uses clipboard API", async () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     const btn = [...container.querySelectorAll("button")].find((b) =>
       /Kopír|Copy|JSON/i.test(b.textContent || ""),
     );
-    if (btn && /Kopír|clipboard|Copy/i.test(btn.textContent || "") || btn) {
+    if ((btn && /Kopír|clipboard|Copy/i.test(btn.textContent || "")) || btn) {
       click(btn!);
       await flush();
     }
@@ -434,9 +413,7 @@ describe("UI · BlueprintView", () => {
   });
 
   it("renders tech list on overview", () => {
-    const { container, unmount } = render(
-      <BlueprintView blueprint={richBlueprint()} />,
-    );
+    const { container, unmount } = render(<BlueprintView blueprint={richBlueprint()} />);
     expect(container.textContent).toMatch(/React/);
     unmount();
   });

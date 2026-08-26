@@ -128,11 +128,11 @@ describe("harvestOneWithRetry", () => {
       if (n < 3) return statusPage(url, 503);
       return ok(url);
     });
-    const { harvested, attempts } = await harvestOneWithRetry(
-      "https://ex.test/flaky",
-      harvestOne,
-      { maxAttempts: 3, baseDelayMs: 1, maxDelayMs: 2 },
-    );
+    const { harvested, attempts } = await harvestOneWithRetry("https://ex.test/flaky", harvestOne, {
+      maxAttempts: 3,
+      baseDelayMs: 1,
+      maxDelayMs: 2,
+    });
     expect(harvested?.page.statusCode).toBe(200);
     expect(attempts).toBe(3);
     expect(harvestOne).toHaveBeenCalledTimes(3);
@@ -157,22 +157,22 @@ describe("harvestOneWithRetry", () => {
       if (n === 1) throw new Error("socket hang up");
       return ok(url);
     });
-    const { harvested, attempts } = await harvestOneWithRetry(
-      "https://ex.test/net",
-      harvestOne,
-      { maxAttempts: 3, baseDelayMs: 1, maxDelayMs: 2 },
-    );
+    const { harvested, attempts } = await harvestOneWithRetry("https://ex.test/net", harvestOne, {
+      maxAttempts: 3,
+      baseDelayMs: 1,
+      maxDelayMs: 2,
+    });
     expect(harvested?.page.statusCode).toBe(200);
     expect(attempts).toBe(2);
   });
 
   it("exhausts retries on persistent 500", async () => {
     const harvestOne = vi.fn(async (url: string) => statusPage(url, 500));
-    const { harvested, attempts } = await harvestOneWithRetry(
-      "https://ex.test/down",
-      harvestOne,
-      { maxAttempts: 3, baseDelayMs: 1, maxDelayMs: 2 },
-    );
+    const { harvested, attempts } = await harvestOneWithRetry("https://ex.test/down", harvestOne, {
+      maxAttempts: 3,
+      baseDelayMs: 1,
+      maxDelayMs: 2,
+    });
     expect(harvested?.page.statusCode).toBe(500);
     expect(attempts).toBe(3);
     expect(harvestOne).toHaveBeenCalledTimes(3);

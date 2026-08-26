@@ -104,11 +104,7 @@ describe("partial crawl recovery · harvestCrawlPages", () => {
 
   it("b) network timeout on page 2 → partial status, no unhandled rejection", async () => {
     const base = "https://app.example/";
-    const urls = [
-      "https://app.example/a",
-      "https://app.example/b",
-      "https://app.example/c",
-    ];
+    const urls = ["https://app.example/a", "https://app.example/b", "https://app.example/c"];
 
     const harvestOne = vi.fn(async (url: string) => {
       if (url.endsWith("/b")) {
@@ -166,9 +162,7 @@ describe("partial crawl recovery · harvestCrawlPages", () => {
       ...noRetry,
     });
     expect(result.scannedPages.length).toBe(2);
-    expect(result.failedUrls.some((f) => f.error.includes("ENOTFOUND"))).toBe(
-      true,
-    );
+    expect(result.failedUrls.some((f) => f.error.includes("ENOTFOUND"))).toBe(true);
     expect(result.scanStatus).toBe("partial");
   });
 
@@ -205,11 +199,7 @@ describe("partial crawl recovery · harvestCrawlPages", () => {
     await harvestCrawlPages({
       baseUrl: "https://c.example/",
       maxAdditionalPages: 3,
-      primaryInternalLinks: [
-        "https://c.example/1",
-        "https://c.example/2",
-        "https://c.example/3",
-      ],
+      primaryInternalLinks: ["https://c.example/1", "https://c.example/2", "https://c.example/3"],
       harvestOne: async (url) => okHarvest(url, "t"),
       onProgress: ({ scannedPages }) => {
         snapshots.push(scannedPages.length);
@@ -223,10 +213,7 @@ describe("partial crawl recovery · harvestCrawlPages", () => {
     const result = await harvestCrawlPages({
       baseUrl: "https://full.example/",
       maxAdditionalPages: 2,
-      primaryInternalLinks: [
-        "https://full.example/a",
-        "https://full.example/b",
-      ],
+      primaryInternalLinks: ["https://full.example/a", "https://full.example/b"],
       harvestOne: async (url) => okHarvest(url, "ok"),
       ...noRetry,
     });

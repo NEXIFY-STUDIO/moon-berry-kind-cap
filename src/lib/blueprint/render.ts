@@ -3,10 +3,7 @@
  * Delegates to browser process shield — always closes Chromium.
  */
 
-import {
-  renderWithBrowserShield,
-  type HardenedRenderResult,
-} from "@/lib/scanner/browser";
+import { renderWithBrowserShield, type HardenedRenderResult } from "@/lib/scanner/browser";
 
 export type RenderResult = {
   html: string;

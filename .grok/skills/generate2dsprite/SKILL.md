@@ -24,16 +24,16 @@ code-drawn placeholders.
 
 ## App-builder / Grok environment
 
-| Item | Value |
-| --- | --- |
-| Skill dir | `.grok/skills/generate2dsprite/` |
-| Scripts | `python3 .grok/skills/generate2dsprite/scripts/<script>.py …` |
-| Image tools | `image_gen` / `image_edit` (see **`imagine`** skill for prompt craft) |
-| Inspect images | `read_file` on the PNG path (not Codex view_image) |
+| Item                 | Value                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Skill dir            | `.grok/skills/generate2dsprite/`                                                                                    |
+| Scripts              | `python3 .grok/skills/generate2dsprite/scripts/<script>.py …`                                                       |
+| Image tools          | `image_gen` / `image_edit` (see **`imagine`** skill for prompt craft)                                               |
+| Inspect images       | `read_file` on the PNG path (not Codex view_image)                                                                  |
 | Generated image path | Use the path returned by `image_gen` / `image_edit` (session `images/…`) — copy into your run dir before processing |
-| Python deps | Pillow + numpy (preinstalled in the image) |
-| Output home | Prefer `assets/sprites/<name>/` under `/workspace` so the app can import them |
-| Engine target | Browser: Canvas 2D, Phaser, or DOM/`<img>` — not Godot/Unity unless the user asks |
+| Python deps          | Pillow + numpy (preinstalled in the image)                                                                          |
+| Output home          | Prefer `assets/sprites/<name>/` under `/workspace` so the app can import them                                       |
+| Engine target        | Browser: Canvas 2D, Phaser, or DOM/`<img>` — not Godot/Unity unless the user asks                                   |
 
 Related skills: **`imagine`** (image tool usage), **`game-asset-core`** (+
 `game-animation-frames` / `game-character-consistency` for QC and engine-ready

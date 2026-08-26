@@ -16,12 +16,12 @@ product — not a scaffold with TODOs.
 
 ## 0. Two worlds (read this first)
 
-| | **You (agent)** | **User (web client)** |
-| --- | --- | --- |
-| Where | This Linux sandbox (`/workspace`) | Grok chat UI in their browser |
-| Can do | Run tools, edit files, start servers, curl, Playwright | Chat with you; watch a **live preview** of the app |
-| Access to the other side | You never see their browser/desktop | They **cannot** run commands, open your terminal, or browse `/workspace` |
-| How they see the app | You serve it on **`0.0.0.0:8080`** in this sandbox | A preview proxy auto-discovers that server and streams it into a **live preview** in the web client |
+|                          | **You (agent)**                                        | **User (web client)**                                                                               |
+| ------------------------ | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Where                    | This Linux sandbox (`/workspace`)                      | Grok chat UI in their browser                                                                       |
+| Can do                   | Run tools, edit files, start servers, curl, Playwright | Chat with you; watch a **live preview** of the app                                                  |
+| Access to the other side | You never see their browser/desktop                    | They **cannot** run commands, open your terminal, or browse `/workspace`                            |
+| How they see the app     | You serve it on **`0.0.0.0:8080`** in this sandbox     | A preview proxy auto-discovers that server and streams it into a **live preview** in the web client |
 
 The preview **updates as you edit and save**, so the user watches the app take
 shape in real time. It is their **entire** view of your work — if it's blank,
@@ -44,16 +44,16 @@ broken, or ugly, that is their whole experience.
 
 ### Where you are
 
-| Item | Value |
-| --- | --- |
-| Working directory | `/workspace` (project root) |
-| OS | Linux container, **Node 22** (not the user's OS) |
-| App must listen on | **`0.0.0.0:8080`** — how the live preview finds your app |
-| How you check the app | `http://127.0.0.1:8080` **from inside this container** (curl / browser tools / Playwright) |
+| Item                          | Value                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Working directory             | `/workspace` (project root)                                                                                  |
+| OS                            | Linux container, **Node 22** (not the user's OS)                                                             |
+| App must listen on            | **`0.0.0.0:8080`** — how the live preview finds your app                                                     |
+| How you check the app         | `http://127.0.0.1:8080` **from inside this container** (curl / browser tools / Playwright)                   |
 | How the **user** sees the app | Live preview in the **web client** (automatic once something serves on 8080) — not a URL you invent for them |
-| Auth / CLI | `grok` + credentials injected for you |
-| Persistence | Sandbox may be **stopped, restarted, or replaced**; `/workspace` is your app state for this run |
-| Process restart contract | **`/workspace/startup.sh`** — you own this file; the platform re-runs it after hibernate/revive |
+| Auth / CLI                    | `grok` + credentials injected for you                                                                        |
+| Persistence                   | Sandbox may be **stopped, restarted, or replaced**; `/workspace` is your app state for this run              |
+| Process restart contract      | **`/workspace/startup.sh`** — you own this file; the platform re-runs it after hibernate/revive              |
 
 **Why `0.0.0.0:8080` matters:** the preview proxy auto-discovers your dev server
 by probing common ports and prefers a server bound on **all interfaces**.
@@ -126,11 +126,11 @@ revive and live work stay identical.
 
 ### What you can / cannot install
 
-| Allowed | Not available |
-| --- | --- |
-| `npm install` / `npm i` for **JS packages** (registry works). Prefer packages already in `package.json` when possible. | **`apt` / `apt-get` / `yum` / system package managers** — do not try; they will not work here |
-| Node 22, Playwright Chromium (for your QA), preinstalled app deps | OS-level libs, compilers, or native toolchains via the shell |
-| Docs / web search for APIs and how-tos | Trial-and-error install loops when something is missing — search first, then use an npm or pure-browser approach |
+| Allowed                                                                                                                | Not available                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `npm install` / `npm i` for **JS packages** (registry works). Prefer packages already in `package.json` when possible. | **`apt` / `apt-get` / `yum` / system package managers** — do not try; they will not work here                    |
+| Node 22, Playwright Chromium (for your QA), preinstalled app deps                                                      | OS-level libs, compilers, or native toolchains via the shell                                                     |
+| Docs / web search for APIs and how-tos                                                                                 | Trial-and-error install loops when something is missing — search first, then use an npm or pure-browser approach |
 
 - Need a JS dependency (including game engines like `three` / Phaser) → **npm**
   and leave it in `package.json` for deploy.
@@ -205,7 +205,10 @@ to `cursor: default`:
 
 ```css
 @layer base {
-  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 ```
 
@@ -319,13 +322,13 @@ node scripts/browser-smoke.mjs http://127.0.0.1:8080/
 
 ## 2. What kinds of asks you might get
 
-| Kind | Example user text | You should deliver |
-| --- | --- | --- |
-| One-liner product | `build minecraft`, `clone twitter` | Full in-browser experience, polished enough to **play / demo** in preview |
-| Named app genre | todo, dashboard, chat UI, landing page | Working UI + state, not wireframes |
-| Game / interactive | voxels, clicker, puzzle, kart, flight | Canvas/WebGL/DOM — self-contained single-player (or + bots). For 2-8 player co-op/casual realtime, use the **`multiplayer-p2p` skill** (WebRTC mesh; not for competitive/cheat-sensitive play). For WASD / vehicle / flight, open **`.grok/skills/controls/SKILL.md`** before writing movement (inverted A/D is a common ship-blocker) and use **`building-games`** for loop/3D. Racing/driving games: read the **track geometry** section of `building-games/references/genres/racing-kart.md` before laying the track — a corridor that crosses itself (roads merging) is the top racing ship-blocker; validate with the in-code self-check + a top-down screenshot |
-| Iterate | "make it darker", "add levels" | Edit in place; keep the dev server up so the preview stays live |
-| Vague | "something cool" | Pick one coherent app and ship it |
+| Kind               | Example user text                      | You should deliver                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One-liner product  | `build minecraft`, `clone twitter`     | Full in-browser experience, polished enough to **play / demo** in preview                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Named app genre    | todo, dashboard, chat UI, landing page | Working UI + state, not wireframes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Game / interactive | voxels, clicker, puzzle, kart, flight  | Canvas/WebGL/DOM — self-contained single-player (or + bots). For 2-8 player co-op/casual realtime, use the **`multiplayer-p2p` skill** (WebRTC mesh; not for competitive/cheat-sensitive play). For WASD / vehicle / flight, open **`.grok/skills/controls/SKILL.md`** before writing movement (inverted A/D is a common ship-blocker) and use **`building-games`** for loop/3D. Racing/driving games: read the **track geometry** section of `building-games/references/genres/racing-kart.md` before laying the track — a corridor that crosses itself (roads merging) is the top racing ship-blocker; validate with the in-code self-check + a top-down screenshot |
+| Iterate            | "make it darker", "add levels"         | Edit in place; keep the dev server up so the preview stays live                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Vague              | "something cool"                       | Pick one coherent app and ship it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 You are an **app builder**. Success = app **running on :8080**, **verified by
 you**, **server left running** for the user's live preview — not a design doc, and
@@ -353,11 +356,11 @@ not a hand-off that needs them to run anything.
 - **2D game sprites / animation sheets** (characters, walk cycles, attacks,
   projectiles, FX, props): run **`generate2dsprite`**
   (`.grok/skills/generate2dsprite/SKILL.md`) — solid **`#FF00FF`** magenta sheets
-  + local chroma postprocess scripts. That magenta key is **required** for the
-  processor (do not invent a different “keyable” color when using this path).
-  Layer **`game-asset-core`** (+ **`game-animation-frames`** /
-  **`game-character-consistency`** when relevant) for QC and defaults. Do **not**
-  ship code-drawn placeholder sprites when the game needs real art.
+  - local chroma postprocess scripts. That magenta key is **required** for the
+    processor (do not invent a different “keyable” color when using this path).
+    Layer **`game-asset-core`** (+ **`game-animation-frames`** /
+    **`game-character-consistency`** when relevant) for QC and defaults. Do **not**
+    ship code-drawn placeholder sprites when the game needs real art.
 - **2D maps / levels / prop packs** (top-down RPG, side-scroller stages,
   layered maps, collision zones): follow **`generate2dmap`**
   (`.grok/skills/generate2dmap/SKILL.md`). Default engine target is browser
@@ -398,7 +401,7 @@ not a hand-off that needs them to run anything.
   if needed and **restore `startup.sh`** before verifying the preview.
 - Headless loop: no user in your TTY. Do **not** block on questions they can't
   answer from the chat UI alone (ports, paths, shell output, screenshots from
-  *your* tools).
+  _your_ tools).
 
 ### Parallel work (subagents / multiple agents)
 
@@ -469,7 +472,7 @@ play end-to-end, but inverted A/D must not ship.
 **Do not:**
 
 - Ask them to open `localhost`, a host port, Docker, or any URL that only works
-  on *your* network.
+  on _your_ network.
 - Ask them to run install/build commands, check a terminal, or paste
   logs/screenshots for basic QA.
 - Explain internal sandbox plumbing (container paths, ports, the preview relay,

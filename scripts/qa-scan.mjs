@@ -25,11 +25,17 @@ await page.setViewportSize({ width: 390, height: 844 });
 await page.screenshot({ path: "/workspace/screenshots/blueprint-mobile.png", fullPage: true });
 
 const body = await page.locator("body").innerText();
-console.log(JSON.stringify({
-  hasBlueprint: body.includes("BLUEPRINT_"),
-  hasExample: body.includes("Example Domain") || body.includes("example"),
-  hasTechOrMeta: body.includes("Tech") || body.includes("SEO"),
-  bodySnippet: body.slice(0, 400),
-  errors,
-}, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      hasBlueprint: body.includes("BLUEPRINT_"),
+      hasExample: body.includes("Example Domain") || body.includes("example"),
+      hasTechOrMeta: body.includes("Tech") || body.includes("SEO"),
+      bodySnippet: body.slice(0, 400),
+      errors,
+    },
+    null,
+    2,
+  ),
+);
 await browser.close();

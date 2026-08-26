@@ -16,15 +16,10 @@ type Props = {
 export function CompletenessCard({ spec, report }: Props) {
   const { t } = useI18n();
   const score = report.score;
-  const tone =
-    score >= 75 ? "success" : score >= 45 ? "warning" : "danger";
+  const tone = score >= 75 ? "success" : score >= 45 ? "warning" : "danger";
 
   function downloadSpec() {
-    downloadText(
-      `${spec.id}.rebuild-spec.json`,
-      stableStringify(spec),
-      "application/json",
-    );
+    downloadText(`${spec.id}.rebuild-spec.json`, stableStringify(spec), "application/json");
   }
 
   return (
@@ -36,9 +31,7 @@ export function CompletenessCard({ spec, report }: Props) {
             <div className="text-sm font-semibold text-fg">
               {t("rebuild.completeness", { score })}
             </div>
-            <div className="text-[11px] text-fg-subtle">
-              {t("rebuild.completenessHint")}
-            </div>
+            <div className="text-[11px] text-fg-subtle">{t("rebuild.completenessHint")}</div>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -46,10 +39,8 @@ export function CompletenessCard({ spec, report }: Props) {
             data-testid="completeness-score"
             className={cn(
               "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold mono",
-              tone === "success" &&
-                "border-success/30 bg-success/10 text-success",
-              tone === "warning" &&
-                "border-warning/30 bg-warning/10 text-warning",
+              tone === "success" && "border-success/30 bg-success/10 text-success",
+              tone === "warning" && "border-warning/30 bg-warning/10 text-warning",
               tone === "danger" && "border-danger/30 bg-danger/10 text-danger",
             )}
           >
@@ -75,11 +66,7 @@ export function CompletenessCard({ spec, report }: Props) {
             title={`${w.id}: ${w.earned}/${w.max}`}
             className={cn(
               "h-full transition-all",
-              w.ok
-                ? "bg-accent/80"
-                : w.earned > 0
-                  ? "bg-warning/70"
-                  : "bg-transparent",
+              w.ok ? "bg-accent/80" : w.earned > 0 ? "bg-warning/70" : "bg-transparent",
             )}
             style={{ width: `${w.max}%` }}
           />
@@ -89,10 +76,7 @@ export function CompletenessCard({ spec, report }: Props) {
       {report.missing.length > 0 && (
         <ul className="space-y-1.5" data-testid="completeness-missing">
           {report.missing.map((w) => (
-            <li
-              key={w.id}
-              className="flex items-start gap-2 text-xs text-fg-muted"
-            >
+            <li key={w.id} className="flex items-start gap-2 text-xs text-fg-muted">
               <AlertTriangle className="size-3.5 text-warning shrink-0 mt-0.5" />
               <div className="min-w-0">
                 <div className="font-medium text-fg">
@@ -101,9 +85,7 @@ export function CompletenessCard({ spec, report }: Props) {
                     {w.earned}/{w.max}
                   </span>
                 </div>
-                {w.fixKey && (
-                  <div className="text-fg-muted">{t(w.fixKey as MessageKey)}</div>
-                )}
+                {w.fixKey && <div className="text-fg-muted">{t(w.fixKey as MessageKey)}</div>}
               </div>
             </li>
           ))}

@@ -37,9 +37,7 @@ function slimBlueprint(bp: Blueprint): Blueprint {
   return {
     ...bp,
     assets: bp.assets.map((a) =>
-      a.base64 && a.base64.length > 50_000
-        ? { ...a, base64: undefined, captured: a.captured }
-        : a,
+      a.base64 && a.base64.length > 50_000 ? { ...a, base64: undefined, captured: a.captured } : a,
     ),
   };
 }
@@ -97,9 +95,7 @@ export async function listBlueprintsDb(limit = 40): Promise<DbBlueprintSummary[]
   return rows.map((r) => {
     const createdAt = toIso(r.created_at, new Date(0).toISOString());
     const payload =
-      typeof r.payload === "string"
-        ? (JSON.parse(r.payload) as Blueprint)
-        : r.payload;
+      typeof r.payload === "string" ? (JSON.parse(r.payload) as Blueprint) : r.payload;
     return {
       id: r.id,
       title: r.title,

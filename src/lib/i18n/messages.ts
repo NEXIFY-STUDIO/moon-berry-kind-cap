@@ -88,10 +88,8 @@ export const messages = {
     "result.sourceHtml": "HTML import",
     "result.sourceWayback": "Wayback",
     "result.rendered": "Rendered",
-    "result.partialLabel":
-      "Partial scan: saved {saved}/{total} pages ({failed} failed)",
-    "result.abortedLabel":
-      "Aborted scan: saved {saved}/{total} pages ({failed} failed)",
+    "result.partialLabel": "Partial scan: saved {saved}/{total} pages ({failed} failed)",
+    "result.abortedLabel": "Aborted scan: saved {saved}/{total} pages ({failed} failed)",
 
     "tab.overview": "Overview",
     "tab.wordpress": "WP / JetEngine",
@@ -119,18 +117,15 @@ export const messages = {
     "history.errorTitle": "History unavailable",
     "history.retry": "Retry",
     "history.clearAll": "Clear all",
-    "history.clearConfirm":
-      "Delete all blueprints from history? This cannot be undone.",
+    "history.clearConfirm": "Delete all blueprints from history? This cannot be undone.",
     "history.deleteConfirm": "Delete this blueprint from history?",
     "history.remoteOnly": "Remote",
     "toast.cleared": "History cleared",
 
     "compare.title": "Compare Blueprints",
-    "compare.desc":
-      "Diff title, hash, tech, links, assets and pages between two snapshots.",
+    "compare.desc": "Diff title, hash, tech, links, assets and pages between two snapshots.",
     "compare.pick": "— select —",
-    "compare.error":
-      "Both blueprints must be in local history. Open them via scan or import.",
+    "compare.error": "Both blueprints must be in local history. Open them via scan or import.",
     "compare.identical": "identical",
     "compare.diff": "differences",
     "compare.tech": "Tech +{added} / −{removed}",
@@ -186,7 +181,8 @@ export const messages = {
     "overview.metaCanonical": "Canonical",
     "overview.metaTheme": "Theme",
     "overview.metaOptions": "Options",
-    "wp.enableHint": "Enable “WP / JetEngine clone” on a URL scan for REST + listing + Elementor extract.",
+    "wp.enableHint":
+      "Enable “WP / JetEngine clone” on a URL scan for REST + listing + Elementor extract.",
     "wp.detected": "Detected",
     "wp.restTitle": "REST API discovery",
     "wp.restDesc": "/wp-json · pages · jet-cct — public endpoints",
@@ -230,7 +226,8 @@ export const messages = {
     "pages.intLinks": "{count} int. links",
     "pages.forms": "{count} forms",
     "assets.desc": "Captured files go into the ZIP under assets/",
-    "ai.descFull": "Architecture-first rebuild: SPA UI Architecture Compiler + Tailwind tokens. Copy prompt into Claude / ChatGPT / Cursor.",
+    "ai.descFull":
+      "Architecture-first rebuild: SPA UI Architecture Compiler + Tailwind tokens. Copy prompt into Claude / ChatGPT / Cursor.",
     "ai.archSystem": "Architecture Compiler — system prompt",
     "ai.archUser": "Architecture Compiler — user (slim evidence JSON)",
     "ai.classicSystem": "Classic rebuild — system prompt",
@@ -239,7 +236,8 @@ export const messages = {
     "ai.hints": "Hints",
 
     "rebuild.completeness": "Blueprint completeness: {score}%",
-    "rebuild.completenessHint": "Weighted score from RebuildSpec — higher means fewer gaps for the model.",
+    "rebuild.completenessHint":
+      "Weighted score from RebuildSpec — higher means fewer gaps for the model.",
     "rebuild.downloadSpec": "Download RebuildSpec",
     "rebuild.complete": "All weighted fields look complete.",
     "rebuild.stackPrompts": "Stack prompts (from RebuildSpec)",
@@ -387,10 +385,8 @@ export const messages = {
     "result.sourceHtml": "HTML import",
     "result.sourceWayback": "Wayback",
     "result.rendered": "Vyrenderované",
-    "result.partialLabel":
-      "Čiastočný sken: uložených {saved}/{total} stránok ({failed} zlyhalo)",
-    "result.abortedLabel":
-      "Prerušený sken: uložených {saved}/{total} stránok ({failed} zlyhalo)",
+    "result.partialLabel": "Čiastočný sken: uložených {saved}/{total} stránok ({failed} zlyhalo)",
+    "result.abortedLabel": "Prerušený sken: uložených {saved}/{total} stránok ({failed} zlyhalo)",
 
     "tab.overview": "Prehľad",
     "tab.wordpress": "WP / JetEngine",
@@ -418,15 +414,13 @@ export const messages = {
     "history.errorTitle": "História nedostupná",
     "history.retry": "Skúsiť znova",
     "history.clearAll": "Vymazať všetko",
-    "history.clearConfirm":
-      "Zmazať všetky blueprinty z histórie? Táto akcia sa nedá vrátiť.",
+    "history.clearConfirm": "Zmazať všetky blueprinty z histórie? Táto akcia sa nedá vrátiť.",
     "history.deleteConfirm": "Zmazať tento blueprint z histórie?",
     "history.remoteOnly": "Vzdialené",
     "toast.cleared": "História vymazaná",
 
     "compare.title": "Porovnať blueprinty",
-    "compare.desc":
-      "Porovná title, hash, tech, odkazy, assety a stránky medzi dvoma snapshotmi.",
+    "compare.desc": "Porovná title, hash, tech, odkazy, assety a stránky medzi dvoma snapshotmi.",
     "compare.pick": "— vyber —",
     "compare.error":
       "Oba blueprinty musia byť v histórii (local). Otvor ich skenom alebo importom.",
@@ -485,7 +479,8 @@ export const messages = {
     "overview.metaCanonical": "Canonical",
     "overview.metaTheme": "Téma",
     "overview.metaOptions": "Možnosti",
-    "wp.enableHint": "Zapni „WP / JetEngine clone“ pri skene URL pre REST + listing + Elementor extract.",
+    "wp.enableHint":
+      "Zapni „WP / JetEngine clone“ pri skene URL pre REST + listing + Elementor extract.",
     "wp.detected": "Detegované",
     "wp.restTitle": "REST API discovery",
     "wp.restDesc": "/wp-json · pages · jet-cct — verejné endpointy",
@@ -529,7 +524,8 @@ export const messages = {
     "pages.intLinks": "{count} int. odkazov",
     "pages.forms": "{count} formulárov",
     "assets.desc": "Zachytené súbory idú do ZIP do priečinka assets/",
-    "ai.descFull": "Architecture-first rebuild: SPA UI Architecture Compiler + Tailwind tokens. Kopíruj prompt do Claude / ChatGPT / Cursor.",
+    "ai.descFull":
+      "Architecture-first rebuild: SPA UI Architecture Compiler + Tailwind tokens. Kopíruj prompt do Claude / ChatGPT / Cursor.",
     "ai.archSystem": "Architecture Compiler — system prompt",
     "ai.archUser": "Architecture Compiler — user (slim evidence JSON)",
     "ai.classicSystem": "Klasický rebuild — system prompt",
@@ -565,7 +561,8 @@ export const messages = {
     "rebuild.fix.fonts": "Žiadne @font-face → zapni Assets ON a skenuj znova.",
     "rebuild.fix.spacing": "Chýba spacing/radius → neúplné CSS; skús Assets ON.",
     "rebuild.fix.layout": "Málo sekcií → zapni Crawl pages alebo Headless.",
-    "rebuild.fix.components": "Žiadne opakované komponenty → skenuj stránku s listingami/formulármi.",
+    "rebuild.fix.components":
+      "Žiadne opakované komponenty → skenuj stránku s listingami/formulármi.",
     "rebuild.fix.contentText": "Málo textu → SPA shell; zapni Headless render.",
     "rebuild.fix.contentImages": "Žiadne obrázky → zapni Assets ON.",
     "rebuild.fix.shell": "SPA shell detegovaný → zapni Headless render a skenuj znova.",

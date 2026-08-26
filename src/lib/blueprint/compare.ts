@@ -9,10 +9,7 @@ function setDiff(a: string[], b: string[]): { added: string[]; removed: string[]
   };
 }
 
-export function compareBlueprints(
-  left: Blueprint,
-  right: Blueprint,
-): BlueprintCompareResult {
+export function compareBlueprints(left: Blueprint, right: Blueprint): BlueprintCompareResult {
   const changes: CompareChange[] = [];
 
   if (left.meta.title !== right.meta.title) {

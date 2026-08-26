@@ -3,13 +3,7 @@
  * Cards launch existing app features via search params / navigation.
  */
 
-export type ToolCategoryId =
-  | "scan"
-  | "analysis"
-  | "wordpress"
-  | "export"
-  | "ai"
-  | "history";
+export type ToolCategoryId = "scan" | "analysis" | "wordpress" | "export" | "ai" | "history";
 
 export type ToolAction =
   | { type: "home"; tool?: string; options?: Record<string, string | boolean> }

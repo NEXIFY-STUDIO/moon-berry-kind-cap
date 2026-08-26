@@ -30,9 +30,9 @@ describe("scanToBlueprint · security / SSRF", () => {
     await expect(scanToBlueprint({ url: "http://169.254.169.254/" })).rejects.toThrow(
       /Local and private|Lokálne|privátne/i,
     );
-    await expect(
-      scanToBlueprint({ url: "http://metadata.google.internal/" }),
-    ).rejects.toThrow(/Local and private|Lokálne|privátne/i);
+    await expect(scanToBlueprint({ url: "http://metadata.google.internal/" })).rejects.toThrow(
+      /Local and private|Lokálne|privátne/i,
+    );
   });
 
   it("blocks non-http protocols", async () => {

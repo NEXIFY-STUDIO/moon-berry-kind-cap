@@ -56,9 +56,7 @@ export function extractPrimarySecondary(bp: BlueprintJSON): {
     }
   }
 
-  const palette = [...new Set([...fromVars, ...colors.map((c) => c.trim())])].filter(
-    isColorToken,
-  );
+  const palette = [...new Set([...fromVars, ...colors.map((c) => c.trim())])].filter(isColorToken);
 
   return {
     primary: palette[0] || bp.meta?.themeColor || null,
@@ -252,10 +250,9 @@ export function generateTailwindConfigJs(bp: BlueprintJSON): string {
       colors,
       fontFamily,
       borderRadius: Object.fromEntries(
-        (bp.design?.borderRadii || []).slice(0, 6).map((r, i) => [
-          i === 0 ? "DEFAULT" : `r${i + 1}`,
-          r,
-        ]),
+        (bp.design?.borderRadii || [])
+          .slice(0, 6)
+          .map((r, i) => [i === 0 ? "DEFAULT" : `r${i + 1}`, r]),
       ),
     },
   };
@@ -327,13 +324,7 @@ export function generateAiRebuildPrompt(blueprint: BlueprintJSON): AiRebuildProm
   const tailwindConfigJs = generateTailwindConfigJs(blueprint);
   const { palette } = extractPrimarySecondary(blueprint);
 
-  const fullPrompt = [
-    "=== SYSTEM ===",
-    systemPrompt,
-    "",
-    "=== USER ===",
-    userPrompt,
-  ].join("\n");
+  const fullPrompt = ["=== SYSTEM ===", systemPrompt, "", "=== USER ===", userPrompt].join("\n");
 
   return {
     systemPrompt,

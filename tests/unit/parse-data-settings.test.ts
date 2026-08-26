@@ -73,9 +73,7 @@ describe("parseDataSettings", () => {
       parseDataSettings('{"post_type":"aplikacie","lisitng_post_type":"aplikacie"}'),
     ).toMatchObject({ post_type: "aplikacie" });
     expect(
-      parseDataSettings(
-        '{"dynamic_field_source":"object_title","selected_dynamic_field":"title"}',
-      ),
+      parseDataSettings('{"dynamic_field_source":"object_title","selected_dynamic_field":"title"}'),
     ).toMatchObject({ dynamic_field_source: "object_title" });
   });
 });

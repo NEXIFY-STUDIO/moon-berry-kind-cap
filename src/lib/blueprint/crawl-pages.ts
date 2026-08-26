@@ -9,11 +9,7 @@ import type {
   ScanStatus,
   ScanWarnings,
 } from "./types";
-import {
-  isTransientError,
-  shouldRetryHttpStatus,
-  withRetry,
-} from "./retry";
+import { isTransientError, shouldRetryHttpStatus, withRetry } from "./retry";
 
 export interface PageHarvest {
   page: BlueprintPage;
@@ -68,10 +64,7 @@ export function normalizePageUrl(url: string): string {
   }
 }
 
-export function buildPartialStats(
-  succeeded: number,
-  failed: number,
-): PartialStats {
+export function buildPartialStats(succeeded: number, failed: number): PartialStats {
   return {
     totalAttempted: succeeded + failed,
     succeeded,
@@ -91,29 +84,18 @@ export function resolveScanStatus(opts: {
   return "complete";
 }
 
-export function mergeDesignTokens(
-  base: DesignTokens,
-  next: DesignTokens,
-): DesignTokens {
+export function mergeDesignTokens(base: DesignTokens, next: DesignTokens): DesignTokens {
   return {
     colors: [...new Set([...base.colors, ...next.colors])].slice(0, 64),
     fonts: [...new Set([...base.fonts, ...next.fonts])].slice(0, 24),
     cssVariables: { ...next.cssVariables, ...base.cssVariables },
-    borderRadii: [...new Set([...base.borderRadii, ...next.borderRadii])].slice(
-      0,
-      20,
-    ),
+    borderRadii: [...new Set([...base.borderRadii, ...next.borderRadii])].slice(0, 20),
     shadows: [...new Set([...base.shadows, ...next.shadows])].slice(0, 16),
-    spacingHints: [
-      ...new Set([...base.spacingHints, ...next.spacingHints]),
-    ].slice(0, 24),
+    spacingHints: [...new Set([...base.spacingHints, ...next.spacingHints])].slice(0, 24),
     elementorGlobals: base.elementorGlobals ?? next.elementorGlobals,
     typography: base.typography ?? next.typography,
     fullImageUrls: [
-      ...new Set([
-        ...(base.fullImageUrls || []),
-        ...(next.fullImageUrls || []),
-      ]),
+      ...new Set([...(base.fullImageUrls || []), ...(next.fullImageUrls || [])]),
     ].slice(0, 200),
   };
 }
@@ -193,8 +175,7 @@ export async function harvestOneWithRetry(
         return isTransientError(err);
       },
       onRetry: ({ attempt, nextAttempt, error, delayMs }) => {
-        const reason =
-          error instanceof Error ? error.message : String(error);
+        const reason = error instanceof Error ? error.message : String(error);
         opts?.onRetry?.({
           url,
           attempt,
@@ -263,7 +244,7 @@ export async function harvestCrawlPages(opts: {
 
   const scannedPages: BlueprintPage[] = [];
   const failedUrls: FailedUrlRecord[] = [];
-  let links: BlueprintLink[] = [];
+  const links: BlueprintLink[] = [];
   let forms: BlueprintForm[] = [];
   let assets: BlueprintAsset[] = [];
   let scripts: string[] = [];
@@ -295,17 +276,13 @@ export async function harvestCrawlPages(opts: {
         break;
       }
 
-      const { harvested, attempts } = await harvestOneWithRetry(
-        nextUrl,
-        opts.harvestOne,
-        {
-          maxAttempts: opts.maxAttemptsPerUrl ?? 3,
-          baseDelayMs: opts.baseDelayMs ?? 200,
-          maxDelayMs: opts.maxDelayMs ?? 2_500,
-          signal: opts.signal,
-          onRetry: opts.onRetry,
-        },
-      );
+      const { harvested, attempts } = await harvestOneWithRetry(nextUrl, opts.harvestOne, {
+        maxAttempts: opts.maxAttemptsPerUrl ?? 3,
+        baseDelayMs: opts.baseDelayMs ?? 200,
+        maxDelayMs: opts.maxDelayMs ?? 2_500,
+        signal: opts.signal,
+        onRetry: opts.onRetry,
+      });
 
       if (!harvested) {
         failedUrls.push({
@@ -319,10 +296,7 @@ export async function harvestCrawlPages(opts: {
       }
 
       // HTTP error pages still returned as harvest with status — treat >=400 as fail
-      if (
-        harvested.page.statusCode != null &&
-        harvested.page.statusCode >= 400
-      ) {
+      if (harvested.page.statusCode != null && harvested.page.statusCode >= 400) {
         failedUrls.push({
           url: harvested.page.url || nextUrl,
           statusCode: harvested.page.statusCode,
@@ -376,10 +350,7 @@ export async function harvestCrawlPages(opts: {
 
   if (opts.signal?.aborted) aborted = true;
 
-  const partialStats = buildPartialStats(
-    scannedPages.length,
-    failedUrls.length,
-  );
+  const partialStats = buildPartialStats(scannedPages.length, failedUrls.length);
   // primary page counted outside; status reflects crawl leg
   const scanStatus = resolveScanStatus({
     failedCount: failedUrls.length,

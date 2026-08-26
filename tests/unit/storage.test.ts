@@ -10,12 +10,8 @@ describe("blueprint local storage", () => {
   });
 
   it("saves, lists, loads and deletes blueprints", async () => {
-    const {
-      saveBlueprintLocal,
-      listLocalBlueprints,
-      loadLocalBlueprint,
-      deleteLocalBlueprint,
-    } = await import("@/lib/blueprint/storage");
+    const { saveBlueprintLocal, listLocalBlueprints, loadLocalBlueprint, deleteLocalBlueprint } =
+      await import("@/lib/blueprint/storage");
 
     const bp = makeMinimalBlueprint({ id: "BLUEPRINT_one" });
     saveBlueprintLocal(bp);
@@ -35,9 +31,7 @@ describe("blueprint local storage", () => {
   });
 
   it("dedupes by id and keeps newest first", async () => {
-    const { saveBlueprintLocal, listLocalBlueprints } = await import(
-      "@/lib/blueprint/storage"
-    );
+    const { saveBlueprintLocal, listLocalBlueprints } = await import("@/lib/blueprint/storage");
 
     saveBlueprintLocal(
       makeMinimalBlueprint({

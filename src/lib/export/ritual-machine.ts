@@ -3,14 +3,7 @@
  * Phases: idle → arming → weave → lock → release → ready → idle
  */
 
-export type RitualPhase =
-  | "idle"
-  | "arming"
-  | "weave"
-  | "lock"
-  | "release"
-  | "ready"
-  | "error";
+export type RitualPhase = "idle" | "arming" | "weave" | "lock" | "release" | "ready" | "error";
 
 export type ExportKind = "json" | "elementor" | "zip";
 
@@ -51,10 +44,7 @@ export function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - x, 3);
 }
 
-export function phaseFromProgress(p: number): Exclude<
-  RitualPhase,
-  "idle" | "ready" | "error"
-> {
+export function phaseFromProgress(p: number): Exclude<RitualPhase, "idle" | "ready" | "error"> {
   if (p < 0.15) return "arming";
   if (p < 0.75) return "weave";
   if (p < 0.95) return "lock";
@@ -159,10 +149,7 @@ export type RitualAction =
  * Combine animation progress with real work progress (zip steps).
  * Display percent = max(animPercent, workPercent) while busy, capped 99 until COMPLETE.
  */
-export function reduceRitual(
-  state: RitualState,
-  action: RitualAction,
-): RitualState {
+export function reduceRitual(state: RitualState, action: RitualAction): RitualState {
   switch (action.type) {
     case "START": {
       if (state.busy) return state; // no double-click

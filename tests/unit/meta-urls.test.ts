@@ -10,18 +10,10 @@ describe("absolutize Open Graph / Twitter URLs", () => {
   const base = "https://shop.example/app/";
 
   it("absolutizeUrl joins relative paths", () => {
-    expect(absolutizeUrl("/images/og.png", base)).toBe(
-      "https://shop.example/images/og.png",
-    );
-    expect(absolutizeUrl("images/og.png", base)).toBe(
-      "https://shop.example/app/images/og.png",
-    );
-    expect(absolutizeUrl("https://cdn.example/a.png", base)).toBe(
-      "https://cdn.example/a.png",
-    );
-    expect(absolutizeUrl("//cdn.example/a.png", base)).toBe(
-      "https://cdn.example/a.png",
-    );
+    expect(absolutizeUrl("/images/og.png", base)).toBe("https://shop.example/images/og.png");
+    expect(absolutizeUrl("images/og.png", base)).toBe("https://shop.example/app/images/og.png");
+    expect(absolutizeUrl("https://cdn.example/a.png", base)).toBe("https://cdn.example/a.png");
+    expect(absolutizeUrl("//cdn.example/a.png", base)).toBe("https://cdn.example/a.png");
   });
 
   it("absolutizeOpenGraphMeta rewrites og:image and og:url", () => {
@@ -38,10 +30,7 @@ describe("absolutize Open Graph / Twitter URLs", () => {
   });
 
   it("fills og:url from base when missing", () => {
-    const og = absolutizeOpenGraphMeta(
-      { "og:image": "/a.png" },
-      "https://x.test/page",
-    );
+    const og = absolutizeOpenGraphMeta({ "og:image": "/a.png" }, "https://x.test/page");
     expect(og["og:url"]).toMatch(/^https:\/\/x\.test\//);
     expect(og["og:image"]).toBe("https://x.test/a.png");
   });

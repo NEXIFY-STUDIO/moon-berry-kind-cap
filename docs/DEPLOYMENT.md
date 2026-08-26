@@ -2,13 +2,13 @@
 
 ## Target
 
-| Item | Value |
-|------|--------|
-| Platform | **Vercel** (Nitro preset) |
-| Framework | TanStack Start + Vite 8 |
-| Node | **22** |
-| Build command | `npm run build` → `vite build && npm run db:migrate` |
-| Config | `vite.config.ts` — `nitro({ preset: "vercel" })` **only when `command === "build"`** |
+| Item          | Value                                                                                |
+| ------------- | ------------------------------------------------------------------------------------ |
+| Platform      | **Vercel** (Nitro preset)                                                            |
+| Framework     | TanStack Start + Vite 8                                                              |
+| Node          | **22**                                                                               |
+| Build command | `npm run build` → `vite build && npm run db:migrate`                                 |
+| Config        | `vite.config.ts` — `nitro({ preset: "vercel" })` **only when `command === "build"`** |
 
 Dev must **not** enable Nitro’s second server (breaks single-port preview).
 
@@ -27,13 +27,13 @@ Verify production assets: open preview, confirm no console error
 
 ## Runtime expectations
 
-| Concern | Guidance |
-|---------|----------|
-| Serverless duration | Keep scans short; crawl ≤20 pages; timeouts enforced |
+| Concern               | Guidance                                                                                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Serverless duration   | Keep scans short; crawl ≤20 pages; timeouts enforced                                                                                                  |
 | Playwright / headless | Requires Chromium binary; may be **unavailable** on default Vercel serverless — prefer static HTTP + Wayback there, or dedicated worker with browsers |
-| PGLite | Client/server embedded DB; `db:migrate` runs at build |
-| Memory | Asset budgets prevent huge ZIPs; still avoid capturing media-heavy sites at max settings in tiny functions |
-| Env | Core scan needs no secrets |
+| PGLite                | Client/server embedded DB; `db:migrate` runs at build                                                                                                 |
+| Memory                | Asset budgets prevent huge ZIPs; still avoid capturing media-heavy sites at max settings in tiny functions                                            |
+| Env                   | Core scan needs no secrets                                                                                                                            |
 
 ## Health / startup
 
@@ -43,11 +43,11 @@ Verify production assets: open preview, confirm no console error
 
 ## Preview vs production
 
-| Mode | Command | Notes |
-|------|---------|--------|
-| Dev | `npm run dev` | HMR · PGLite bootstrap plugin · auth popup middleware |
-| Preview | `npm run preview` | Serves production build |
-| Prod (Vercel) | Git push → platform build | Nitro Vercel output |
+| Mode          | Command                   | Notes                                                 |
+| ------------- | ------------------------- | ----------------------------------------------------- |
+| Dev           | `npm run dev`             | HMR · PGLite bootstrap plugin · auth popup middleware |
+| Preview       | `npm run preview`         | Serves production build                               |
+| Prod (Vercel) | Git push → platform build | Nitro Vercel output                                   |
 
 ## Rollback
 

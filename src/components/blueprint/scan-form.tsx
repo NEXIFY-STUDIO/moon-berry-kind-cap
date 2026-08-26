@@ -38,11 +38,7 @@ import {
   SCAN_PROGRESS_INITIAL,
 } from "@/lib/scan/progress-machine";
 
-const EXAMPLES = [
-  "https://example.com",
-  "https://news.ycombinator.com",
-  "https://tailwindcss.com",
-];
+const EXAMPLES = ["https://example.com", "https://news.ycombinator.com", "https://tailwindcss.com"];
 
 /** Long-press threshold (ms) before toggle activates */
 const LONG_PRESS_MS = 500;
@@ -262,9 +258,7 @@ function IconToggle({
           holding && !disabled && "scale-[0.97]",
         )}
       >
-        {holding && !disabled && (
-          <span className="toggle-hold-progress" aria-hidden />
-        )}
+        {holding && !disabled && <span className="toggle-hold-progress" aria-hidden />}
         {children}
       </button>
       {tipOpen && (
@@ -289,13 +283,7 @@ function deepLinkKey(dl: ScanFormDeepLink | null | undefined): string {
   ].join("|");
 }
 
-export function ScanForm({
-  onScanned,
-  busy,
-  setBusy,
-  compact = false,
-  deepLink = null,
-}: Props) {
+export function ScanForm({ onScanned, busy, setBusy, compact = false, deepLink = null }: Props) {
   const { t } = useI18n();
   const [mode, setMode] = useState<"url" | "html">("url");
   const [url, setUrl] = useState("");
@@ -310,10 +298,7 @@ export function ScanForm({
   const [localBusy, setLocalBusy] = useState(false);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [deepNote, setDeepNote] = useState<string | null>(null);
-  const [progress, dispatchProgress] = useReducer(
-    reduceScanProgress,
-    SCAN_PROGRESS_INITIAL,
-  );
+  const [progress, dispatchProgress] = useReducer(reduceScanProgress, SCAN_PROGRESS_INITIAL);
   const abortRef = useRef<AbortController | null>(null);
   const cancelledRef = useRef(false);
   const urlInputRef = useRef<HTMLInputElement | null>(null);
@@ -476,9 +461,7 @@ export function ScanForm({
         scanBlueprint as (args: {
           data: typeof payload;
           signal?: AbortSignal;
-        }) => Promise<
-          { ok: true; blueprint: Blueprint } | { ok: false; error: string }
-        >
+        }) => Promise<{ ok: true; blueprint: Blueprint } | { ok: false; error: string }>
       )({
         data: payload,
         signal: ac.signal,
@@ -526,8 +509,7 @@ export function ScanForm({
       if (
         cancelledRef.current ||
         ac.signal.aborted ||
-        (e instanceof Error &&
-          (e.name === "AbortError" || /abort|zrušen/i.test(e.message)))
+        (e instanceof Error && (e.name === "AbortError" || /abort|zrušen/i.test(e.message)))
       ) {
         dispatchProgress({ type: "CANCEL" });
         setError(t("scan.cancelled"));
@@ -541,8 +523,7 @@ export function ScanForm({
     }
   }
 
-  const showProgress =
-    progress.phase === "running" || progress.phase === "finishing";
+  const showProgress = progress.phase === "running" || progress.phase === "finishing";
 
   return (
     <div className={cn("w-full relative", compact ? "" : "panel p-5 sm:p-6")}>

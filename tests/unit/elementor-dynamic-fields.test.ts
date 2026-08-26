@@ -50,7 +50,9 @@ const html = `<!DOCTYPE html>
 </div>
 </body></html>`;
 
-function walk(nodes: { widgetType?: string; settings: Record<string, unknown>; elements: unknown[] }[]): typeof nodes {
+function walk(
+  nodes: { widgetType?: string; settings: Record<string, unknown>; elements: unknown[] }[],
+): typeof nodes {
   const all: typeof nodes = [];
   for (const n of nodes) {
     all.push(n as never);

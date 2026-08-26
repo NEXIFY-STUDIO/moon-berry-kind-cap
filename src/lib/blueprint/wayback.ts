@@ -8,9 +8,7 @@ export type WaybackHit = {
   status: string;
 };
 
-export async function findWaybackSnapshot(
-  originalUrl: string,
-): Promise<WaybackHit | null> {
+export async function findWaybackSnapshot(originalUrl: string): Promise<WaybackHit | null> {
   const api = `https://archive.org/wayback/available?url=${encodeURIComponent(originalUrl)}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12_000);

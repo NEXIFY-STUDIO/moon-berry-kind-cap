@@ -56,8 +56,7 @@ function textOf(el: HTMLElement, max = 2000): string {
 function absUrl(base: string, href: string | null | undefined): string | null {
   if (!href) return null;
   const h = href.trim();
-  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#"))
-    return null;
+  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#")) return null;
   try {
     return new URL(h, base).toString();
   } catch {
@@ -151,21 +150,21 @@ function applyColor(
 
 function isContainer(el: HTMLElement): boolean {
   const c = classesOf(el);
-  return c.some((x) =>
-    /^(e-con|e-parent|e-child|e-con-full|e-con-boxed|elementor-section|elementor-container|elementor-top-section)$/.test(
-      x,
-    ) ||
-    x.startsWith("e-con") ||
-    x === "elementor-section" ||
-    x === "elementor-container",
+  return c.some(
+    (x) =>
+      /^(e-con|e-parent|e-child|e-con-full|e-con-boxed|elementor-section|elementor-container|elementor-top-section)$/.test(
+        x,
+      ) ||
+      x.startsWith("e-con") ||
+      x === "elementor-section" ||
+      x === "elementor-container",
   );
 }
 
 function widgetTypeFromClasses(c: string[]): string | null {
   const joined = c.join(" ");
   if (/elementor-widget-heading/.test(joined)) return "heading";
-  if (/elementor-widget-text-editor|elementor-widget-text/.test(joined))
-    return "text-editor";
+  if (/elementor-widget-text-editor|elementor-widget-text/.test(joined)) return "text-editor";
   if (
     /elementor-widget-image|elementor-widget-theme-site-logo|elementor-widget-theme-post-featured-image/.test(
       joined,
@@ -209,8 +208,7 @@ function findWidgetRoot(el: HTMLElement): HTMLElement {
 }
 
 function extractHeadingWidget(el: HTMLElement, design: DesignTokens): ElementorNode {
-  const titleEl =
-    el.querySelector(".elementor-heading-title, h1, h2, h3, h4, h5, h6") || el;
+  const titleEl = el.querySelector(".elementor-heading-title, h1, h2, h3, h4, h5, h6") || el;
   const tag = (titleEl.tagName || "h2").toLowerCase();
   const header_size = /^h[1-6]$/.test(tag) ? tag : "h2";
   const title = textOf(titleEl, 500);
@@ -258,8 +256,7 @@ function extractHeadingWidget(el: HTMLElement, design: DesignTokens): ElementorN
         ? { ...(prev as { [key: string]: JsonValue }) }
         : {};
     if (header_size === "h1") g.typography_typography = "globals/typography?id=primary";
-    else if (header_size === "h2")
-      g.typography_typography = "globals/typography?id=secondary";
+    else if (header_size === "h2") g.typography_typography = "globals/typography?id=secondary";
     else if (header_size === "body" || header_size === "p")
       g.typography_typography = "globals/typography?id=text";
     if (Object.keys(g).length) settings.__globals__ = g;
@@ -275,8 +272,7 @@ function extractHeadingWidget(el: HTMLElement, design: DesignTokens): ElementorN
 }
 
 function extractTextEditorWidget(el: HTMLElement): ElementorNode {
-  const editor =
-    el.querySelector(".elementor-widget-container, .elementor-text-editor") || el;
+  const editor = el.querySelector(".elementor-widget-container, .elementor-text-editor") || el;
   const html = (editor.innerHTML || textOf(editor)).slice(0, 8000);
   return {
     id: randId(),
@@ -315,15 +311,9 @@ function extractImageWidget(el: HTMLElement, base: string): ElementorNode {
   };
 }
 
-function extractButtonWidget(
-  el: HTMLElement,
-  base: string,
-  design: DesignTokens,
-): ElementorNode {
-  const a =
-    el.querySelector("a.elementor-button, a.elementor-button-link, a") || el;
-  const textEl =
-    el.querySelector(".elementor-button-text, span") || a;
+function extractButtonWidget(el: HTMLElement, base: string, design: DesignTokens): ElementorNode {
+  const a = el.querySelector("a.elementor-button, a.elementor-button-link, a") || el;
+  const textEl = el.querySelector(".elementor-button-text, span") || a;
   const text = textOf(textEl as HTMLElement, 200) || textOf(el, 200);
   const href = absUrl(base, a.getAttribute("href")) || "";
   const style = parseInlineStyle(a.getAttribute("style") || "");
@@ -365,15 +355,10 @@ function extractJetListingWidget(el: HTMLElement): ElementorNode {
   const settingsObj = parseDataSettings(raw);
   if (settingsObj) {
     postType = String(
-      settingsObj.post_type ||
-        settingsObj.listing_post_type ||
-        settingsObj.lisitng_post_type ||
-        "",
+      settingsObj.post_type || settingsObj.listing_post_type || settingsObj.lisitng_post_type || "",
     );
   }
-  const items = el.querySelectorAll(
-    ".jet-listing-grid__item, .jet-listing-dynamic-post, article",
-  );
+  const items = el.querySelectorAll(".jet-listing-grid__item, .jet-listing-dynamic-post, article");
   const sample = items[0] ? textOf(items[0], 160) : "";
 
   // Collect dynamic field map from first item for rebinding hints
@@ -389,10 +374,7 @@ function extractJetListingWidget(el: HTMLElement): ElementorNode {
       const s = parseDataSettings(ds);
       if (s) {
         source = String(
-          s.dynamic_field_source ||
-            s.dynamic_link_source ||
-            s.dynamic_image_source ||
-            "",
+          s.dynamic_field_source || s.dynamic_link_source || s.dynamic_image_source || "",
         );
         meta = String(s.dynamic_field_post_meta || s.dynamic_link_source_custom || "");
       }
@@ -430,16 +412,11 @@ function extractJetDynamicFieldWidget(
   base: string,
 ): ElementorNode {
   const raw = el.getAttribute("data-settings") || "";
-  let settings: ElementorSettings = {};
+  const settings: ElementorSettings = {};
   const parsed = parseDataSettings(raw);
   if (parsed) {
     for (const [k, v] of Object.entries(parsed)) {
-      if (
-        typeof v === "string" ||
-        typeof v === "number" ||
-        typeof v === "boolean" ||
-        v === null
-      ) {
+      if (typeof v === "string" || typeof v === "number" || typeof v === "boolean" || v === null) {
         settings[k] = v;
       }
     }
@@ -447,8 +424,7 @@ function extractJetDynamicFieldWidget(
 
   // Preserve JetEngine source keys for rebinding
   if (widgetType === "jet-listing-dynamic-field") {
-    settings.dynamic_field_source =
-      settings.dynamic_field_source || "object_title";
+    settings.dynamic_field_source = settings.dynamic_field_source || "object_title";
     if (!settings.dynamic_field_post_meta && settings.meta_key) {
       settings.dynamic_field_post_meta = settings.meta_key;
     }
@@ -459,18 +435,14 @@ function extractJetDynamicFieldWidget(
     settings._sample_url = absUrl(base, a.getAttribute("href")) || "";
     settings._sample_text = textOf(a, 80);
   } else if (widgetType === "jet-listing-dynamic-image") {
-    settings.dynamic_image_source =
-      settings.dynamic_image_source || "post_thumbnail";
+    settings.dynamic_image_source = settings.dynamic_image_source || "post_thumbnail";
     const img = el.querySelector("img");
     const url =
-      absUrl(base, img?.getAttribute("src")) ||
-      absUrl(base, img?.getAttribute("data-src")) ||
-      "";
+      absUrl(base, img?.getAttribute("src")) || absUrl(base, img?.getAttribute("data-src")) || "";
     settings._sample_url = url;
     settings.image = { url, id: "", alt: img?.getAttribute("alt") || "", source: "url" };
   } else if (widgetType === "jet-listing-dynamic-terms") {
-    settings.dynamic_terms_taxonomy =
-      settings.dynamic_terms_taxonomy || settings.taxonomy || "";
+    settings.dynamic_terms_taxonomy = settings.dynamic_terms_taxonomy || settings.taxonomy || "";
     settings._sample = textOf(el, 120);
   }
 
@@ -558,14 +530,11 @@ function containerSettings(el: HTMLElement, design: DesignTokens): ElementorSett
 
   const bg = style["background-color"] || style.background;
   if (bg && !bg.includes("url(")) {
-    applyColor(
-      settings,
-      "background_color",
-      bg,
-      design.elementorGlobals?.colors || {},
-    );
+    applyColor(settings, "background_color", bg, design.elementorGlobals?.colors || {});
   }
-  const bgUrl = /url\(\s*['"]?([^'")\s]+)['"]?\s*\)/i.exec(style.background || style["background-image"] || "");
+  const bgUrl = /url\(\s*['"]?([^'")\s]+)['"]?\s*\)/i.exec(
+    style.background || style["background-image"] || "",
+  );
   if (bgUrl) {
     settings.background_background = "classic";
     settings.background_image = { url: bgUrl[1], id: "", size: "", alt: "", source: "url" };
@@ -577,7 +546,8 @@ function containerSettings(el: HTMLElement, design: DesignTokens): ElementorSett
     try {
       const s = parseDataSettings(raw);
       if (s) {
-        if (s.background_background) settings.background_background = s.background_background as string;
+        if (s.background_background)
+          settings.background_background = s.background_background as string;
         if (s.content_width) settings.content_width = s.content_width as string;
         if (s.flex_direction) settings.flex_direction = s.flex_direction as string;
       }
@@ -783,13 +753,11 @@ export function compileElementorTemplate(opts: {
   // Global colors into page_settings custom CSS vars for reference
   const page_settings: JsonValue[] = [];
   if (design.elementorGlobals && Object.keys(design.elementorGlobals.colors).length) {
-    const system_colors = Object.entries(design.elementorGlobals.colors).map(
-      ([k, color], i) => ({
-        _id: k.replace("--e-global-color-", "") || `color${i}`,
-        title: k.replace("--e-global-color-", ""),
-        color,
-      }),
-    );
+    const system_colors = Object.entries(design.elementorGlobals.colors).map(([k, color], i) => ({
+      _id: k.replace("--e-global-color-", "") || `color${i}`,
+      title: k.replace("--e-global-color-", ""),
+      color,
+    }));
     page_settings.push({ system_colors });
     notes.push(`Mapped ${system_colors.length} Elementor global colors into page_settings.`);
   }

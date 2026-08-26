@@ -157,9 +157,7 @@ export function HistoryList({
                   onClick={() => onSelect(item.id)}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="truncate text-sm font-medium text-fg">
-                      {item.title}
-                    </span>
+                    <span className="truncate text-sm font-medium text-fg">{item.title}</span>
                     {item.remoteOnly && (
                       <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[9px] text-accent">
                         {t("history.remoteOnly")}

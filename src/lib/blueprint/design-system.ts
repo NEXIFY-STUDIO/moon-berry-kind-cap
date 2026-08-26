@@ -60,11 +60,9 @@ export interface DesignSystemExtract {
   notes: string[];
 }
 
-const WP_SIZE_SUFFIX =
-  /-\d{2,5}x\d{2,5}(?=\.(?:jpe?g|png|gif|webp|avif|svg|bmp|tiff?)(?:\?|$))/i;
+const WP_SIZE_SUFFIX = /-\d{2,5}x\d{2,5}(?=\.(?:jpe?g|png|gif|webp|avif|svg|bmp|tiff?)(?:\?|$))/i;
 /** e.g. image-scaled.jpg (WP big image threshold) — keep; not a crop size we strip */
-const WP_HASH_SUFFIX =
-  /-[a-f0-9]{6,12}(?=\.(?:jpe?g|png|gif|webp|avif)(?:\?|$))/i;
+const WP_HASH_SUFFIX = /-[a-f0-9]{6,12}(?=\.(?:jpe?g|png|gif|webp|avif)(?:\?|$))/i;
 
 /**
  * Strip WordPress intermediate size suffixes to prefer full / original upload URL.
@@ -93,8 +91,7 @@ export function toFullWpUploadUrl(url: string, stripScaled = false): string {
 function absUrl(base: string, href: string | null | undefined): string | null {
   if (!href) return null;
   const h = href.trim();
-  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#"))
-    return null;
+  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#")) return null;
   try {
     return new URL(h, base).toString();
   } catch {
@@ -138,10 +135,7 @@ export function collectInlineStyleCss(html: string): {
   };
 }
 
-export function extractElementorGlobals(
-  html: string,
-  extraCss: string[] = [],
-): ElementorGlobals {
+export function extractElementorGlobals(html: string, extraCss: string[] = []): ElementorGlobals {
   const { css: inlineCss, styleIds, elementorInline } = collectInlineStyleCss(html);
   const blob = [elementorInline, inlineCss, ...extraCss].join("\n");
 
@@ -195,10 +189,9 @@ function parseDeclBlock(block: string): Record<string, string> {
   return out;
 }
 
-function pickTypeProps(decls: Record<string, string>): Omit<
-  TypographyToken,
-  "selector" | "source"
-> {
+function pickTypeProps(
+  decls: Record<string, string>,
+): Omit<TypographyToken, "selector" | "source"> {
   return {
     fontFamily: decls["font-family"]?.replace(/^["']|["']$/g, "") || null,
     fontSize: decls["font-size"] || null,
@@ -244,8 +237,7 @@ export function extractTypographyTokens(
       const hit =
         selRaw === target ||
         new RegExp(`(?:^|[,\\s])${target}(?:$|[,\\s:.\\[])`, "i").test(selRaw) ||
-        (target === "button" &&
-          /\.elementor-button|\.btn\b|\.button\b/i.test(selRaw)) ||
+        (target === "button" && /\.elementor-button|\.btn\b|\.button\b/i.test(selRaw)) ||
         (target.startsWith("h") && /elementor-heading-title/i.test(selRaw));
       if (!hit) continue;
       const prev = found.get(target);
@@ -265,12 +257,9 @@ export function extractTypographyTokens(
     for (const [k, v] of Object.entries(e)) {
       const lower = k.toLowerCase();
       if (!keys.some((key) => lower.includes(key))) continue;
-      if (lower.includes("font-family") || lower.endsWith("-family"))
-        decls["font-family"] = v;
-      else if (lower.includes("font-size") || lower.endsWith("-size"))
-        decls["font-size"] = v;
-      else if (lower.includes("font-weight") || lower.endsWith("-weight"))
-        decls["font-weight"] = v;
+      if (lower.includes("font-family") || lower.endsWith("-family")) decls["font-family"] = v;
+      else if (lower.includes("font-size") || lower.endsWith("-size")) decls["font-size"] = v;
+      else if (lower.includes("font-weight") || lower.endsWith("-weight")) decls["font-weight"] = v;
       else if (lower.includes("line-height") || lower.endsWith("-line-height"))
         decls["line-height"] = v;
       else if (lower.includes("letter-spacing") || lower.endsWith("-letter-spacing"))
@@ -415,7 +404,8 @@ function classifyForm(
   classes: string[],
   htmlSnippet: string,
 ): { category: FormCategory; confidence: "high" | "medium" | "low"; evidence: string } {
-  const blob = `${action} ${id || ""} ${classes.join(" ")} ${htmlSnippet} ${fields.map((f) => f.name).join(" ")}`.toLowerCase();
+  const blob =
+    `${action} ${id || ""} ${classes.join(" ")} ${htmlSnippet} ${fields.map((f) => f.name).join(" ")}`.toLowerCase();
   const names = fields.map((f) => f.name.toLowerCase());
   const types = fields.map((f) => f.type.toLowerCase());
 
@@ -424,15 +414,22 @@ function classifyForm(
     names.some((n) => /lost|forgot|reset.?pass|user_login/.test(n) && /pass|mail/.test(blob))
   ) {
     if (/lost|forgot|reset|retrieve/i.test(blob)) {
-      return { category: "lost_password", confidence: "high", evidence: "lost/reset password markers" };
+      return {
+        category: "lost_password",
+        confidence: "high",
+        evidence: "lost/reset password markers",
+      };
     }
   }
   if (
     /wp-login\.php|action=login|log\b|user_login|woocommerce-form-login|login-form|signin/i.test(
       blob,
     ) ||
-    (names.includes("log") || names.includes("pwd") || names.includes("password")) &&
-      (names.includes("log") || names.includes("username") || names.includes("user_login") || names.includes("email"))
+    ((names.includes("log") || names.includes("pwd") || names.includes("password")) &&
+      (names.includes("log") ||
+        names.includes("username") ||
+        names.includes("user_login") ||
+        names.includes("email")))
   ) {
     if (/register|signup|woocommerce-form-register/i.test(blob)) {
       return { category: "register", confidence: "high", evidence: "register form markers" };
@@ -505,9 +502,7 @@ export function extractDesignForms(html: string, base: string): DesignForm[] {
       fields.push({
         name: name || `(unnamed-${typeAttr})`,
         type: typeAttr,
-        required:
-          input.hasAttribute("required") ||
-          input.getAttribute("aria-required") === "true",
+        required: input.hasAttribute("required") || input.getAttribute("aria-required") === "true",
         placeholder: input.getAttribute("placeholder") || undefined,
         label: fieldLabel(input),
         autocomplete: input.getAttribute("autocomplete") || undefined,
@@ -585,9 +580,7 @@ export function extractDesignSystem(
     );
   }
   if (Object.keys(elementor.typography).length) {
-    notes.push(
-      `Elementor global typography vars: ${Object.keys(elementor.typography).length}.`,
-    );
+    notes.push(`Elementor global typography vars: ${Object.keys(elementor.typography).length}.`);
   }
   const typed = typography.filter(
     (t) => t.fontFamily || t.fontSize || t.fontWeight || t.lineHeight,
@@ -599,14 +592,10 @@ export function extractDesignSystem(
     notes.push(`Full-size image candidates (WP suffix stripped): ${fullImageUrls.length}.`);
   }
   const interactive = forms.filter((f) =>
-    ["login", "register", "lost_password", "contact", "booking", "auth"].includes(
-      f.category,
-    ),
+    ["login", "register", "lost_password", "contact", "booking", "auth"].includes(f.category),
   );
   if (interactive.length) {
-    notes.push(
-      `Interactive forms: ${interactive.map((f) => f.category).join(", ")}.`,
-    );
+    notes.push(`Interactive forms: ${interactive.map((f) => f.category).join(", ")}.`);
   }
 
   return { elementor, typography, fullImageUrls, forms, notes };

@@ -127,8 +127,7 @@ export function scoreRebuildSpec(spec: RebuildSpec): CompletenessReport {
 
   // spacing / radii
   {
-    const n =
-      spec.designTokens.spacing.length + spec.designTokens.radii.length;
+    const n = spec.designTokens.spacing.length + spec.designTokens.radii.length;
     let earned = 0;
     if (n >= 3) earned = W.spacing;
     else if (n >= 1) earned = Math.round(W.spacing * 0.5);
@@ -202,8 +201,7 @@ export function scoreRebuildSpec(spec: RebuildSpec): CompletenessReport {
       max: W.contentImages,
       earned,
       labelKey: "rebuild.weight.contentImages",
-      fixKey:
-        earned < W.contentImages ? "rebuild.fix.contentImages" : undefined,
+      fixKey: earned < W.contentImages ? "rebuild.fix.contentImages" : undefined,
       ok: earned === W.contentImages,
     });
   }
@@ -224,9 +222,7 @@ export function scoreRebuildSpec(spec: RebuildSpec): CompletenessReport {
 
   // forms
   {
-    const hasForm =
-      spec.components.some((c) => c.kind === "form") ||
-      hasRole(spec, "form");
+    const hasForm = spec.components.some((c) => c.kind === "form") || hasRole(spec, "form");
     const earned = hasForm ? W.forms : 0;
     weights.push({
       id: "forms",
@@ -241,8 +237,7 @@ export function scoreRebuildSpec(spec: RebuildSpec): CompletenessReport {
   // nav
   {
     const hasNav =
-      hasRole(spec, "nav") ||
-      spec.content.texts.some((t) => t.slot.startsWith("nav."));
+      hasRole(spec, "nav") || spec.content.texts.some((t) => t.slot.startsWith("nav."));
     const earned = hasNav ? W.nav : 0;
     weights.push({
       id: "nav",

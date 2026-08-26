@@ -4,7 +4,7 @@ Kopíruj celý blok nižšie a vlož ho AI agentovi (Claude Code / Grok Build / 
 ktorý má prístup k tomuto repozitáru. Je to **read-only diagnostika** — cieľom je
 zistiť skutočný stav projektu, nič nemeniť ani nepushovať.
 
-> **Kontext projektu:** *Blueprint Scanner* — verejná URL/HTML → štruktúrovaný
+> **Kontext projektu:** _Blueprint Scanner_ — verejná URL/HTML → štruktúrovaný
 > frontend reverse-spec (Blueprint JSON). Stack: TanStack Start + React 19 + Vite 8,
 > TypeScript, Tailwind v4, PGLite/Kysely, Playwright (headless render). Beží na
 > `0.0.0.0:8080`. Kľúčové oblasti: scan pipeline (`src/lib/scanner`,
@@ -21,6 +21,7 @@ nevytváraj PR, nemaž súbory.** Ak niečo treba opraviť, len to navrhni — k
 nepíš, pokiaľ ťa o to výslovne nepožiadam.
 
 ### Pravidlá
+
 - **Read-only.** Žiadne `git commit/push`, `rm`, žiadne úpravy súborov.
 - Spúšťaj len bezpečné, deterministické príkazy (build/test/lint/typecheck, git status).
 - **Nikdy nevypisuj tajomstvá** — nezobrazuj obsah `.env`, tokenov, kľúčov; ak nejaké nájdeš, len nahlás, že existujú a kde.
@@ -30,21 +31,25 @@ nepíš, pokiaľ ťa o to výslovne nepožiadam.
 ### Kroky diagnostiky
 
 **1. Prostredie & git**
+
 - `node -v` (očakávaj Node 22), `npm -v`
 - `git status -sb`, `git log --oneline -5`, aktuálny branch
 - Skontroluj, či je working tree čistý a či existujú necommitnuté zmeny.
 
 **2. Závislosti & integrita**
+
 - Over, že `node_modules` existuje; ak nie, `npm ci` (a zachyť čas/varovania).
 - `npm ls --depth=0` — hľadaj `UNMET`/`invalid`/peer konflikty.
 - Skontroluj `overrides` v `package.json` (`nf3` pin) a či drží.
 
 **3. Statická kvalita (musí byť zelené)**
+
 - `npm run typecheck` — `tsc --noEmit`, žiadne chyby.
 - `npm run lint` — ESLint, nula errorov (varovania vypíš).
 - `npx prettier --check .` — formátovacie odchýlky (len report).
 
 **4. Testy**
+
 - `npm run test:unit` — unit + integration (`tests/unit`, `tests/integration`).
   Zaznač počet passed/failed, pomalé alebo flaky testy.
 - `npm run test:smoke` **len ak** je dostupný Chromium/Playwright binár a beží
@@ -52,11 +57,13 @@ nepíš, pokiaľ ťa o to výslovne nepožiadam.
 - Referenčný gate: `npm run ci:verify` (typecheck → unit → build). Očakávaný happy path.
 
 **5. Build & runtime**
+
 - `npm run build` — musí prejsť (spúšťa aj `db:migrate` cez `scripts/migrate.mjs`).
 - Voliteľne `npm run preview` a `curl -sf http://127.0.0.1:8080/` na overenie, že app naozaj naštartuje.
 - Skontroluj veľkosť/obsah build outputu a či migrácie prešli.
 
 **6. Doménovo-špecifické zdravie (jadro tohto projektu)**
+
 - **Scan pipeline** (`src/lib/scanner`, `src/lib/blueprint`): over reťaz
   headless → HTTP static → Wayback; existencia AbortSignal/cancel cesty;
   partial-recovery (`scanStatus: partial/aborted`, `partialErrors[]`).
@@ -69,6 +76,7 @@ nepíš, pokiaľ ťa o to výslovne nepožiadam.
 - Prejdi `docs/RUNBOOK.md` a over, či dokumentované failure módy majú oporu v kóde/testoch.
 
 **7. Bezpečnosť & hygiena**
+
 - Hľadaj commitnuté tajomstvá (`.env`, tokeny, kľúče) — len nahlás výskyt, neukazuj hodnoty.
 - `npm audit --omit=dev` — sumár high/critical (bez auto-fixu).
 - Skontroluj `.gitignore`, či nechráni citlivé/artefaktové cesty (`artifacts/`, `screenshots/`).

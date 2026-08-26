@@ -27,10 +27,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {
-  homeHrefForAction,
-  type ToolCardDef,
-} from "@/lib/dashboard/catalog";
+import { homeHrefForAction, type ToolCardDef } from "@/lib/dashboard/catalog";
 import { useI18n } from "@/lib/i18n/context";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -93,12 +90,8 @@ export function ToolCard({ card, onActivate }: Props) {
         <Icon className="size-5" />
       </div>
       <div className="min-w-0 flex-1 space-y-1">
-        <h3 className="text-sm font-semibold tracking-tight text-fg truncate">
-          {title}
-        </h3>
-        <p className="text-xs leading-relaxed text-fg-muted line-clamp-2">
-          {description}
-        </p>
+        <h3 className="text-sm font-semibold tracking-tight text-fg truncate">{title}</h3>
+        <p className="text-xs leading-relaxed text-fg-muted line-clamp-2">{description}</p>
       </div>
     </>
   );

@@ -36,11 +36,9 @@ export function ComparePanel({ history, current }: Props) {
     setBusy(true);
     try {
       const left =
-        (current && current.id === leftId ? current : null) ||
-        (await historyGet(leftId));
+        (current && current.id === leftId ? current : null) || (await historyGet(leftId));
       const right =
-        (current && current.id === rightId ? current : null) ||
-        (await historyGet(rightId));
+        (current && current.id === rightId ? current : null) || (await historyGet(rightId));
       if (!left || !right) {
         setError(t("compare.error"));
         return;
@@ -127,23 +125,14 @@ export function ComparePanel({ history, current }: Props) {
                 removed: result.summary.techRemoved.length,
               })}
             </li>
-            <li>
-              {t("compare.assets", { delta: result.summary.assetCountDelta })}
-            </li>
-            <li>
-              {t("compare.links", { delta: result.summary.linkCountDelta })}
-            </li>
-            <li>
-              {t("compare.pages", { delta: result.summary.pageCountDelta })}
-            </li>
+            <li>{t("compare.assets", { delta: result.summary.assetCountDelta })}</li>
+            <li>{t("compare.links", { delta: result.summary.linkCountDelta })}</li>
+            <li>{t("compare.pages", { delta: result.summary.pageCountDelta })}</li>
           </ul>
           {result.changes.length > 0 && (
             <div className="max-h-40 overflow-y-auto space-y-1 border-t border-border pt-2">
               {result.changes.slice(0, 25).map((c, i) => (
-                <div
-                  key={`${c.path}-${i}`}
-                  className="mono text-[10px] text-fg-subtle break-all"
-                >
+                <div key={`${c.path}-${i}`} className="mono text-[10px] text-fg-subtle break-all">
                   <span className="text-fg-muted">[{c.kind}]</span> {c.path}
                   {c.left ? ` − ${c.left.slice(0, 60)}` : ""}
                   {c.right ? ` + ${c.right.slice(0, 60)}` : ""}

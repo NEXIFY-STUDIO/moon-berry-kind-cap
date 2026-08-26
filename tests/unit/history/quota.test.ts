@@ -12,16 +12,14 @@ describe("local vault · quota handling", () => {
     const storage = await import("@/lib/blueprint/storage");
     const realSet = localStorage.setItem.bind(localStorage);
     let calls = 0;
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(
-      (key: string, value: string) => {
-        calls += 1;
-        if (calls === 1) {
-          const err = new DOMException("quota", "QuotaExceededError");
-          throw err;
-        }
-        return realSet(key, value);
-      },
-    );
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation((key: string, value: string) => {
+      calls += 1;
+      if (calls === 1) {
+        const err = new DOMException("quota", "QuotaExceededError");
+        throw err;
+      }
+      return realSet(key, value);
+    });
 
     const bp = makeMinimalBlueprint({
       id: "BIG",

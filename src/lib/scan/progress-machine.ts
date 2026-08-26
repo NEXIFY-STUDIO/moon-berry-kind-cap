@@ -31,11 +31,7 @@ export function clampPercent(n: number): number {
  * Asymptotic ease: approaches `cap` (default 92), never hits 100 until complete.
  * elapsedMs from busy start.
  */
-export function asymptoticPercent(
-  elapsedMs: number,
-  tauMs: number,
-  cap = 92,
-): number {
+export function asymptoticPercent(elapsedMs: number, tauMs: number, cap = 92): number {
   if (elapsedMs <= 0) return 0;
   if (tauMs <= 0) return clampPercent(cap);
   const t = Math.max(0, elapsedMs);

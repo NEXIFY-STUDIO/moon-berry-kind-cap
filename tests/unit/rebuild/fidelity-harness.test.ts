@@ -81,17 +81,13 @@ describe("RebuildSpec fidelity harness", () => {
       expect(spec.gaps.some((g) => g.code === "NO_API")).toBe(true);
 
       if (c.id === "spa-shell") {
-        expect(spec.source.isThinHtml || spec.gaps.some((g) => g.code === "THIN_HTML")).toBe(
-          true,
-        );
+        expect(spec.source.isThinHtml || spec.gaps.some((g) => g.code === "THIN_HTML")).toBe(true);
       }
       if (c.id === "static-sample") {
         expect(spec.content.texts.length).toBeGreaterThan(0);
       }
       if (c.id === "wp-elementor") {
-        expect(
-          spec.components.length + spec.layout.sections.length,
-        ).toBeGreaterThan(0);
+        expect(spec.components.length + spec.layout.sections.length).toBeGreaterThan(0);
       }
     });
   }

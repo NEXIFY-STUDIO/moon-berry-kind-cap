@@ -96,12 +96,10 @@ export function assertIndexHtmlAssetPaths(indexHtml: string): {
   issues: string[];
 } {
   const issues: string[] = [];
-  const scriptSrcs = [...indexHtml.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(
+  const scriptSrcs = [...indexHtml.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]);
+  const cssHrefs = [...indexHtml.matchAll(/<link[^>]+href=["']([^"']+\.css[^"']*)["']/gi)].map(
     (m) => m[1],
   );
-  const cssHrefs = [
-    ...indexHtml.matchAll(/<link[^>]+href=["']([^"']+\.css[^"']*)["']/gi),
-  ].map((m) => m[1]);
 
   if (scriptSrcs.length === 0) {
     issues.push("No <script src> in index.html — production bundle may be empty.");

@@ -173,7 +173,6 @@ Exact implementation order for Next.js App Router + Tailwind.
 # START
 Confirm receipt of Blueprint evidence in 1 line, then run the pipeline with no further questions.`;
 
-
 function slimOutline(node: unknown, depth = 0): unknown {
   if (!node || typeof node !== "object" || depth > 3) return undefined;
   const n = node as {
@@ -234,15 +233,14 @@ export function buildArchitectureEvidence(bp: Blueprint): ArchitectureEvidence {
         isWordPress: Boolean(wp.isWordPress),
         isJetEngine: Boolean(wp.isJetEngine),
         isElementor: Boolean(wp.isElementor),
-        listingGridCount: Array.isArray(wp.listingGrids)
-          ? wp.listingGrids.length
-          : 0,
+        listingGridCount: Array.isArray(wp.listingGrids) ? wp.listingGrids.length : 0,
         cctTypeSlugs: Array.isArray(wp.cctTypes)
-          ? wp.cctTypes.map((c: { slug?: string }) => c.slug || "").filter(Boolean).slice(0, 20)
+          ? wp.cctTypes
+              .map((c: { slug?: string }) => c.slug || "")
+              .filter(Boolean)
+              .slice(0, 20)
           : [],
-        dynamicFieldCount: Array.isArray(wp.dynamicFields)
-          ? wp.dynamicFields.length
-          : 0,
+        dynamicFieldCount: Array.isArray(wp.dynamicFields) ? wp.dynamicFields.length : 0,
       }
     : null;
 
@@ -331,8 +329,7 @@ export function generateArchitectureCompilerPrompt(
 ): ArchitectureCompilerPrompt {
   const focus = options.focus ?? "product_shell";
   const depth = options.depth ?? "deep";
-  const thinHtmlMode =
-    options.thinHtmlMode ?? (bp.isThinHtml ? "aggressive" : "normal");
+  const thinHtmlMode = options.thinHtmlMode ?? (bp.isThinHtml ? "aggressive" : "normal");
 
   const evidence = buildArchitectureEvidence(bp);
   const routes = deriveRouteCandidates(bp);
@@ -374,9 +371,7 @@ export function generateArchitectureCompilerPrompt(
   const componentHints =
     (evidence.forms?.length || 0) +
     (evidence.wordpressHints?.listingGridCount || 0) +
-    (evidence.headings?.length
-      ? Math.min(8, evidence.headings.length)
-      : 0) +
+    (evidence.headings?.length ? Math.min(8, evidence.headings.length) : 0) +
     (evidence.outlineSample ? 3 : 0);
 
   return {

@@ -45,9 +45,7 @@ describe("compareBlueprints · extended", () => {
     expect(result.summary.assetCountDelta).toBe(1);
     expect(result.summary.pageCountDelta).toBe(1);
     expect(result.summary.linkCountDelta).toBeGreaterThanOrEqual(1);
-    expect(result.changes.some((c) => c.path === "assets" && c.kind === "added")).toBe(
-      true,
-    );
+    expect(result.changes.some((c) => c.path === "assets" && c.kind === "added")).toBe(true);
   });
 
   it("reports description change", () => {

@@ -2,14 +2,14 @@
 
 ## Threat model
 
-| Asset | Risk | Control |
-|-------|------|---------|
-| Server-side fetch | SSRF to cloud metadata / internal nets | `assertPublicUrl` blocklist |
-| HTML / assets | Memory exhaustion | Byte caps, asset budgets |
-| Headless browser | Process leak / hang | try/finally close, hard timeouts |
-| API surface | Unhandled rejection crash | `withApiGuard`, process guards |
-| Blueprint JSON | Accidental secret storage | Never send cookies/auth headers; user paste only |
-| Vault (localStorage) | XSS on same origin | Standard web XSS hygiene; no HttpOnly secrets stored |
+| Asset                | Risk                                   | Control                                              |
+| -------------------- | -------------------------------------- | ---------------------------------------------------- |
+| Server-side fetch    | SSRF to cloud metadata / internal nets | `assertPublicUrl` blocklist                          |
+| HTML / assets        | Memory exhaustion                      | Byte caps, asset budgets                             |
+| Headless browser     | Process leak / hang                    | try/finally close, hard timeouts                     |
+| API surface          | Unhandled rejection crash              | `withApiGuard`, process guards                       |
+| Blueprint JSON       | Accidental secret storage              | Never send cookies/auth headers; user paste only     |
+| Vault (localStorage) | XSS on same origin                     | Standard web XSS hygiene; no HttpOnly secrets stored |
 
 **In scope:** public HTTP(S) page reconstruction.  
 **Out of scope:** authenticated scraping, credential stuffing, bypassing access control of target sites.
@@ -35,18 +35,18 @@ Scanned **public** HTML may still contain emails or tokens the target site expos
 
 ## Payload & memory limits
 
-| Limit | Value | Module |
-|-------|------:|--------|
-| HTML body | 2.5 MB | `scan.ts` / `pipeline.ts` |
-| CSS files / bytes | 12 files · 800 KB | `scan.ts` |
-| Single asset | **10 MB** | `scanner/assets.ts` `MAX_ASSET_BYTES` |
-| Total capture | **50 MB** | `MAX_TOTAL_CAPTURE_BYTES` |
-| Captured asset count | **40** | `MAX_CAPTURED_ASSETS` |
-| Asset fetch timeout | 12 s | `ASSET_FETCH_TIMEOUT_MS` |
-| Crawl pages | 1–20 | Zod + `MAX_CRAWL_PAGES` |
-| Vault entries (local) | 15 | `storage.ts` |
-| Server memory map | ~40 blueprints | `server.ts` |
-| Safe JSON | Circular-safe stringify | `safeJsonStringify` |
+| Limit                 |                   Value | Module                                |
+| --------------------- | ----------------------: | ------------------------------------- |
+| HTML body             |                  2.5 MB | `scan.ts` / `pipeline.ts`             |
+| CSS files / bytes     |       12 files · 800 KB | `scan.ts`                             |
+| Single asset          |               **10 MB** | `scanner/assets.ts` `MAX_ASSET_BYTES` |
+| Total capture         |               **50 MB** | `MAX_TOTAL_CAPTURE_BYTES`             |
+| Captured asset count  |                  **40** | `MAX_CAPTURED_ASSETS`                 |
+| Asset fetch timeout   |                    12 s | `ASSET_FETCH_TIMEOUT_MS`              |
+| Crawl pages           |                    1–20 | Zod + `MAX_CRAWL_PAGES`               |
+| Vault entries (local) |                      15 | `storage.ts`                          |
+| Server memory map     |          ~40 blueprints | `server.ts`                           |
+| Safe JSON             | Circular-safe stringify | `safeJsonStringify`                   |
 
 Oversize assets are **skipped** with warnings — scan continues.
 

@@ -3,14 +3,7 @@ import { z } from "zod";
 /** Current RebuildSpec schema — bump when breaking fields change */
 export const REBUILD_SPEC_SCHEMA_VERSION = "1.0.0" as const;
 
-export const ColorRoleSchema = z.enum([
-  "bg",
-  "surface",
-  "text",
-  "muted",
-  "accent",
-  "border",
-]);
+export const ColorRoleSchema = z.enum(["bg", "surface", "text", "muted", "accent", "border"]);
 export type ColorRole = z.infer<typeof ColorRoleSchema>;
 
 export const LayoutRoleSchema = z.enum([

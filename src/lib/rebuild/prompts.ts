@@ -137,10 +137,7 @@ function userFor(spec: RebuildSpec, stack: RebuildStack): string {
   ].join("\n");
 }
 
-export function buildRebuildPrompt(
-  spec: RebuildSpec,
-  stack: RebuildStack,
-): RebuildPrompt {
+export function buildRebuildPrompt(spec: RebuildSpec, stack: RebuildStack): RebuildPrompt {
   const systemPrompt = systemFor(stack);
   const userPrompt = userFor(spec, stack);
   const fullPrompt = `${systemPrompt}\n\n---\n\n${userPrompt}`;
@@ -160,10 +157,7 @@ export function buildRebuildPrompt(
   };
 }
 
-export function buildAllRebuildPrompts(spec: RebuildSpec): Record<
-  RebuildStack,
-  RebuildPrompt
-> {
+export function buildAllRebuildPrompts(spec: RebuildSpec): Record<RebuildStack, RebuildPrompt> {
   return {
     "react-tailwind": buildRebuildPrompt(spec, "react-tailwind"),
     "html-css": buildRebuildPrompt(spec, "html-css"),

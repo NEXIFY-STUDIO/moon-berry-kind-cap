@@ -1,8 +1,5 @@
 import type { BlueprintAsset } from "./types";
-import {
-  captureAssetsGuarded,
-  type AssetCaptureWarning,
-} from "@/lib/scanner/assets";
+import { captureAssetsGuarded, type AssetCaptureWarning } from "@/lib/scanner/assets";
 
 export type { AssetCaptureWarning };
 

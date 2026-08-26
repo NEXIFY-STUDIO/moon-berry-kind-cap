@@ -110,9 +110,7 @@ function writeRecords(records: LocalVaultRecord[]): {
   if (!isBrowser()) return { ok: true, evicted: 0, remoteOnlyForced: [] };
 
   // newest first
-  let next = [...records].sort((a, b) =>
-    b.updatedAt.localeCompare(a.updatedAt),
-  );
+  let next = [...records].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   if (next.length > LOCAL_VAULT_MAX_ITEMS) {
     next = next.slice(0, LOCAL_VAULT_MAX_ITEMS);
   }
@@ -153,11 +151,7 @@ function writeRecords(records: LocalVaultRecord[]): {
     } catch (e) {
       const name = e instanceof Error ? e.name : "";
       const msg = e instanceof Error ? e.message : String(e);
-      if (
-        name === "QuotaExceededError" ||
-        /quota/i.test(msg) ||
-        /exceeded/i.test(msg)
-      ) {
+      if (name === "QuotaExceededError" || /quota/i.test(msg) || /exceeded/i.test(msg)) {
         return false;
       }
       // other errors — swallow
@@ -318,10 +312,7 @@ export async function prepareZipExport(
   const JSZip = (await import("jszip")).default;
   const zip = new JSZip();
   const slimAssets = bp.assets.map(({ base64, ...rest }) => rest);
-  zip.file(
-    "blueprint.json",
-    JSON.stringify({ ...bp, assets: slimAssets }, null, 2),
-  );
+  zip.file("blueprint.json", JSON.stringify({ ...bp, assets: slimAssets }, null, 2));
   zip.file("index.html", bp.html);
   zip.file(
     "README.md",
@@ -357,9 +348,7 @@ export async function prepareZipExport(
 
   const cssDir = zip.folder("css");
   bp.cssBundles.forEach((b, i) => {
-    const name = b.url.startsWith("inline:")
-      ? `inline-${i + 1}.css`
-      : `sheet-${i + 1}.css`;
+    const name = b.url.startsWith("inline:") ? `inline-${i + 1}.css` : `sheet-${i + 1}.css`;
     cssDir?.file(name, b.css);
   });
 
@@ -378,14 +367,8 @@ export async function prepareZipExport(
 
   try {
     const tpl = bp.elementorTemplate || compileElementorFromBlueprint(bp);
-    zip.file(
-      "elementor-template-import.json",
-      exportElementorTemplateJson(tpl),
-    );
-    zip.file(
-      "elementor-template-with-meta.json",
-      exportElementorTemplateJsonWithMeta(tpl),
-    );
+    zip.file("elementor-template-import.json", exportElementorTemplateJson(tpl));
+    zip.file("elementor-template-with-meta.json", exportElementorTemplateJsonWithMeta(tpl));
   } catch {
     /* skip */
   }

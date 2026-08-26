@@ -41,7 +41,7 @@ Model the car as a point/box with a **heading (yaw)**, a **forward speed**, and 
 
 - **Drift = temporarily reduce lateral grip** (let more sideways velocity survive) while the player holds a drift/handbrake button and steers, so the car slides through the corner with the nose pointing inward.
 - **Hop-then-drift (kart style):** a small hop initiates the drift; holding it while turning builds a **drift charge** over time.
-- **Mini-turbo / boost payoff:** the longer/tighter the drift, the bigger the speed boost on release (stage it: blue → orange sparks). This risk/reward loop *is* kart racing.
+- **Mini-turbo / boost payoff:** the longer/tighter the drift, the bigger the speed boost on release (stage it: blue → orange sparks). This risk/reward loop _is_ kart racing.
 - **Visual/audio feedback:** tire-skid marks (decals), drift particles/sparks that change color with charge, tire-screech sound, and a slight camera FOV kick on boost. Feedback sells the drift.
 - **Countersteer feel:** while drifting, let the player modulate the slide angle with steering; snap back to grip smoothly on release (don't instantly zero the lateral velocity — lerp it).
 
@@ -54,7 +54,7 @@ A track is a **corridor** (centerline ± half-width), not a line. Nearly every
 violating one of these constraints when placing centerline waypoints:
 
 - **Corridor clearance:** any two points on the centerline that are far apart
-  *along the lap* must be at least **3× the road width apart in plan (XZ)** —
+  _along the lap_ must be at least **3× the road width apart in plan (XZ)** —
   or vertically separated by real bridge clearance (car height + deck, ≥ 4–5
   units at toy scale) if you intend an overpass. Parallel straights closer
   than that will visually merge or cross once the road width is applied.
@@ -66,13 +66,13 @@ violating one of these constraints when placing centerline waypoints:
   or near-duplicate waypoints (a closed Catmull-Rom re-connects to the start
   automatically — do NOT repeat the first point at the end).
 - **Closed loops must be planned as loops.** Sketch the lap in plan view
-  first (a rounded rectangle / kidney / figure-8 with a *deliberate* bridge)
+  first (a rounded rectangle / kidney / figure-8 with a _deliberate_ bridge)
   and keep the return leg well away from the outbound leg.
 
 **Real circuits (Spa, Monza, Suzuka...):** do NOT free-hand 30 waypoints from
-memory — that reliably produces crossing corridors. Trace a *simplified,
-non-crossing* approximation with ~12–20 well-spaced points that keeps the
-famous corner *sequence* (players recognize the rhythm, not survey-accurate
+memory — that reliably produces crossing corridors. Trace a _simplified,
+non-crossing_ approximation with ~12–20 well-spaced points that keeps the
+famous corner _sequence_ (players recognize the rhythm, not survey-accurate
 coordinates), then validate.
 
 **Validate before shipping (cheap, do it in code):** after building the
@@ -80,7 +80,7 @@ centerline samples, run a self-check — for every pair of samples more than
 ~6× half-width apart along the lap, assert their XZ distance is > 2× half-width
 (or their Y separation is bridge-height). Also assert local turn radius >
 half-width everywhere. Log or `throw` on violation so you catch it in the dev
-console *before* eyeballing screenshots:
+console _before_ eyeballing screenshots:
 
 ```ts
 for (let i = 0; i < pts.length; i++)
@@ -93,7 +93,11 @@ for (let i = 0; i < pts.length; i++)
   }
 // and: local turn radius must exceed the half-width everywhere
 for (let i = 0; i < pts.length; i++) {
-  const r = circumradiusXZ(pts[(i - 3 + pts.length) % pts.length], pts[i], pts[(i + 3) % pts.length]);
+  const r = circumradiusXZ(
+    pts[(i - 3 + pts.length) % pts.length],
+    pts[i],
+    pts[(i + 3) % pts.length],
+  );
   if (r < 2 * HALF_W) throw new Error(`turn too tight at sample ${i} (r=${r.toFixed(1)})`);
 }
 ```
@@ -107,7 +111,7 @@ is the fastest visual check — take one before polishing anything else.
 
 - **Place ordered checkpoints around the track** (invisible trigger volumes/gates), including a start/finish line. Store the count `N`.
 - **Require sequential passing:** track `nextCheckpoint`. A checkpoint only counts if it's the expected next one; passing them out of order (or driving backward) does nothing. This **prevents lap-skipping / reverse-cheesing** — the classic bug where crossing the finish line repeatedly racks up laps.
-- **Count a lap** only when the player crosses the finish line *after* hitting all checkpoints for that lap; then reset `nextCheckpoint` to 0.
+- **Count a lap** only when the player crosses the finish line _after_ hitting all checkpoints for that lap; then reset `nextCheckpoint` to 0.
 - **Detect crossing with trigger overlap** (AABB/sphere against the car), and for fast cars use a **swept/segment test** (did the car's path this frame cross the gate plane?) so you don't tunnel through a thin checkpoint at high speed.
 - **Respawn / rescue:** if the car flips, leaves the track, or stalls, respawn it at the **last passed checkpoint** facing forward. Also use checkpoints for "wrong way" detection.
 - **HUD:** current lap / total, current + best lap time, position. Freeze the timer at finish.
@@ -157,6 +161,7 @@ is the fastest visual check — take one before polishing anything else.
 ---
 
 ## Sources
+
 - "How to make an arcade car / kart handling model" (community write-ups, e.g. Kenney/CodinGame arcade car): https://github.com/spacejack/carphysics2d and demo https://spacejack.github.io/carphysics2d/
 - Marco Monster — "Car Physics for Games" (classic arcade/sim reference): https://asawicki.info/Mirror/Car%20Physics%20for%20Games/Car%20Physics%20for%20Games.html
 - Three.js — chase/follow camera & `Object3D.lookAt`: https://threejs.org/docs/#api/en/core/Object3D.lookAt

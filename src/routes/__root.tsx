@@ -1,11 +1,7 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
-import {
-  SITE_DESCRIPTION,
-  SITE_TITLE,
-  buildHeadJsonLdScripts,
-} from "@/lib/seo/json-ld";
+import { SITE_DESCRIPTION, SITE_TITLE, buildHeadJsonLdScripts } from "@/lib/seo/json-ld";
 import { LocaleProvider } from "@/lib/i18n/context";
 
 /** Absolute-path social image (resolves against deploy origin). */
@@ -84,7 +80,6 @@ export const Route = createRootRoute({
         href: "/site.webmanifest",
         crossOrigin: "use-credentials",
       },
-
     ],
     scripts: buildHeadJsonLdScripts(),
   }),

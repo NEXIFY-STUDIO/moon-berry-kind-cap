@@ -27,9 +27,7 @@ describe("WP / JetEngine DOM extract", () => {
     expect(g.postType).toBe("aplikacie");
     expect(g.itemCount).toBe(2);
     expect(g.itemTemplate?.textSample).toMatch(/App Alpha|alpha/i);
-    expect(g.itemTemplate?.links.some((l) => l.includes("/aplikacie/alpha"))).toBe(
-      true,
-    );
+    expect(g.itemTemplate?.links.some((l) => l.includes("/aplikacie/alpha"))).toBe(true);
   });
 
   it("parses Elementor data-settings with HTML entities", () => {
@@ -43,19 +41,13 @@ describe("WP / JetEngine DOM extract", () => {
   it("extracts JetEngine dynamic fields (title, meta, image, link, terms)", () => {
     const fields = extractJetDynamicFields(fixture, base);
     expect(fields.length).toBeGreaterThanOrEqual(4);
-    expect(fields.some((f) => f.kind === "field" && f.source === "post_title")).toBe(
-      true,
-    );
+    expect(fields.some((f) => f.kind === "field" && f.source === "post_title")).toBe(true);
     expect(
-      fields.some(
-        (f) => f.kind === "field" && (f.metaKey === "popis" || f.key === "popis"),
-      ),
+      fields.some((f) => f.kind === "field" && (f.metaKey === "popis" || f.key === "popis")),
     ).toBe(true);
     expect(fields.some((f) => f.kind === "image")).toBe(true);
     expect(fields.some((f) => f.kind === "link")).toBe(true);
-    expect(
-      fields.some((f) => f.kind === "terms" && f.taxonomy === "kategoria"),
-    ).toBe(true);
+    expect(fields.some((f) => f.kind === "terms" && f.taxonomy === "kategoria")).toBe(true);
   });
 
   it("attaches dynamic fields to listing item template", () => {
@@ -107,8 +99,7 @@ describe("WP / JetEngine DOM extract", () => {
     expect(bp.wordpress!.dynamicFields.length).toBeGreaterThanOrEqual(3);
     expect(bp.wordpress!.dynamicFieldCatalog.length).toBeGreaterThanOrEqual(2);
     expect(
-      bp.elementorTemplate &&
-        JSON.stringify(bp.elementorTemplate).includes("jet-listing-dynamic"),
+      bp.elementorTemplate && JSON.stringify(bp.elementorTemplate).includes("jet-listing-dynamic"),
     ).toBe(true);
   });
 });

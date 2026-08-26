@@ -2,10 +2,10 @@
 
 ## Prerequisites
 
-| Tool | Version |
-|------|---------|
-| Node.js | **22** (CI uses `node-version: "22"`) |
-| npm | ships with Node 22 |
+| Tool                | Version                                                                                         |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| Node.js             | **22** (CI uses `node-version: "22"`)                                                           |
+| npm                 | ships with Node 22                                                                              |
 | Playwright Chromium | provided in CI/dev image when headless is used (`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` optional) |
 
 No Docker required for core development.
@@ -35,24 +35,24 @@ npm run build
 
 **None required for core public scan.**
 
-| Variable | When |
-|----------|------|
+| Variable                              | When                                                |
+| ------------------------------------- | --------------------------------------------------- |
 | `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` | Override headless shell path (`scanner/browser.ts`) |
-| `CI=true` | Set during `npm run build` in GitHub Actions |
+| `CI=true`                             | Set during `npm run build` in GitHub Actions        |
 
 Do not commit `.env` files with secrets. Auth scaffolding under `src/lib/auth/` may use Better Auth patterns; product scan path does not require OAuth keys.
 
 ## Code layout conventions
 
-| Area | Convention |
-|------|------------|
-| Language | TypeScript strict (`tsconfig.json`) |
-| UI | React 19 function components · Tailwind v4 utilities · Radix/shadcn primitives in `components/ui` |
-| Server | TanStack Start `createServerFn` in `lib/blueprint/server.ts` |
-| Types | Canonical Blueprint types in `lib/blueprint/types.ts` |
-| Hardening | Cross-cutting guards live under `lib/scanner/` |
-| Tests | Colocate by domain under `tests/unit/*.test.ts` · UI under `tests/unit/ui/` |
-| Naming | kebab-case files · PascalCase React components · camelCase functions |
+| Area      | Convention                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------- |
+| Language  | TypeScript strict (`tsconfig.json`)                                                               |
+| UI        | React 19 function components · Tailwind v4 utilities · Radix/shadcn primitives in `components/ui` |
+| Server    | TanStack Start `createServerFn` in `lib/blueprint/server.ts`                                      |
+| Types     | Canonical Blueprint types in `lib/blueprint/types.ts`                                             |
+| Hardening | Cross-cutting guards live under `lib/scanner/`                                                    |
+| Tests     | Colocate by domain under `tests/unit/*.test.ts` · UI under `tests/unit/ui/`                       |
+| Naming    | kebab-case files · PascalCase React components · camelCase functions                              |
 
 ## Adding a scanner module
 
@@ -72,24 +72,24 @@ Do not commit `.env` files with secrets. Auth scaffolding under `src/lib/auth/` 
 
 ## Debug tips
 
-| Symptom | Action |
-|---------|--------|
-| Empty SPA blueprint | Enable Headless; check `isThinHtml` / `thinHtmlReasons` |
-| Flaky live URL test | Prefer HTML fixtures; integration hits `example.com` |
-| Playwright hang | Confirm process cleanup in `browser.ts`; 30s page timeout |
-| Vault full / quota | localStorage trims to 15 blueprints; oversized drops base64 |
-| Smoke fail on text | Do not rename CTA / toggle aria labels without updating `tests/smoke/smoke-runner.mjs` |
+| Symptom             | Action                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| Empty SPA blueprint | Enable Headless; check `isThinHtml` / `thinHtmlReasons`                                |
+| Flaky live URL test | Prefer HTML fixtures; integration hits `example.com`                                   |
+| Playwright hang     | Confirm process cleanup in `browser.ts`; 30s page timeout                              |
+| Vault full / quota  | localStorage trims to 15 blueprints; oversized drops base64                            |
+| Smoke fail on text  | Do not rename CTA / toggle aria labels without updating `tests/smoke/smoke-runner.mjs` |
 
 Fixtures: `tests/fixtures/`. Helpers: `tests/helpers/render.tsx`.
 
 ## Useful scripts
 
-| Script | Use |
-|--------|-----|
-| `scripts/browser-smoke.mjs` | Generic page screenshot + console check |
-| `scripts/qa-scan.mjs` | Interactive QA against running app |
-| `scripts/migrate.mjs` | DB migrations (`npm run db:migrate`) |
-| `scripts/kill-dev.sh` / `kill-port-servers.sh` | Local process cleanup |
+| Script                                         | Use                                     |
+| ---------------------------------------------- | --------------------------------------- |
+| `scripts/browser-smoke.mjs`                    | Generic page screenshot + console check |
+| `scripts/qa-scan.mjs`                          | Interactive QA against running app      |
+| `scripts/migrate.mjs`                          | DB migrations (`npm run db:migrate`)    |
+| `scripts/kill-dev.sh` / `kill-port-servers.sh` | Local process cleanup                   |
 
 ## Do not
 

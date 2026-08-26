@@ -19,12 +19,10 @@ describe("thin HTML / SPA shell detection", () => {
 
   it("hasSpaShellMarkers detects next/react roots", () => {
     expect(hasSpaShellMarkers('<div id="__next"></div>')).toBe(true);
-    expect(hasSpaShellMarkers('<div id="root"></div><script>window.__NEXT_DATA__={}</script>')).toBe(
-      true,
-    );
-    expect(hasSpaShellMarkers("<body><h1>Hello world article</h1></body>")).toBe(
-      false,
-    );
+    expect(
+      hasSpaShellMarkers('<div id="root"></div><script>window.__NEXT_DATA__={}</script>'),
+    ).toBe(true);
+    expect(hasSpaShellMarkers("<body><h1>Hello world article</h1></body>")).toBe(false);
   });
 
   it("flags SPA shell with little text", () => {
@@ -41,8 +39,7 @@ describe("thin HTML / SPA shell detection", () => {
   });
 
   it("does not flag content-rich static page", () => {
-    const long =
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ".repeat(8);
+    const long = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ".repeat(8);
     const r = detectThinHtml({
       html: `<html><body><h1>Blog</h1><article><p>${long}</p></article>
         <a href="/a">A</a><a href="/b">B</a><a href="/c">C</a></body></html>`,

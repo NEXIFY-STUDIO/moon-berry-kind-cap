@@ -32,9 +32,7 @@ describe("production build smoke guard", () => {
   });
 
   it("assertIndexHtmlAssetPaths rejects empty shell", () => {
-    expect(assertIndexHtmlAssetPaths("<!doctype html><title>x</title>").ok).toBe(
-      false,
-    );
+    expect(assertIndexHtmlAssetPaths("<!doctype html><title>x</title>").ok).toBe(false);
   });
 
   it("if dist/output exists, index.html scripts must not 404-pattern", () => {

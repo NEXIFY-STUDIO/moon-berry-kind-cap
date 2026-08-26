@@ -38,12 +38,8 @@ import {
 } from "@/lib/blueprint/storage";
 import type { Blueprint, DomOutlineNode } from "@/lib/blueprint/types";
 import { partialScanBadgeLabel } from "@/lib/blueprint/crawl-pages";
-import {
-  generateAiRebuildPrompt,
-} from "@/lib/ai-rebuild/prompter";
-import {
-  generateArchitectureCompilerPrompt,
-} from "@/lib/ai-rebuild/architecture-compiler";
+import { generateAiRebuildPrompt } from "@/lib/ai-rebuild/prompter";
+import { generateArchitectureCompilerPrompt } from "@/lib/ai-rebuild/architecture-compiler";
 import {
   blueprintToRebuildSpec,
   buildAllRebuildPrompts,
@@ -78,9 +74,7 @@ function OutlineTree({ node, depth = 0 }: { node: DomOutlineNode; depth?: number
           </span>
         ))}
         {node.role && <span className="text-fg-muted">role={node.role}</span>}
-        {node.text && (
-          <span className="text-fg-muted truncate max-w-[240px]">“{node.text}”</span>
-        )}
+        {node.text && <span className="text-fg-muted truncate max-w-[240px]">“{node.text}”</span>}
       </div>
       {node.children?.map((ch, i) => (
         <OutlineTree key={`${ch.tag}-${i}`} node={ch} depth={depth + 1} />
@@ -102,32 +96,16 @@ export function BlueprintView({
     "prompt" | "tw" | "arch" | "react" | "html" | "next" | null
   >(null);
 
-  const rebuildSpec = useMemo(
-    () => blueprintToRebuildSpec(blueprint),
-    [blueprint],
-  );
-  const completeness = useMemo(
-    () => scoreRebuildSpec(rebuildSpec),
-    [rebuildSpec],
-  );
-  const stackPrompts = useMemo(
-    () => buildAllRebuildPrompts(rebuildSpec),
-    [rebuildSpec],
-  );
-  const twFromSpec = useMemo(
-    () => generateTailwindFromSpec(rebuildSpec),
-    [rebuildSpec],
-  );
+  const rebuildSpec = useMemo(() => blueprintToRebuildSpec(blueprint), [blueprint]);
+  const completeness = useMemo(() => scoreRebuildSpec(rebuildSpec), [rebuildSpec]);
+  const stackPrompts = useMemo(() => buildAllRebuildPrompts(rebuildSpec), [rebuildSpec]);
+  const twFromSpec = useMemo(() => generateTailwindFromSpec(rebuildSpec), [rebuildSpec]);
   const aiRebuild = useMemo(() => generateAiRebuildPrompt(blueprint), [blueprint]);
-  const archCompiler = useMemo(
-    () => generateArchitectureCompilerPrompt(blueprint),
-    [blueprint],
-  );
+  const archCompiler = useMemo(() => generateArchitectureCompilerPrompt(blueprint), [blueprint]);
 
   const pages = blueprint.pages ?? [];
   const capturedCount =
-    blueprint.stats?.capturedAssetCount ??
-    blueprint.assets.filter((a) => a.captured).length;
+    blueprint.stats?.capturedAssetCount ?? blueprint.assets.filter((a) => a.captured).length;
 
   const previewSrc = useMemo(() => {
     const css = blueprint.cssBundles
@@ -147,20 +125,14 @@ export function BlueprintView({
   }
 
   function downloadJson() {
-    downloadText(
-      `${blueprint.id}.json`,
-      exportBlueprintJson(blueprint),
-      "application/json",
-    );
+    downloadText(`${blueprint.id}.json`, exportBlueprintJson(blueprint), "application/json");
     toast.success("JSON stiahnutý");
   }
 
   function downloadElementor() {
     try {
       const tpl = downloadElementorTemplate(blueprint);
-      toast.success(
-        `Elementor template: ${tpl._blueprint?.widgetCount ?? "?"} widgetov`,
-      );
+      toast.success(`Elementor template: ${tpl._blueprint?.widgetCount ?? "?"} widgetov`);
     } catch {
       toast.error("Elementor export zlyhal");
     }
@@ -198,7 +170,12 @@ export function BlueprintView({
                 </Badge>
               )}
               {blueprint.scanStatus && blueprint.scanStatus !== "complete" && (
-                <Badge variant="warning" title={partialScanBadgeLabel(blueprint.scanStatus, blueprint.partialStats) || undefined}>
+                <Badge
+                  variant="warning"
+                  title={
+                    partialScanBadgeLabel(blueprint.scanStatus, blueprint.partialStats) || undefined
+                  }
+                >
                   {blueprint.scanStatus === "aborted" ? "Prerušený sken" : "Čiastočný sken"}
                 </Badge>
               )}
@@ -240,9 +217,7 @@ export function BlueprintView({
               <div className="mt-2 flex items-start gap-2 rounded-[var(--radius-md)] border border-warning/50 bg-warning/10 px-3 py-2.5 text-sm text-warning">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <div className="min-w-0 space-y-1">
-                  <p className="font-medium text-fg">
-                    Tenký HTML shell (SPA)
-                  </p>
+                  <p className="font-medium text-fg">Tenký HTML shell (SPA)</p>
                   <p className="text-fg-muted">
                     Server poslal prevažne prázdny obal — obsah sa typicky kreslí až v prehliadači.
                     Blueprint môže byť chudobnejší (menej textu, sekcií a odkazov). Zapni{" "}
@@ -305,9 +280,7 @@ export function BlueprintView({
             >
               <div className="flex items-center gap-1.5 text-fg-subtle">
                 <s.icon className="size-3.5" />
-                <span className="text-[11px] font-medium uppercase tracking-wide">
-                  {s.label}
-                </span>
+                <span className="text-[11px] font-medium uppercase tracking-wide">{s.label}</span>
               </div>
               <div className="mt-1 text-sm font-semibold tabular-nums">{s.value}</div>
             </div>
@@ -445,9 +418,7 @@ export function BlueprintView({
                     <div className="text-[11px] font-medium uppercase tracking-wide text-fg-subtle">
                       {f.label}
                     </div>
-                    <div className="mt-1 text-sm font-semibold">
-                      {f.on ? "áno" : "nie"}
-                    </div>
+                    <div className="mt-1 text-sm font-semibold">{f.on ? "áno" : "nie"}</div>
                   </div>
                 ))}
               </div>
@@ -455,9 +426,7 @@ export function BlueprintView({
               <Card>
                 <CardHeader>
                   <CardTitle>REST API discovery</CardTitle>
-                  <CardDescription>
-                    /wp-json · pages · jet-cct — verejné endpointy
-                  </CardDescription>
+                  <CardDescription>/wp-json · pages · jet-cct — verejné endpointy</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm">
                   {[
@@ -474,23 +443,16 @@ export function BlueprintView({
                         className="flex flex-col gap-1 rounded-[var(--radius-sm)] border border-border bg-bg-subtle/60 px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="min-w-0">
-                          <div className="font-medium mono text-xs break-all">
-                            {ep!.path}
-                          </div>
+                          <div className="font-medium mono text-xs break-all">{ep!.path}</div>
                           <div className="text-xs text-fg-muted">{ep!.summary}</div>
                         </div>
-                        <Badge variant={ep!.ok ? "success" : "danger"}>
-                          {ep!.status ?? "—"}
-                        </Badge>
+                        <Badge variant={ep!.ok ? "success" : "danger"}>{ep!.status ?? "—"}</Badge>
                       </div>
                     ))}
                   {blueprint.wordpress.rest.namespaces.length > 0 && (
                     <p className="text-xs text-fg-muted pt-1">
-                      Namespaces:{" "}
-                      {blueprint.wordpress.rest.namespaces.slice(0, 12).join(", ")}
-                      {blueprint.wordpress.rest.namespaces.length > 12
-                        ? "…"
-                        : ""}
+                      Namespaces: {blueprint.wordpress.rest.namespaces.slice(0, 12).join(", ")}
+                      {blueprint.wordpress.rest.namespaces.length > 12 ? "…" : ""}
                     </p>
                   )}
                 </CardContent>
@@ -499,9 +461,7 @@ export function BlueprintView({
               <Card>
                 <CardHeader>
                   <CardTitle>JetEngine CCT typy</CardTitle>
-                  <CardDescription>
-                    Schéma polí odvodená z verejných záznamov
-                  </CardDescription>
+                  <CardDescription>Schéma polí odvodená z verejných záznamov</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {blueprint.wordpress.cctTypes.length === 0 && (
@@ -565,9 +525,7 @@ export function BlueprintView({
                       <div className="text-xs text-fg-muted mt-0.5">
                         items={g.itemCount}
                         {g.postType ? ` · post_type=${g.postType}` : ""}
-                        {g.dynamicFields?.length
-                          ? ` · ${g.dynamicFields.length} dyn. fields`
-                          : ""}
+                        {g.dynamicFields?.length ? ` · ${g.dynamicFields.length} dyn. fields` : ""}
                       </div>
                       {g.itemTemplate && (
                         <div className="mt-2 space-y-1 text-xs">
@@ -609,9 +567,7 @@ export function BlueprintView({
                 <CardContent className="space-y-3">
                   {(blueprint.wordpress.dynamicFieldCatalog || []).length === 0 &&
                     (blueprint.wordpress.dynamicFields || []).length === 0 && (
-                      <p className="text-sm text-fg-muted">
-                        Žiadne jet-listing-dynamic-* v DOM.
-                      </p>
+                      <p className="text-sm text-fg-muted">Žiadne jet-listing-dynamic-* v DOM.</p>
                     )}
                   {(blueprint.wordpress.dynamicFieldCatalog || []).length > 0 && (
                     <div className="space-y-2">
@@ -700,7 +656,9 @@ export function BlueprintView({
                 </CardHeader>
                 <CardContent className="grid gap-3 sm:grid-cols-3 text-xs">
                   <div>
-                    <div className="font-medium mb-1">Nav ({blueprint.wordpress.navLinks.length})</div>
+                    <div className="font-medium mb-1">
+                      Nav ({blueprint.wordpress.navLinks.length})
+                    </div>
                     <ul className="space-y-0.5 text-fg-muted mono break-all">
                       {blueprint.wordpress.navLinks.slice(0, 8).map((u) => (
                         <li key={u}>{u}</li>
@@ -769,9 +727,7 @@ export function BlueprintView({
                     </div>
                     <div className="rounded-[var(--radius-md)] border border-border bg-bg-subtle/80 px-3 py-2">
                       <div className="text-[11px] uppercase text-fg-subtle">Version</div>
-                      <div className="font-semibold">
-                        {blueprint.elementorTemplate.version}
-                      </div>
+                      <div className="font-semibold">{blueprint.elementorTemplate.version}</div>
                     </div>
                   </div>
                   <ul className="text-xs text-fg-muted space-y-1">
@@ -824,8 +780,7 @@ export function BlueprintView({
                     Elementor global colors
                   </CardTitle>
                   <CardDescription>
-                    --e-global-color-* z{" "}
-                    <span className="mono">elementor-frontend-inline-css</span>
+                    --e-global-color-* z <span className="mono">elementor-frontend-inline-css</span>
                     {blueprint.design.elementorGlobals.styleIds.length
                       ? ` (${blueprint.design.elementorGlobals.styleIds.join(", ")})`
                       : ""}
@@ -942,9 +897,7 @@ export function BlueprintView({
                 <CardTitle>Fonty</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
-                {blueprint.design.fonts.length === 0 && (
-                  <p className="text-sm text-fg-muted">—</p>
-                )}
+                {blueprint.design.fonts.length === 0 && <p className="text-sm text-fg-muted">—</p>}
                 {blueprint.design.fonts.map((f) => (
                   <Badge key={f} variant="default">
                     {f}
@@ -988,26 +941,25 @@ export function BlueprintView({
             </Card>
           </div>
 
-          {blueprint.design.fullImageUrls &&
-            blueprint.design.fullImageUrls.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Full-size images (WP uploads)</CardTitle>
-                  <CardDescription>
-                    Thumbnail suffixy (-300x200, -1024x768…) odstránené
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ScrollArea className="h-40">
-                    <ul className="space-y-1 pr-3 text-xs mono text-fg-muted break-all">
-                      {blueprint.design.fullImageUrls.slice(0, 40).map((u) => (
-                        <li key={u}>{u}</li>
-                      ))}
-                    </ul>
-                  </ScrollArea>
-                </CardContent>
-              </Card>
-            )}
+          {blueprint.design.fullImageUrls && blueprint.design.fullImageUrls.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Full-size images (WP uploads)</CardTitle>
+                <CardDescription>
+                  Thumbnail suffixy (-300x200, -1024x768…) odstránené
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ScrollArea className="h-40">
+                  <ul className="space-y-1 pr-3 text-xs mono text-fg-muted break-all">
+                    {blueprint.design.fullImageUrls.slice(0, 40).map((u) => (
+                      <li key={u}>{u}</li>
+                    ))}
+                  </ul>
+                </ScrollArea>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
 
         <TabsContent value="structure" className="space-y-4">
@@ -1040,9 +992,7 @@ export function BlueprintView({
                         className="flex gap-2 text-sm"
                         style={{ paddingLeft: (h.level - 1) * 12 }}
                       >
-                        <span className="mono text-xs text-fg-subtle shrink-0">
-                          H{h.level}
-                        </span>
+                        <span className="mono text-xs text-fg-subtle shrink-0">H{h.level}</span>
                         <span className="text-fg-muted">{h.text}</span>
                       </div>
                     ))}
@@ -1082,9 +1032,7 @@ export function BlueprintView({
                   <FormInput className="size-4" />
                   Formuláre
                 </CardTitle>
-                <CardDescription>
-                  login · lost password · contact · booking · auth…
-                </CardDescription>
+                <CardDescription>login · lost password · contact · booking · auth…</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 {blueprint.forms.map((f, i) => (
@@ -1103,9 +1051,7 @@ export function BlueprintView({
                       )}
                       <span className="mono text-fg-muted break-all flex-1">{f.action}</span>
                     </div>
-                    {f.evidence && (
-                      <p className="mt-1 text-[11px] text-fg-subtle">{f.evidence}</p>
-                    )}
+                    {f.evidence && <p className="mt-1 text-[11px] text-fg-subtle">{f.evidence}</p>}
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {f.fields.map((field) => (
                         <Badge key={`${field.name}-${field.type}`} variant="default">
@@ -1169,9 +1115,7 @@ export function BlueprintView({
               <CardTitle>
                 Assety ({blueprint.assets.length}) · captured {capturedCount}
               </CardTitle>
-              <CardDescription>
-                Captured súbory idú do ZIP pod assets/
-              </CardDescription>
+              <CardDescription>Captured súbory idú do ZIP pod assets/</CardDescription>
             </CardHeader>
             <CardContent>
               <ScrollArea className="h-[420px]">
@@ -1229,8 +1173,7 @@ export function BlueprintView({
           </Card>
         </TabsContent>
 
-
-                <TabsContent value="ai-rebuild" className="space-y-4">
+        <TabsContent value="ai-rebuild" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -1238,7 +1181,8 @@ export function BlueprintView({
                 AI Rebuild Studio
               </CardTitle>
               <CardDescription>
-                RebuildSpec → stack prompts (React/Tailwind, HTML/CSS, Next.js). Copy into Claude / Grok / Cursor.
+                RebuildSpec → stack prompts (React/Tailwind, HTML/CSS, Next.js). Copy into Claude /
+                Grok / Cursor.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -1274,9 +1218,7 @@ export function BlueprintView({
                     variant="secondary"
                     size="sm"
                     onClick={async () => {
-                      await navigator.clipboard.writeText(
-                        stackPrompts["html-css"].fullPrompt,
-                      );
+                      await navigator.clipboard.writeText(stackPrompts["html-css"].fullPrompt);
                       setCopiedAi("html");
                       toast.success("Copied!", {
                         description: "HTML + CSS prompt is on the clipboard",
@@ -1296,9 +1238,7 @@ export function BlueprintView({
                     variant="secondary"
                     size="sm"
                     onClick={async () => {
-                      await navigator.clipboard.writeText(
-                        stackPrompts["nextjs-app"].fullPrompt,
-                      );
+                      await navigator.clipboard.writeText(stackPrompts["nextjs-app"].fullPrompt);
                       setCopiedAi("next");
                       toast.success("Copied!", {
                         description: "Next.js App Router prompt is on the clipboard",
@@ -1415,9 +1355,7 @@ export function BlueprintView({
                 <ScrollArea className="h-[220px] rounded-[var(--radius-md)] border border-border bg-[#0c0c0e]">
                   <pre className="p-3 text-[11px] leading-relaxed mono text-emerald-200/90 whitespace-pre-wrap break-words">
                     {stackPrompts["react-tailwind"].userPrompt.slice(0, 4000)}
-                    {stackPrompts["react-tailwind"].userPrompt.length > 4000
-                      ? "\n…"
-                      : ""}
+                    {stackPrompts["react-tailwind"].userPrompt.length > 4000 ? "\n…" : ""}
                   </pre>
                 </ScrollArea>
               </div>
@@ -1434,7 +1372,7 @@ export function BlueprintView({
           </Card>
         </TabsContent>
 
-<TabsContent value="json">
+        <TabsContent value="json">
           <Card>
             <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
               <div>
@@ -1458,14 +1396,10 @@ export function BlueprintView({
                     cssBundles: blueprint.cssBundles.map((b) => ({
                       ...b,
                       css:
-                        b.css.length > 2000
-                          ? `${b.css.slice(0, 2000)}\n/* …truncated… */`
-                          : b.css,
+                        b.css.length > 2000 ? `${b.css.slice(0, 2000)}\n/* …truncated… */` : b.css,
                     })),
                     assets: blueprint.assets.map(({ base64, ...rest }) =>
-                      base64
-                        ? { ...rest, base64: `[${base64.length} chars base64]` }
-                        : rest,
+                      base64 ? { ...rest, base64: `[${base64.length} chars base64]` } : rest,
                     ),
                   })}
                 </pre>
@@ -1478,23 +1412,13 @@ export function BlueprintView({
   );
 }
 
-function MetaRow({
-  label,
-  value,
-  mono,
-}: {
-  label: string;
-  value: string;
-  mono?: boolean;
-}) {
+function MetaRow({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="grid gap-0.5">
       <span className="text-[11px] font-medium uppercase tracking-wide text-fg-subtle">
         {label}
       </span>
-      <span className={cn("text-fg-muted break-words", mono && "mono text-xs")}>
-        {value}
-      </span>
+      <span className={cn("text-fg-muted break-words", mono && "mono text-xs")}>{value}</span>
     </div>
   );
 }

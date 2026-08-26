@@ -11,10 +11,7 @@ import {
   COMPLETENESS_WEIGHTS,
   scoreRebuildSpec,
 } from "@/lib/rebuild/completeness";
-import {
-  buildAllRebuildPrompts,
-  buildRebuildPrompt,
-} from "@/lib/rebuild/prompts";
+import { buildAllRebuildPrompts, buildRebuildPrompt } from "@/lib/rebuild/prompts";
 
 describe("RebuildSpec mapper", () => {
   it("is deterministic for the same blueprint", () => {
@@ -127,9 +124,7 @@ describe("RebuildSpec mapper", () => {
 describe("Completeness weights", () => {
   it("sum to exactly 100", () => {
     expect(assertWeightsSum100()).toBe(100);
-    expect(
-      Object.values(COMPLETENESS_WEIGHTS).reduce((a, b) => a + b, 0),
-    ).toBe(100);
+    expect(Object.values(COMPLETENESS_WEIGHTS).reduce((a, b) => a + b, 0)).toBe(100);
   });
 
   it("penalizes thin HTML shell fully on shell weight", () => {

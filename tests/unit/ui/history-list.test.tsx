@@ -44,12 +44,7 @@ describe("UI · HistoryList", () => {
 
   it("shows Synced badge in remote mode", () => {
     const { container, unmount } = render(
-      <HistoryList
-        items={items}
-        mode="remote"
-        onSelect={() => {}}
-        onDelete={() => {}}
-      />,
+      <HistoryList items={items} mode="remote" onSelect={() => {}} onDelete={() => {}} />,
     );
     expect(container.querySelector('[data-testid="history-badge-synced"]')).toBeTruthy();
     expect(container.textContent).toMatch(/Synced/);
@@ -58,12 +53,7 @@ describe("UI · HistoryList", () => {
 
   it("loading shows skeleton not spinner", () => {
     const { container, unmount } = render(
-      <HistoryList
-        items={[]}
-        loading
-        onSelect={() => {}}
-        onDelete={() => {}}
-      />,
+      <HistoryList items={[]} loading onSelect={() => {}} onDelete={() => {}} />,
     );
     expect(container.querySelector('[data-testid="history-skeleton"]')).toBeTruthy();
     expect(container.querySelector(".animate-spin")).toBeFalsy();
@@ -136,12 +126,7 @@ describe("UI · HistoryList", () => {
 
   it("highlights activeId", () => {
     const { container, unmount } = render(
-      <HistoryList
-        items={items}
-        activeId="B"
-        onSelect={() => {}}
-        onDelete={() => {}}
-      />,
+      <HistoryList items={items} activeId="B" onSelect={() => {}} onDelete={() => {}} />,
     );
     expect(container.querySelectorAll("li").length).toBe(2);
     unmount();
@@ -150,12 +135,7 @@ describe("UI · HistoryList", () => {
   it("clear all button", () => {
     const onClearAll = vi.fn();
     const { container, unmount } = render(
-      <HistoryList
-        items={items}
-        onSelect={() => {}}
-        onDelete={() => {}}
-        onClearAll={onClearAll}
-      />,
+      <HistoryList items={items} onSelect={() => {}} onDelete={() => {}} onClearAll={onClearAll} />,
     );
     const btn =
       container.querySelector('[aria-label="Clear all"]') ||

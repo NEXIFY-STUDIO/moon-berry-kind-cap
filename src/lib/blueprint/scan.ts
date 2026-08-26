@@ -1,11 +1,7 @@
 import { createHash } from "node:crypto";
 import { parse, type HTMLElement } from "node-html-parser";
 import { detectTech } from "./detect-tech";
-import {
-  extractDesignSystem,
-  toFullWpUploadUrl,
-  type DesignSystemExtract,
-} from "./design-system";
+import { extractDesignSystem, toFullWpUploadUrl, type DesignSystemExtract } from "./design-system";
 import { renderPageHtml } from "./render";
 import { fetchPageWithFallback, type PartialError } from "@/lib/scanner/pipeline";
 import { captureAssetsWithWarnings } from "./capture-assets";
@@ -24,38 +20,25 @@ import type {
   ScanStatus,
   ScanWarnings,
 } from "./types";
-import {
-  harvestCrawlPages,
-  type PageHarvest,
-} from "./crawl-pages";
+import { harvestCrawlPages, type PageHarvest } from "./crawl-pages";
 import { isTransientError, isTransientHttpStatus, withRetry } from "./retry";
 import { compileElementorFromBlueprint } from "./elementor-compiler";
 import type { ElementorTemplate } from "./elementor-compiler";
 import { extractWordPressArchitecture } from "./wordpress-jetengine";
 import type { WordPressArchitecture } from "./wordpress-jetengine";
-import {
-  absolutizeOpenGraphMeta,
-  absolutizeTwitterMeta,
-} from "./meta-urls";
+import { absolutizeOpenGraphMeta, absolutizeTwitterMeta } from "./meta-urls";
 import { detectThinHtml, thinHtmlUserMessage } from "./thin-html";
 
 installProcessErrorGuards();
-
-
 
 const MAX_HTML_BYTES = 2_500_000;
 const MAX_CSS_FILES = 12;
 const MAX_CSS_BYTES = 800_000;
 const FETCH_TIMEOUT_MS = 18_000;
 const MAX_CRAWL_PAGES = 20;
-const USER_AGENT =
-  "BlueprintScanner/1.1 (+https://local; public page reconstruction)";
+const USER_AGENT = "BlueprintScanner/1.1 (+https://local; public page reconstruction)";
 
-const BLOCKED_HOSTS = new Set([
-  "localhost",
-  "metadata.google.internal",
-  "metadata.google",
-]);
+const BLOCKED_HOSTS = new Set(["localhost", "metadata.google.internal", "metadata.google"]);
 
 function isPrivateIp(hostname: string): boolean {
   if (hostname === "0.0.0.0" || hostname === "::" || hostname === "[::]") return true;
@@ -167,34 +150,23 @@ async function fetchText(
   contentType: string | null;
 }> {
   try {
-    return await withRetry(
-      (attempt) => fetchTextOnce(url, opts),
-      {
-        maxAttempts: opts?.maxAttempts ?? 3,
-        baseDelayMs: 250,
-        maxDelayMs: 2_000,
-        signal: opts?.signal,
-        shouldRetry: (err) => {
-          if (opts?.signal?.aborted) return false;
-          if (
-            err instanceof Error &&
-            (err as Error & { statusCode?: number }).statusCode != null
-          ) {
-            return isTransientHttpStatus(
-              (err as Error & { statusCode?: number }).statusCode,
-            );
-          }
-          return isTransientError(err);
-        },
+    return await withRetry((attempt) => fetchTextOnce(url, opts), {
+      maxAttempts: opts?.maxAttempts ?? 3,
+      baseDelayMs: 250,
+      maxDelayMs: 2_000,
+      signal: opts?.signal,
+      shouldRetry: (err) => {
+        if (opts?.signal?.aborted) return false;
+        if (err instanceof Error && (err as Error & { statusCode?: number }).statusCode != null) {
+          return isTransientHttpStatus((err as Error & { statusCode?: number }).statusCode);
+        }
+        return isTransientError(err);
       },
-    );
+    });
   } catch (err) {
     // After retries exhausted on HTTP transient — return last status as response-like
     // so callers can record partial; rethrow network errors
-    if (
-      err instanceof Error &&
-      (err as Error & { statusCode?: number }).statusCode != null
-    ) {
+    if (err instanceof Error && (err as Error & { statusCode?: number }).statusCode != null) {
       return {
         text: "",
         finalUrl: url,
@@ -210,8 +182,7 @@ async function fetchText(
 function absUrl(base: string, href: string | undefined | null): string | null {
   if (!href) return null;
   const h = href.trim();
-  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#"))
-    return null;
+  if (!h || h.startsWith("data:") || h.startsWith("javascript:") || h.startsWith("#")) return null;
   try {
     return new URL(h, base).toString();
   } catch {
@@ -254,10 +225,7 @@ function extractMeta(root: HTMLElement, base: string) {
 
   return {
     title,
-    description:
-      get('meta[name="description"]') ||
-      get('meta[property="og:description"]') ||
-      "",
+    description: get('meta[name="description"]') || get('meta[property="og:description"]') || "",
     canonical: absUrl(base, get('link[rel="canonical"]', "href")),
     language:
       root.querySelector("html")?.getAttribute("lang") ||
@@ -291,11 +259,7 @@ function extractDesign(html: string, cssBundles: string[]): DesignTokens {
       .split(",")
       .map((p) => p.trim().replace(/^["']|["']$/g, ""))
       .filter(
-        (p) =>
-          p &&
-          !/^(inherit|initial|unset|serif|sans-serif|monospace|system-ui)$/i.test(
-            p,
-          ),
+        (p) => p && !/^(inherit|initial|unset|serif|sans-serif|monospace|system-ui)$/i.test(p),
       );
     for (const p of parts) fontSet.add(p);
   }
@@ -359,17 +323,12 @@ function extractDesign(html: string, cssBundles: string[]): DesignTokens {
 function buildOutline(el: HTMLElement, depth = 0): DomOutlineNode | null {
   if (depth > 5) return null;
   const tag = el.tagName?.toLowerCase?.() || el.rawTagName?.toLowerCase?.();
-  if (
-    !tag ||
-    ["script", "style", "noscript", "svg", "path", "meta", "link"].includes(tag)
-  )
+  if (!tag || ["script", "style", "noscript", "svg", "path", "meta", "link"].includes(tag))
     return null;
 
   const id = el.getAttribute("id") || undefined;
   const classAttr = el.getAttribute("class") || "";
-  const classes = classAttr
-    ? classAttr.split(/\s+/).filter(Boolean).slice(0, 8)
-    : undefined;
+  const classes = classAttr ? classAttr.split(/\s+/).filter(Boolean).slice(0, 8) : undefined;
   const role = el.getAttribute("role") || undefined;
 
   const children: DomOutlineNode[] = [];
@@ -383,8 +342,7 @@ function buildOutline(el: HTMLElement, depth = 0): DomOutlineNode | null {
     }
   }
 
-  const text =
-    children.length === 0 ? textContent(el, 80) || undefined : undefined;
+  const text = children.length === 0 ? textContent(el, 80) || undefined : undefined;
 
   if (!id && !classes?.length && !role && !text && children.length === 0) {
     return null;
@@ -439,9 +397,7 @@ function extractForms(root: HTMLElement, base: string): BlueprintForm[] {
       fields.push({
         name,
         type,
-        required:
-          input.hasAttribute("required") ||
-          input.getAttribute("aria-required") === "true",
+        required: input.hasAttribute("required") || input.getAttribute("aria-required") === "true",
         placeholder: input.getAttribute("placeholder") || undefined,
       });
     }
@@ -456,9 +412,7 @@ function extractAssets(root: HTMLElement, base: string): BlueprintAsset[] {
   const push = (url: string | null, type: BlueprintAsset["type"]) => {
     if (!url) return;
     const normalized =
-      type === "image" && /\/wp-content\/uploads\//i.test(url)
-        ? toFullWpUploadUrl(url)
-        : url;
+      type === "image" && /\/wp-content\/uploads\//i.test(url) ? toFullWpUploadUrl(url) : url;
     if (assets.some((a) => a.url === normalized)) return;
     assets.push({ url: normalized, type });
   };
@@ -517,13 +471,10 @@ function makeId(sourceLabel: string): string {
 
 function rewriteAssetUrls(html: string, base: string): string {
   return html
-    .replace(
-      /(\s(?:src|href)=["'])([^"']+)(["'])/gi,
-      (full, pre, url, post) => {
-        const abs = absUrl(base, url);
-        return abs ? `${pre}${abs}${post}` : full;
-      },
-    )
+    .replace(/(\s(?:src|href)=["'])([^"']+)(["'])/gi, (full, pre, url, post) => {
+      const abs = absUrl(base, url);
+      return abs ? `${pre}${abs}${post}` : full;
+    })
     .replace(/(\ssrcset=["'])([^"']+)(["'])/gi, (full, pre, srcset, post) => {
       const next = srcset
         .split(",")
@@ -580,12 +531,11 @@ function pullCssUrls(css: string, base: string, assets: BlueprintAsset[]) {
     if (raw.startsWith("data:")) continue;
     const url = absUrl(base, raw);
     if (!url || assets.some((a) => a.url === url)) continue;
-    const type: BlueprintAsset["type"] =
-      /\.(woff2?|ttf|otf|eot)(\?|$)/i.test(url)
-        ? "font"
-        : /\.(png|jpe?g|gif|webp|svg|avif|ico)(\?|$)/i.test(url)
-          ? "image"
-          : "other";
+    const type: BlueprintAsset["type"] = /\.(woff2?|ttf|otf|eot)(\?|$)/i.test(url)
+      ? "font"
+      : /\.(png|jpe?g|gif|webp|svg|avif|ico)(\?|$)/i.test(url)
+        ? "image"
+        : "other";
     assets.push({ url, type });
   }
 }
@@ -744,19 +694,12 @@ async function fetchPageHtml(
 
 export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
   const started = Date.now();
-  const maxPages = Math.min(
-    MAX_CRAWL_PAGES,
-    Math.max(1, Math.floor(input.maxPages ?? 1)),
-  );
+  const maxPages = Math.min(MAX_CRAWL_PAGES, Math.max(1, Math.floor(input.maxPages ?? 1)));
   const wantRender = input.render !== false;
   const wantWayback = input.wayback !== false;
   const wantAssets = input.captureAssets !== false;
   // WP/JetEngine deep extract: default ON for URL, OFF for pure HTML unless set
-  const wantWp =
-    input.wpJetEngine !== undefined
-      ? input.wpJetEngine
-      : Boolean(input.url?.trim());
-
+  const wantWp = input.wpJetEngine !== undefined ? input.wpJetEngine : Boolean(input.url?.trim());
 
   const notes: string[] = [];
   const partialErrors: PartialError[] = [];
@@ -767,7 +710,6 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
     "Scan local URLs (localhost) via “Paste HTML”.",
     "WP/JetEngine mode only reads public REST endpoints and the DOM (not wp-admin / private CCT).",
   ];
-
 
   let source: Blueprint["source"] = "url";
   let sourceUrl: string | null = null;
@@ -806,7 +748,10 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
     partialErrors.push(...pipe.partialErrors);
     if (pipe.stageUsed === "headless") {
       notes.push("Primary page captured via headless render (Playwright shield).");
-    } else if (pipe.stageUsed === "http" && pipe.partialErrors.some((e) => e.stage === "headless")) {
+    } else if (
+      pipe.stageUsed === "http" &&
+      pipe.partialErrors.some((e) => e.stage === "headless")
+    ) {
       notes.push("Headless failed/timeout — falling back to HTTP static fetch.");
     } else if (pipe.source === "wayback") {
       notes.push(`Restored from archive.org (fallback chain).`);
@@ -819,13 +764,7 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
   }
 
   const base = finalUrl || sourceUrl || "https://blueprint.local/";
-  const primary = await parseHtmlDocument(
-    primaryHtml,
-    base,
-    headers,
-    statusCode,
-    contentType,
-  );
+  const primary = await parseHtmlDocument(primaryHtml, base, headers, statusCode, contentType);
 
   // CSS & Design System extract (Elementor globals, typography, full images, forms)
   const designSystem: DesignSystemExtract = extractDesignSystem(
@@ -893,9 +832,7 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
         );
       }
     } catch (err) {
-      notes.push(
-        `WP/JetEngine extract failed: ${err instanceof Error ? err.message : "error"}`,
-      );
+      notes.push(`WP/JetEngine extract failed: ${err instanceof Error ? err.message : "error"}`);
     }
   } else if (wantWp && source === "html") {
     // HTML-only: DOM listing/Elementor (no live REST/sitemap unless explicitly URL scan)
@@ -1059,10 +996,7 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
           {
             url: base,
             statusCode: null,
-            error:
-              err instanceof Error
-                ? `Fatal crawl error: ${err.message}`
-                : "Fatal crawl error",
+            error: err instanceof Error ? `Fatal crawl error: ${err.message}` : "Fatal crawl error",
             at: new Date().toISOString(),
           },
         ],
@@ -1070,9 +1004,7 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
       notes.push(
         `Crawl fatal recovery: saved ${scannedPagesCheckpoint.length} pages before crash.`,
       );
-      limitations.push(
-        "Crawl was interrupted by a fatal error — blueprint is partial.",
-      );
+      limitations.push("Crawl was interrupted by a fatal error — blueprint is partial.");
     }
   }
 
@@ -1110,14 +1042,10 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
         });
       }
       if (cap.skippedOversize) {
-        notes.push(
-          `${cap.skippedOversize} assets skipped over size limit (memory guard).`,
-        );
+        notes.push(`${cap.skippedOversize} assets skipped over size limit (memory guard).`);
       }
       if (cap.skippedBudget) {
-        notes.push(
-          `${cap.skippedBudget} assets skipped due to ZIP budget (50 MB).`,
-        );
+        notes.push(`${cap.skippedBudget} assets skipped due to ZIP budget (50 MB).`);
       }
     } catch (err) {
       partialErrors.push({
@@ -1139,7 +1067,6 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
   // Enrich tech from WP architecture flags
   if (wordpress?.isWordPress && !tech.some((t) => t.name === "WordPress")) {
     tech.push({
-
       name: "WordPress",
       confidence: "high",
       evidence: wordpress.rest.root?.ok ? "WP REST /wp-json" : "WP markers",
@@ -1151,7 +1078,10 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
       confidence: "high",
       evidence:
         wordpress.cctTypes.length > 0
-          ? `CCT types: ${wordpress.cctTypes.map((c) => c.slug).slice(0, 5).join(", ")}`
+          ? `CCT types: ${wordpress.cctTypes
+              .map((c) => c.slug)
+              .slice(0, 5)
+              .join(", ")}`
           : `${wordpress.listingGrids.length} listing grid(s)`,
     });
   }
@@ -1162,7 +1092,6 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
       evidence: `${wordpress.elementorSections.length} sections with data-id`,
     });
   }
-
 
   const idLabel =
     (sourceUrl &&
@@ -1274,9 +1203,7 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
       `Elementor template compiled: ${tpl._blueprint?.widgetCount ?? 0} widgets, ${tpl.content.length} top containers.`,
     );
   } catch (err) {
-    notes.push(
-      `Elementor compile failed: ${err instanceof Error ? err.message : "error"}`,
-    );
+    notes.push(`Elementor compile failed: ${err instanceof Error ? err.message : "error"}`);
     blueprint.elementorTemplate = null;
   }
   blueprint.notes = notes;
@@ -1284,4 +1211,3 @@ export async function scanToBlueprint(input: ScanRequest): Promise<Blueprint> {
 
   return blueprint;
 }
-

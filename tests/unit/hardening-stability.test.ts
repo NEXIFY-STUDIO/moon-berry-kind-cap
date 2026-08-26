@@ -1,14 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fetchPageWithFallback } from "@/lib/scanner/pipeline";
-import {
-  captureAssetsGuarded,
-  MAX_ASSET_BYTES,
-  safeJsonStringify,
-} from "@/lib/scanner/assets";
-import {
-  renderWithBrowserShield,
-  withHardTimeout,
-} from "@/lib/scanner/browser";
+import { captureAssetsGuarded, MAX_ASSET_BYTES, safeJsonStringify } from "@/lib/scanner/assets";
+import { renderWithBrowserShield, withHardTimeout } from "@/lib/scanner/browser";
 import { toApiError, withApiGuard } from "@/lib/scanner/errors";
 import { scanToBlueprint } from "@/lib/blueprint/scan";
 import type { BlueprintAsset } from "@/lib/blueprint/types";
